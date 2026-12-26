@@ -5,7 +5,16 @@ $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Host.UI.RawUI.WindowTitle = 'Play LMO'
 
 # --- where the game is: the "LEGO Minifigures Online" folder next to this one, or game-folder.txt
-$Game = Join-Path (Split-Path -Parent $Here) 'LEGO Minifigures Online'
+# (looks in the folders above too, so it works however the zip was extracted)
+$Game = $null
+$up = $Here
+foreach ($i in 1..3) {
+    $up = Split-Path -Parent $up
+    if (-not $up) { break }
+    $try = Join-Path $up 'LEGO Minifigures Online'
+    if (Test-Path (Join-Path $try 'LMO.exe')) { $Game = $try; break }
+}
+if (-not $Game) { $Game = Join-Path (Split-Path -Parent $Here) 'LEGO Minifigures Online' }
 $override = Join-Path $Here 'game-folder.txt'
 if (Test-Path $override) { $Game = (Get-Content $override -Raw).Trim() }
 if (-not (Test-Path (Join-Path $Game 'LMO.exe'))) {
@@ -19,7 +28,7 @@ $Http = 'http://127.0.0.1:8080'
 
 # --- the server's settings (TOML literal strings: backslashes in Windows paths are fine)
 $cfg = Join-Path $Here 'lmoxide.toml'
-@"
+$toml = @"
 # written by play-lmo.ps1 on every start
 data_dir = '$Data'
 public_host = "127.0.0.1"
@@ -43,7 +52,9 @@ registration = "open"
 server-name = "Matt's LMO"
 client-dir = '$Game'
 public-http-port = 8080
-"@ | Set-Content -Path $cfg -Encoding UTF8
+"@
+# no byte-order mark (Windows PowerShell adds one with Set-Content, and the server's TOML reader rejects it)
+[IO.File]::WriteAllText($cfg, $toml, (New-Object Text.UTF8Encoding $false))
 
 function Get-Info {
     try { return Invoke-RestMethod -Uri "$Http/lmoxide/v1/info" -TimeoutSec 3 } catch { return $null }
