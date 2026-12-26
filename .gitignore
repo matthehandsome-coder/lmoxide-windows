@@ -1,0 +1,15 @@
+target/
+__pycache__/
+.venv/
+logs/
+rdb-cache/
+lmoxide-data/
+dist/
+.claude/
+lmoxide-patch-data/
+secrets/
+.env
+# a hoster's settings and patcher builds (docs/HOSTING.md)
+docker/lmoxide.toml
+docker/discord-bot.toml
+/patchers/

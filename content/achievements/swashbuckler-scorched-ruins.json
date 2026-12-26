@@ -1,0 +1,14 @@
+{
+  "id": "achievement/swashbuckler-scorched-ruins",
+  "lore": 3277,
+  "parent": "achievement/swashbuckler",
+  "client_name": "Swashbuckler_Scorched Ruins",
+  "title": "Swashbuckler: Scorched Ruins",
+  "text": "Conquer the Scorched Ruins as Swashbuckler.",
+  "points": 50,
+  "kind": "target",
+  "target": "Scorched Ruins",
+  "minifigure": "minifig/swashbuckler",
+  "minifigure_counter": true,
+  "source": "client"
+}

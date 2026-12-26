@@ -1,0 +1,15 @@
+{
+  "id": "npc/enyo",
+  "name": "Enyo",
+  "kind": "npc",
+  "render": {
+    "monster_data": 485830,
+    "icon": 494527,
+    "cars_group": 5
+  },
+  "level": 1,
+  "stats": {
+    "health": 100
+  },
+  "source": "client"
+}

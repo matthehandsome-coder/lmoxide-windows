@@ -1,0 +1,13 @@
+{
+  "id": "world/volcano-mayhem",
+  "name": "Volcano Mayhem",
+  "playfield": 7100,
+  "kind": "instance",
+  "super_region": 7000,
+  "arrival": {
+    "pos": [174.0, 45.36, 113.75],
+    "rot": 0.0
+  },
+  "arrival_mode": "navmesh",
+  "source": "client"
+}

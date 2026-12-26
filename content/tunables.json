@@ -1,0 +1,948 @@
+{
+  "combat": {
+    "level": 30,
+    "health_per_level": 100.0,
+    "star_factor": 3.0,
+    "power_rating_all": 50.0,
+    "variance": "10%",
+    "this_attack": "1s"
+  },
+  "loot": {
+    "share_range": 60.0,
+    "bag_lifetime": "240s",
+    "bag_public_after": "90s",
+    "bag_template": 1209,
+    "bag_dynel_type": 51322,
+    "bag_interaction_radius": 50,
+    "tables": {
+      "boss": "loot/boss",
+      "champion": "loot/champion",
+      "chest": "loot/chest",
+      "enemy": "loot/enemy",
+      "member_chest": "loot/member-chest",
+      "smashable": "loot/smashable"
+    },
+    "items": {
+      "health_orb": "item/health-orb",
+      "potion": "item/health-potion",
+      "star": "item/minifigure-xp",
+      "stars_100": "item/100-minifigure-xp",
+      "stars_1000": "item/1000-minifigure-xp",
+      "stars_25": "item/25-minifigure-xp",
+      "stars_250": "item/250-minifigure-xp"
+    },
+    "power_per_level": 100,
+    "power_caps": {
+      "2000": 2500,
+      "3000": 2000,
+      "4000": 1000,
+      "5000": 1500,
+      "6000": 3000
+    },
+    "npc_power": 100,
+    "quest_power_caps": {
+      "2000": 2500,
+      "3000": 2000,
+      "4000": 1000,
+      "5000": 1500
+    },
+    "quest_power_floors": {
+      "6000": 3000
+    },
+    "quest_rewards": {
+      "160904": {
+        "table": "loot/quest-normal"
+      },
+      "246023": {
+        "table": "loot/pirate-trials-captain-pete",
+        "power": 0
+      },
+      "421808": {
+        "table": "loot/quest-short"
+      },
+      "421811": {
+        "table": "loot/quest-long"
+      },
+      "462445": {
+        "table": "loot/story-normal"
+      },
+      "462484": {
+        "table": "loot/story-boss"
+      },
+      "462485": {
+        "table": "loot/story-checkpoint"
+      },
+      "462486": {
+        "table": "loot/story-pirate-conclusion"
+      },
+      "462487": {
+        "table": "loot/story-medieval-conclusion"
+      },
+      "462488": {
+        "table": "loot/story-space-conclusion"
+      },
+      "467887": {
+        "table": "loot/story-long"
+      },
+      "492220": {
+        "table": "loot/story-mythology-conclusion"
+      },
+      "527146": {
+        "table": "loot/story-boss"
+      },
+      "528935": {
+        "table": "loot/story-dino-conclusion"
+      },
+      "584677": {
+        "table": "loot/micro-dungeon-super-chest",
+        "power": 0
+      },
+      "637115": {
+        "table": "loot/quest-grandma-visitor"
+      }
+    },
+    "power": {}
+  },
+  "npc": {
+    "regen_delay": "10s",
+    "regen_tick": "1s",
+    "regen_share": "5%",
+    "regen_share_in_combat": "0.5%",
+    "factions": [
+      {
+        "name": "Skeletons",
+        "monster_data": [82409, 82410, 99330, 236397]
+      },
+      {
+        "name": "Ghost pirates",
+        "monster_data": [207001, 207030]
+      },
+      {
+        "name": "Red-coats",
+        "monster_data": [192825, 192826, 192827]
+      }
+    ],
+    "movement_sets": {
+      "cerberus": {
+        "id": 149183,
+        "name": "cerberus_movementset",
+        "walk": 4.8,
+        "run": 4.8,
+        "sprint": 4.8,
+        "walk_backwards": 4.8,
+        "charge": 25.0
+      },
+      "character-default": {
+        "id": 1056,
+        "name": "CharacterDefaultMovementSet",
+        "walk": 5.6,
+        "run": 5.6,
+        "sprint": 5.6,
+        "walk_backwards": 5.6,
+        "charge": 37.5
+      },
+      "dev-christian-h-ship": {
+        "id": 205506,
+        "name": "Dev_ChristianH_ShipMovement",
+        "walk": 10.0,
+        "run": 10.0,
+        "sprint": 8.0,
+        "walk_backwards": 10.0,
+        "charge": 28.0
+      },
+      "grandma-visitor": {
+        "id": 301790,
+        "name": "grandma_visitor_movementset",
+        "walk": 5.6,
+        "run": 5.6,
+        "sprint": 5.6,
+        "walk_backwards": 5.6,
+        "charge": 7.0
+      },
+      "grandma-visitor-wolfrider": {
+        "id": 428714,
+        "name": "grandma_visitor_wolfrider_movementset",
+        "walk": 10.0,
+        "run": 10.0,
+        "sprint": 10.0,
+        "walk_backwards": 10.0,
+        "charge": 7.0
+      },
+      "half-speed": {
+        "id": 77871,
+        "name": "half_speed_movementset",
+        "walk": 2.8,
+        "run": 2.8,
+        "sprint": 8.0,
+        "walk_backwards": 2.8,
+        "charge": 28.0
+      },
+      "harpy": {
+        "id": 159598,
+        "name": "HarpyMonsterMovementSet",
+        "walk": 4.2,
+        "run": 4.2,
+        "sprint": 8.4,
+        "walk_backwards": 4.2,
+        "charge": 12.0
+      },
+      "kraken-tentacle": {
+        "id": 187850,
+        "name": "KrakenTentacleMovementSet",
+        "walk": 4.2,
+        "run": 4.2,
+        "sprint": 8.4,
+        "walk_backwards": 4.2,
+        "charge": 8.4
+      },
+      "minotaur": {
+        "id": 159597,
+        "name": "MinotaurMonsterMovementSet",
+        "walk": 2.8,
+        "run": 2.8,
+        "sprint": 5.6,
+        "walk_backwards": 2.8,
+        "charge": 14.0
+      },
+      "monster": {
+        "id": 80337,
+        "name": "MonsterMovementSet",
+        "walk": 2.8,
+        "run": 2.8,
+        "sprint": 5.6,
+        "walk_backwards": 2.8,
+        "charge": 8.4
+      },
+      "monster-fast": {
+        "id": 80336,
+        "name": "MonsterFastMovementSet",
+        "walk": 2.1,
+        "run": 4.2,
+        "sprint": 8.4,
+        "walk_backwards": 2.1,
+        "charge": 8.4
+      },
+      "monster-slow": {
+        "id": 80338,
+        "name": "MonsterSlowMovementSet",
+        "walk": 1.4,
+        "run": 1.4,
+        "sprint": 2.8,
+        "walk_backwards": 1.4,
+        "charge": 2.8
+      },
+      "motorcycle-mechanic": {
+        "id": 319935,
+        "name": "motorcycle_mechanic_movementset",
+        "walk": 5.6,
+        "run": 5.6,
+        "sprint": 5.6,
+        "walk_backwards": 5.6,
+        "charge": 14.0
+      },
+      "myth-forge-dale-lightning-pillar": {
+        "id": 105382,
+        "name": "myth_forge_dale_lightning_pillar",
+        "walk": 1.4,
+        "run": 1.4,
+        "sprint": 2.8,
+        "walk_backwards": 1.4,
+        "charge": 2.8
+      },
+      "myth-forge-rhyz-sun-pillar": {
+        "id": 105383,
+        "name": "myth_forge_rhyz_sun_pillar",
+        "walk": 1.4,
+        "run": 1.4,
+        "sprint": 2.8,
+        "walk_backwards": 1.4,
+        "charge": 2.8
+      },
+      "no-turning": {
+        "id": 209403,
+        "name": "no_turning_movementset",
+        "walk": 5.6,
+        "run": 5.6,
+        "sprint": 5.6,
+        "walk_backwards": 5.6,
+        "charge": 37.5
+      },
+      "ogre": {
+        "id": 102402,
+        "name": "ogre_movementset",
+        "walk": 4.2,
+        "run": 4.2,
+        "sprint": 4.2,
+        "walk_backwards": 4.2,
+        "charge": 12.0
+      },
+      "ogre-ranged": {
+        "id": 156666,
+        "name": "ogre_ranged_movementset",
+        "walk": 1.4,
+        "run": 1.4,
+        "sprint": 1.4,
+        "walk_backwards": 1.4,
+        "charge": 8.4
+      },
+      "paintball-player": {
+        "id": 206604,
+        "name": "paintball_player_movementset",
+        "walk": 5.6,
+        "run": 5.6,
+        "sprint": 5.6,
+        "walk_backwards": 5.6,
+        "charge": 8.75
+      },
+      "pirate-corsair": {
+        "id": 237709,
+        "name": "PirateCorsairMovementset",
+        "walk": 4.2,
+        "run": 4.2,
+        "sprint": 8.0,
+        "walk_backwards": 4.2,
+        "charge": 8.0
+      },
+      "player": {
+        "id": 791,
+        "name": "PlayerMovementSet",
+        "walk": 5.6,
+        "run": 5.6,
+        "sprint": 8.0,
+        "walk_backwards": 5.6,
+        "charge": 0.0
+      },
+      "satyr": {
+        "id": 157144,
+        "name": "satyr_movementset",
+        "walk": 4.2,
+        "run": 4.2,
+        "sprint": 4.2,
+        "walk_backwards": 4.2,
+        "charge": 13.4
+      },
+      "tiger": {
+        "id": 241098,
+        "name": "tiger_movementset",
+        "walk": 4.2,
+        "run": 4.2,
+        "sprint": 8.4,
+        "walk_backwards": 4.2,
+        "charge": 12.5
+      },
+      "tomahawk-player": {
+        "id": 355940,
+        "name": "tomahawk_player_movementset",
+        "walk": 5.6,
+        "run": 5.6,
+        "sprint": 5.6,
+        "walk_backwards": 5.6,
+        "charge": 20.0
+      },
+      "treant": {
+        "id": 343951,
+        "name": "treant_movementset",
+        "walk": 2.2,
+        "run": 2.2,
+        "sprint": 2.2,
+        "walk_backwards": 2.2,
+        "charge": 12.0
+      }
+    },
+    "movement_default": {
+      "enemy": "monster-fast",
+      "other": "character-default"
+    }
+  },
+  "progression": {
+    "minifigure_xp": {
+      "1": 50,
+      "10": 99999,
+      "2": 110,
+      "3": 250,
+      "4": 400,
+      "5": 650,
+      "6": 1000,
+      "7": 1400,
+      "8": 2100,
+      "9": 3000
+    },
+    "rank_player_level": [3, 6, 9, 12, 15, 18, 21, 24, 27],
+    "level_caps": {
+      "2000": 21,
+      "3000": 19,
+      "4000": 11,
+      "5000": 15,
+      "6000": 30
+    },
+    "level_up_effect": 162167,
+    "level_up_tags": [
+      {
+        "level": 2,
+        "tag": 393,
+        "script": 556
+      },
+      {
+        "level": 3,
+        "tag": 720,
+        "script": 558
+      },
+      {
+        "level": 6,
+        "tag": 642,
+        "script": 561
+      },
+      {
+        "level": 8,
+        "tag": 721,
+        "script": 563
+      },
+      {
+        "level": 10,
+        "tag": 445,
+        "script": 565
+      },
+      {
+        "level": 13,
+        "tag": 798,
+        "script": 568
+      },
+      {
+        "level": 15,
+        "tag": 796,
+        "script": 570
+      }
+    ]
+  },
+  "npc_life": {
+    "interpolation": "linear between the listed levels, and beyond the first two / last two",
+    "base": {
+      "1": 62,
+      "10": 538,
+      "12": 750,
+      "14": 1002,
+      "15": 1314,
+      "19": 2362,
+      "2": 90,
+      "20": 2618,
+      "23": 3024,
+      "26": 3854,
+      "27": 4020,
+      "28": 4190,
+      "3": 114,
+      "32": 5878,
+      "4": 132,
+      "43": 8412,
+      "46": 9230,
+      "48": 9818,
+      "5": 168,
+      "55": 12230,
+      "56": 12632,
+      "6": 234,
+      "60": 14416,
+      "62": 15438,
+      "66": 17800,
+      "68": 19172,
+      "7": 282,
+      "71": 21526,
+      "74": 24298
+    }
+  },
+  "rarity": {
+    "tiers": {
+      "common": 100,
+      "epic": 10,
+      "rare": 30
+    },
+    "default": "common",
+    "part_locations": {
+      "Head": 1,
+      "Legs": 1,
+      "Torso": 1
+    }
+  },
+  "minifigure_model": {
+    "formulas": {
+      "creativity_rating": "max(0, (int(CreativityBaseFig*Level*MinifigureStarFactor) + CreativityRatingAll) * (CreativityEffectMin + MinifigureLevel*CreativityEffectPerLevel)) * FinalCreativityMultiplier * GlobalCreativityModifier (AttackUtils_c::CalculateCreativityRating); a buildie's progress per 0.1 s tick = the builder's rating x build speed buffs",
+      "life": "floor(((Level*HealthPerLevel + MinifigureLife) + LifeAdjust) * LifeMultiplier + 0.5); LifeMultiplier = prod(1 + StatMultiplier%/100)",
+      "power_rating": "(int(PowerBaseFig*Level*MinifigureStarFactor) + PowerRatingAll + PowerRating[dt]) * (PowerEffectMin + MinifigureLevel*PowerEffectPerLevel) * GlobalPowerModifier; dt 1000..1004 -> PowerRating1..4,5",
+      "raw_damage": "power_rating * AbilityMod * FinalDamageMultiplier * (1 + V*(2r-1)), r in [0,1), V = AttackUtils_DamageFlagVariance"
+    },
+    "player_defaults": {
+      "CreativityEffectMin": 1.0,
+      "CreativityEffectPerLevel": 0.0,
+      "CreativityRatingAll": 50,
+      "DefenseEffectMin": 1.0,
+      "DefenseRatingAll": 50,
+      "DefenseRatingTarget": 1550,
+      "FinalCreativityMultiplier": 1.0,
+      "FinalDamageMultiplier": 1.0,
+      "FinalDefenseMultiplier": 1.0,
+      "HealthBase": 250,
+      "HealthPerLevel": 100,
+      "HealthRegenIC": 0.005,
+      "HealthRegenOOC": 0.05,
+      "MaxMitigation": 0.55,
+      "PowerEffectMin": 1.0,
+      "PowerEffectPerLevel": 0.0,
+      "PowerRatingAll": 50
+    },
+    "source": "client: SimpleChar_t::CalculateLife, AttackUtils_c::CalculatePowerRating/CalculateCreativityRating/CalculateRawDamage; tweaks RDB 1000516; player defaults from the recorded original session",
+    "tweaks": {
+      "AttackUtils_DamageFlagVariance": 0.1,
+      "AttackUtils_GlobalCreativityModifier": 1.0,
+      "AttackUtils_GlobalDefenseModifier": 1.0,
+      "AttackUtils_GlobalPowerModifier": 1.0,
+      "AttackUtils_MinifigureStarFactor": 3.0,
+      "TWK_MaxPlayerLevel": 30.0,
+      "XPLevelRatio": 10.0
+    }
+  },
+  "lost_creations": {
+    "entry_door": 544337,
+    "entry_world": "world/dinosaur-rise",
+    "requirement_quest": "81HI",
+    "level_time": "300s",
+    "warmup": "5s",
+    "invitation_time": "30s",
+    "continue_time": "60s",
+    "smashed_delay": "4s",
+    "gatekeeper_every": 5,
+    "element_block": 5,
+    "treasure_chamber": "world/treasure-chamber",
+    "treasure_arrival": {
+      "pos": [141.32, 40.0, 135.89],
+      "rot": 4.81
+    },
+    "reward_chest": "item/endless-super-chest",
+    "reward_chest_pos": [184.8, 39.1, 136.4],
+    "enemy_loot": "loot/lost-creations-enemy",
+    "reward_pools": [
+      ["minifig/grandma", "minifig/grandpa"],
+      ["minifig/ice-skater", "minifig/farmer"],
+      ["minifig/tribal-woman", "minifig/scientist"],
+      ["minifig/sheriff", "minifig/fencer"],
+      ["minifig/lizard-man", "minifig/janitor"],
+      ["minifig/clumsy-guy", "minifig/jewel-thief"],
+      ["minifig/baseball-fielder", "minifig/roman-emperor"],
+      ["minifig/elf", "minifig/astronaut"],
+      ["minifig/faun", "minifig/ballerina"],
+      ["minifig/tomahawk-warrior", "minifig/hun-warrior"],
+      ["minifig/robot", "minifig/shark-suit-guy"],
+      ["minifig/frightening-knight", "minifig/queen"],
+      ["minifig/unicorn-girl", "minifig/skater-girl"],
+      ["minifig/evil-dwarf", "minifig/wrestling-champion"],
+      ["minifig/flying-warrior", "minifig/cowboy"],
+      ["minifig/spartan-warrior", "minifig/samurai-warrior"],
+      ["minifig/laser-mech", "minifig/kendo-fighter"],
+      ["minifig/mr-gold", "minifig/ninja"]
+    ],
+    "levels_per_pool": 2,
+    "parts_per_pool": [0, 2],
+    "timer_buff": 521912,
+    "cant_equip_buff": 537723,
+    "cant_resurrect_buff": 537829,
+    "button_arrow_buff": 577484,
+    "button_effect": 474576,
+    "spawn_spread": 1.5,
+    "health_per_level": 0.15,
+    "wave_telegraph": "2s",
+    "wave_particle": 542337,
+    "gatekeeper_adds_vanish": false,
+    "achievement_minifigs": "unsmashed"
+  },
+  "health": {
+    "potion_heal": "80%",
+    "barely_alive_below": "5%",
+    "barely_alive_tag": 3681,
+    "level_up_knockaway": {
+      "radius": 3.0,
+      "distance": 3.0,
+      "speed": 50.0,
+      "spell": 423601
+    }
+  },
+  "smashed": {
+    "rebuild_by_level": {
+      "1": "300s",
+      "16": "1200s",
+      "21": "3600s",
+      "26": "7200s"
+    },
+    "free_rebuild": "60s",
+    "free_super_regions": [1300, 4000],
+    "everyone_member": true,
+    "knockaway": {
+      "radius": 3.0,
+      "distance": 3.0,
+      "speed": 50.0,
+      "spell": 465935
+    },
+    "immunity": "2s",
+    "immunity_nano": 465943
+  },
+  "elements": {
+    "wrong_element": "buff/wrong-element-soft",
+    "affinity": {
+      "builder": "buff/elemental-affinity-builder",
+      "defender": "buff/elemental-affinity-defender",
+      "striker": "buff/elemental-affinity-striker"
+    }
+  },
+  "champions": {
+    "aura_min_power_level": 300,
+    "power_per_level": 100,
+    "out_of_combat": "5s",
+    "auras": {
+      "light": "skill/champion-sunray",
+      "magic": "skill/champion-firewall",
+      "nature": "skill/champion-brambles",
+      "shadow": "skill/champion-dread-spheres",
+      "tech": "skill/champion-laser-drones"
+    },
+    "ring": 581634,
+    "forced": {
+      "1044": "nature",
+      "1049": "tech"
+    },
+    "forced_rings": {
+      "light": 586167,
+      "magic": 586168,
+      "nature": 586164,
+      "shadow": 586165,
+      "tech": 586166
+    },
+    "boss_ring": 161771
+  },
+  "story": {
+    "cinematics": {
+      "after-medieval": {
+        "effect_package": 636536,
+        "text": 13,
+        "length": "46.68s",
+        "requires": [437],
+        "then_dialogue": "dialogue/space-world-news-466",
+        "comment": "guess: arriving at the hub once Medieval World is done (437 Another Cube Piece)"
+      },
+      "after-mythology": {
+        "effect_package": 636982,
+        "text": 18,
+        "length": "31.16s",
+        "requires": [676],
+        "then_dialogue": "dialogue/dino-world-news-633",
+        "comment": "guess: arriving at the hub once Mythology World is done (676 XX_G12, 'Disrupt Hades' plan')"
+      },
+      "after-pirate-fort": {
+        "effect_package": 636510,
+        "text": 9,
+        "length": "35.17s",
+        "tag": 4241,
+        "requires": [4183],
+        "unless": [316],
+        "comment": "guess: arriving at the hub (Story_ArriveAtHub) after the Jacket Fort (4183 Dreadleg Escapes Again), before Pirate World is done; sets 4241 'Enter Hub before completed Pirate World'"
+      },
+      "after-pirate-world": {
+        "effect_package": 636511,
+        "text": 11,
+        "length": "35.01s",
+        "requires": [316],
+        "then_dialogue": "dialogue/medieval-world-news-267",
+        "comment": "guess: arriving at the hub once Pirate World is done (316 Captain Dreadleg, its last beat; the last step is 'Travel to the LEGO Center')"
+      },
+      "after-space": {
+        "effect_package": 636598,
+        "text": 16,
+        "length": "45.53s",
+        "requires": [492],
+        "then_dialogue": "dialogue/mythology-world-news-530",
+        "comment": "guess: arriving at the hub once Space World is done (492, 'End the Alien Invasion')"
+      },
+      "after-t-rex": {
+        "effect_package": 637098,
+        "text": 20,
+        "length": "24.36s",
+        "comment": "likely: dialogue 690's script step DanceParty (the party's actors at the Gauntlet's end)"
+      },
+      "becoming-a-pirate": {
+        "effect_package": 636509,
+        "text": 10,
+        "length": "35.47s",
+        "tag": 4286,
+        "comment": "likely: dialogue 266's script step BecomeAPirate (resolves 'Complete the Pirate Trials'); flag 4286 Cine_Pirate_Defeated_Captain_Pete is a guess"
+      },
+      "black-hole": {
+        "effect_package": 636514,
+        "text": 15,
+        "length": "30.78s",
+        "tag": 4281,
+        "comment": "likely: BA_Black_Hole_Cinematic by the portal, flag 4281 Cine_Space_BlackHole"
+      },
+      "dino-intro": {
+        "effect_package": 637077,
+        "text": 19,
+        "length": "72.5s",
+        "tag": 4283,
+        "then_dialogue": "dialogue/dino-d01-crash-620",
+        "comment": "likely: BA_Cine_Intro (actors there), flag 4283 Cine_Dino_Intro"
+      },
+      "game-intro": {
+        "effect_package": 635608,
+        "text": 6,
+        "length": "63.95s",
+        "unless": [4081],
+        "comment": "live: on arriving in the tutorial (CharInPlay), the player in BA_IntroCinematic (certain); once: until the tutorial's first beat (Knock Knock 4081)"
+      },
+      "lost-creations-portal": {
+        "effect_package": 636512,
+        "text": 21,
+        "length": "74.55s",
+        "tag": 4284,
+        "requires": [913],
+        "comment": "likely: BA_Cine_Lost_Creations, flag 4284 Cine_Dino_Lost_Creations; once the Gauntlet is done (913 XX_D05, as the Lost Creations entry: user 2026-10-29)"
+      },
+      "medieval-intro": {
+        "effect_package": 637080,
+        "text": 12,
+        "length": "58.18s",
+        "unless": [425],
+        "then_dialogue": "dialogue/the-kings-court-272",
+        "comment": "guess: arriving in the Kingdom (the arrival point is in BA_Story_AutoTeleportToThroneRoom1), before the King's Court (425)"
+      },
+      "mythology-intro": {
+        "effect_package": 636983,
+        "text": 17,
+        "length": "44.93s",
+        "tag": 4282,
+        "then_dialogue": "dialogue/myth-g01-zeus-572",
+        "comment": "likely: BA_Medieval_Intro in Mythology Mountains (Zeus and Artemis actors there), flag 4282 Cine_Mythology_Intro"
+      },
+      "pirate-intro": {
+        "effect_package": 636984,
+        "text": 8,
+        "length": "39.19s",
+        "unless": [4181],
+        "then_dialogue": "dialogue/video-game-guy-812",
+        "comment": "live: on arriving in Pirate World (CharInPlay, BA_Cine_Arrival), Video Game Guy's dialogue 812 38.5 s later; it gives 4181 Arrival at Pirate World (certain)"
+      },
+      "space-intro": {
+        "effect_package": 636513,
+        "text": 14,
+        "length": "28.2s",
+        "tag": 4285,
+        "then_dialogue": "dialogue/space-s02-briefing-327",
+        "comment": "likely: BA_Space_Intro (actors at its height), flag 4285 Cine_Space_Intro"
+      }
+    },
+    "pickup_drop_chance": "100%",
+    "windows_unlocked": true,
+    "window_quests": {
+      "108": [148, 149, 155, 156, 162],
+      "122": [208, 211, 212, 213],
+      "17": [25, 194, 196, 197],
+      "45": [81, 82, 181, 281],
+      "53": [67],
+      "61": [75],
+      "84": [113, 116, 124, 173]
+    },
+    "spawn_minifigures": {
+      "5WM9": "minifig/pizza-delivery-man",
+      "7LLT": "minifig/swashbuckler",
+      "7WZE": "minifig/space-miner",
+      "8G4X": "minifig/wizard",
+      "9UO2": "minifig/battle-goddess",
+      "FXMI": "minifig/alien-trooper",
+      "GQKS": "minifig/jester",
+      "RG5K": "minifig/revolutionary-soldier",
+      "SIKZ": "minifig/island-warrior"
+    },
+    "repeat_conversation_minifigures": false
+  },
+  "achievements": {
+    "target_minifigs": "unsmashed"
+  },
+  "enemy_abilities": {
+    "heals_bosses": true,
+    "healers": [
+      {
+        "npcs": ["npc/medic", "npc/medic-2"],
+        "heal": "20%",
+        "below": "70%",
+        "range": 12.0,
+        "cooldown": "8s",
+        "travel": "600ms",
+        "projectile_effect": 272222,
+        "heal_effect": 194648
+      }
+    ],
+    "shields": [
+      {
+        "npcs": ["npc/skeleton-trident", "npc/gatekeeper-skeleton-trident"],
+        "taken": "50%",
+        "on": "itself",
+        "range": 0.0,
+        "duration": "8s",
+        "cooldown": "20s",
+        "effect": 103205
+      },
+      {
+        "npcs": ["npc/medieval-ogre-defender-melee-war"],
+        "taken": "50%",
+        "on": "area",
+        "range": 6.0,
+        "duration": "6s",
+        "cooldown": "20s",
+        "effect": 355292
+      },
+      {
+        "npcs": ["npc/gremlin-warlock-lvl1"],
+        "taken": "50%",
+        "on": "ally",
+        "range": 12.0,
+        "duration": "5s",
+        "cooldown": "15s",
+        "effect": 350427
+      }
+    ],
+    "totems": [
+      {
+        "npcs": [
+          "npc/witch-doctor",
+          "npc/witch-doctor-2",
+          "npc/pirate-islander-witch-doctor",
+          "npc/crazy-kotaki",
+          "npc/totemus-maximus"
+        ],
+        "spell": "skill/juju-totem",
+        "range": 10.0,
+        "min_range": 3.0,
+        "cooldown": "5s"
+      }
+    ]
+  },
+  "homestone": {
+    "hash": "SLXS",
+    "item": 443457,
+    "spell": 155998,
+    "shortcut": 103,
+    "cast": "5s",
+    "effect_package": 163083,
+    "world": "world/lego-center",
+    "arrival": {
+      "pos": [330.0, 49.0, 67.0],
+      "rot": 0.7854
+    },
+    "denied_text": "You cannot use the Homestone in Lost Creations."
+  },
+  "more": {
+    "achievements.area_names": {
+      "1000": "LEGO World",
+      "2000": "Mythology",
+      "3000": "Space",
+      "5000": "Medieval",
+      "6000": "Jungle",
+      "7000": "Endless"
+    },
+    "teleport.resurrection_points_of_unknown_key.1073746134": [
+      {
+        "discoverable": true,
+        "guid": 186147,
+        "name": "Res_Corner",
+        "pos": [327.79, 56.0, 275.85],
+        "restoration": 100,
+        "rot": 0.0,
+        "shady": false
+      }
+    ],
+    "teleport.resurrection_points_of_unknown_key.1073749024": [
+      {
+        "discoverable": false,
+        "guid": 530873,
+        "name": "Res_Start",
+        "pos": [208.56, 42.77, 277.63],
+        "restoration": 100,
+        "rot": 4.628,
+        "shady": false
+      }
+    ],
+    "teleport.resurrection_points_of_unknown_key.1073749224": [
+      {
+        "discoverable": false,
+        "guid": 534693,
+        "name": "Res_Start",
+        "pos": [208.56, 42.77, 277.63],
+        "restoration": 100,
+        "rot": 4.628,
+        "shady": false
+      }
+    ],
+    "teleport.resurrection_points_of_unknown_key.1073749225": [
+      {
+        "discoverable": false,
+        "guid": 548354,
+        "name": "Res_Start",
+        "pos": [208.56, 42.77, 277.63],
+        "restoration": 100,
+        "rot": 4.628,
+        "shady": false
+      }
+    ],
+    "teleport.resurrection_points_of_unknown_key.1073771826": [
+      {
+        "discoverable": false,
+        "guid": 160491,
+        "name": "Res_Witches0",
+        "pos": [45.47, 48.09, 345.3],
+        "restoration": 100,
+        "rot": 0.785,
+        "shady": false
+      },
+      {
+        "discoverable": false,
+        "guid": 160492,
+        "name": "Res_Canyon0",
+        "pos": [207.73, 45.68, 314.39],
+        "restoration": 100,
+        "rot": 1.566,
+        "shady": false
+      },
+      {
+        "discoverable": false,
+        "guid": 160493,
+        "name": "Res_Armory0",
+        "pos": [277.21, 81.06, 403.53],
+        "restoration": 100,
+        "rot": 0.2,
+        "shady": false
+      },
+      {
+        "discoverable": false,
+        "guid": 160494,
+        "name": "Res_Underworld0",
+        "pos": [462.11, 98.92, 492.23],
+        "restoration": 100,
+        "rot": 0.485,
+        "shady": false
+      }
+    ],
+    "teleport.resurrection_points_of_unknown_key.1073772354": [
+      {
+        "discoverable": true,
+        "guid": 174344,
+        "name": "ResurrectionAIPoint0",
+        "pos": [243.52, 0.43, 199.97],
+        "restoration": 100,
+        "rot": 0.0,
+        "shady": false
+      },
+      {
+        "discoverable": true,
+        "guid": 174345,
+        "name": "ResurrectionAIPoint1",
+        "pos": [233.22, 0.43, 198.92],
+        "restoration": 100,
+        "rot": 0.0,
+        "shady": false
+      }
+    ]
+  }
+}

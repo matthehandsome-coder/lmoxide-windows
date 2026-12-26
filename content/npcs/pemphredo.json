@@ -1,0 +1,15 @@
+{
+  "id": "npc/pemphredo",
+  "name": "Pemphredo",
+  "kind": "npc",
+  "render": {
+    "monster_data": 485834,
+    "icon": 494526,
+    "cars_group": 5
+  },
+  "level": 1,
+  "stats": {
+    "health": 100
+  },
+  "source": "client"
+}

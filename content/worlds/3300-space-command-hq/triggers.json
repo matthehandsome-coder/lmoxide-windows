@@ -1,0 +1,120 @@
+{
+  "triggers": [
+    {
+      "id": "trigger/3300/clearhate-start",
+      "name": "ClearHate_Start",
+      "area": "area/3300/clearhate-start",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3300/clearhate-platform",
+      "name": "ClearHate_Platform",
+      "area": "area/3300/clearhate-platform",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3300/clearhate-techlab",
+      "name": "ClearHate_TechLab",
+      "area": "area/3300/clearhate-techlab",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3300/clearhate-boss",
+      "name": "ClearHate_Boss",
+      "area": "area/3300/clearhate-boss",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3300/fallthroughworld",
+      "name": "FallThroughWorld",
+      "area": "area/3300/fallthroughworld",
+      "actions": [
+        {
+          "teleport": {
+            "to": {
+              "command": "nearest_respawn"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: falling out of the world (live's script for it is lost; docs/TUNABLES.md): back at the nearest respawn point"
+    },
+    {
+      "id": "trigger/3300/story-ba-cine-preboss-fight1",
+      "name": "BA_Cine_Preboss Fight1",
+      "area": "area/3300/ba-cine-preboss-fight1",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/space-hq-preboss-330"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "space-hq-preboss-330: likely (reconstructed): area 'BA_Cine_Preboss Fight1' 26 m from its markers in Space Command HQ; the Queen and Shadrack (492-494, 523 use their actors); epilogue 331 gives 485 XX_S4 (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3300/story-ba-head-robot1",
+      "name": "BA_Head_Robot1",
+      "area": "area/3300/ba-head-robot1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 584
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head Battle Bot X-15GuardProtocolActivated, shown when its tag 584 is added (tools/content/import_story.py)"
+    }
+  ]
+}

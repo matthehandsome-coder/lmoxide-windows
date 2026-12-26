@@ -1,0 +1,17 @@
+{
+  "id": "buff/proc-berserker-strike",
+  "name": "Berserker Strike",
+  "nano": 423317,
+  "ends_on": "hit",
+  "effects": [
+    {
+      "stat": {
+        "stat": "damage",
+        "op": "add",
+        "value": 1.0
+      }
+    }
+  ],
+  "source": "client",
+  "comment": "Applied by an upgrade's proc (procs.rs). From the server Lua shipped with the client (research/lmoxide-notes/client-survey/stats-and-minigames.md, stats_upgrade_lua.json). 423317: FinalDamageMultiplier +1.0, removed by the next hit."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "achievement/novice-yeti",
+  "lore": 3046,
+  "parent": "achievement/yeti",
+  "client_name": "Yeti_Upgrade 3",
+  "title": "Novice Yeti",
+  "text": "Get the third Yeti upgrade.",
+  "points": 25,
+  "kind": "upgrade",
+  "minifigure": "minifig/yeti",
+  "minifigure_counter": true,
+  "n": 3,
+  "source": "client"
+}

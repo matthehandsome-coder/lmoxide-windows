@@ -1,0 +1,14 @@
+{
+  "id": "achievement/revolutionary-soldier-temper",
+  "lore": 3568,
+  "parent": "achievement/revolutionary-soldier",
+  "client_name": "Revolutionary Soldier_Temper",
+  "title": "Revolutionary Soldier: Temper",
+  "text": "Defeat Temper as Revolutionary Soldier.",
+  "points": 25,
+  "kind": "target",
+  "target": "Temper",
+  "minifigure": "minifig/revolutionary-soldier",
+  "minifigure_counter": true,
+  "source": "client"
+}

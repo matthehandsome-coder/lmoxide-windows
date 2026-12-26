@@ -1,0 +1,25 @@
+{
+  "id": "loot/story-pirate-conclusion",
+  "name": "Story reward: Pirate World conclusion",
+  "client_table": 581,
+  "rolls": 1,
+  "entries": [
+    {
+      "drop": {
+        "chest": ["item/member-super-chest"]
+      },
+      "power_tier": 4000
+    },
+    {
+      "drop": {
+        "minifig_bags": {
+          "from": ["minifig/pirate-captain"],
+          "count": 1
+        }
+      },
+      "power_tier": 3
+    }
+  ],
+  "source": "guess",
+  "comment": "Script 1066 (XX_Story Quest Reward ... Conclusion 462486). A world's last story step: a Member Super Chest and the bag of the minifigure its last story dungeon, 4310 Pirate Grotto (Captain Dreadleg), shows as the reward in its teleport window (RDB 1000644, as pocket adventures' world `minifigure`) (the user's rule 2026-10-29: 'a Member Super Chest + the minifigure associated with that dungeon's reward'; which dungeon concludes the world and that the minifigure comes as a bag are guesses, docs/TUNABLES.md)."
+}

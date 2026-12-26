@@ -1,0 +1,14 @@
+{
+  "id": "achievement/expert-yeti",
+  "lore": 3047,
+  "parent": "achievement/yeti",
+  "client_name": "Yeti_Upgrade 7",
+  "title": "Expert Yeti",
+  "text": "Get the seventh Yeti upgrade.",
+  "points": 25,
+  "kind": "upgrade",
+  "minifigure": "minifig/yeti",
+  "minifigure_counter": true,
+  "n": 7,
+  "source": "client"
+}

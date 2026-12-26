@@ -1,0 +1,27 @@
+{
+  "id": "npc/gorgon",
+  "name": "Gorgon",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 98178
+  },
+  "level": 18,
+  "stats": {
+    "health": 2100
+  },
+  "attack": "skill/spell-2029",
+  "skills": [
+    {
+      "skill": "skill/snake-shot",
+      "weight": 1
+    },
+    {
+      "skill": "skill/slash-188671",
+      "weight": 1
+    }
+  ],
+  "skills_from": "generic",
+  "loot": "loot/enemy",
+  "source": "client",
+  "comment": "Melee: XX_Slash 188671 (abilities 1, 2). (2026-10-30: its old skill asked for an ability animation its look lacks, so it stood stiff; tools/content/anim_audit.py)"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "npc/troll-ranged-war",
+  "name": "Troll Ranged War",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 331170
+  },
+  "level": 9,
+  "stats": {
+    "health": 453
+  },
+  "attack": "skill/spell-2029",
+  "skills": [
+    {
+      "skill": "skill/arrow-shot",
+      "weight": 1
+    }
+  ],
+  "skills_from": "generic",
+  "loot": "loot/enemy",
+  "source": "client",
+  "comment": "Ranged: XX_Arrow Shot 319299 (a bow; among the war trolls' spells, 3193xx; ability 1). The user (2026-10-30): it's a minifigure-sized troll with a bow, not a boulder thrower."
+}

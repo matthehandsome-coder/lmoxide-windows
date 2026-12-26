@@ -1,0 +1,28 @@
+{
+  "id": "world/ancient-ruins",
+  "name": "Ancient Ruins",
+  "playfield": 1630,
+  "kind": "pocket",
+  "element": "shadow",
+  "region": "region/mythology-world",
+  "super_region": 2000,
+  "minifigure": "minifig/barbarian",
+  "parts": ["minifig/warrior-woman", "minifig/pretzel-girl"],
+  "arrival": {
+    "pos": [131.84, 72.0, 139.77],
+    "rot": 4.71
+  },
+  "arrival_guid": 418291,
+  "respawn_points": [
+    {
+      "name": "Entrance",
+      "guid": 418291,
+      "pos": [131.84, 72.0, 139.77],
+      "rot": 4.71,
+      "discoverable": false,
+      "restoration": 100,
+      "shady": false
+    }
+  ],
+  "source": "client"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "skill/main-s15-faun2-heal",
+  "name": "main s15 faun2 heal",
+  "client": {
+    "spell": 667242,
+    "stats": {
+      "EffectPackage": 668561,
+      "LuaScriptID": 4582,
+      "TargetingMode": 1
+    }
+  },
+  "effects": [
+    {
+      "heal": {
+        "amount": "1.25%"
+      }
+    }
+  ],
+  "source": "client",
+  "comment": "Healing Song's heal, every 0.25 s for 5 s within 3 m of the Faun (667243). Server Lua 4582: setstat(27, health + life × 0.0125)."
+}

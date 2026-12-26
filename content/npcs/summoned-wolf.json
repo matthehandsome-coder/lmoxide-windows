@@ -1,0 +1,30 @@
+{
+  "id": "npc/summoned-wolf",
+  "name": "Summoned Wolf",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 350950,
+    "npc_template": 1259,
+    "look": "medieval_wolf",
+    "cars_group": 3
+  },
+  "level": 15,
+  "stats": {
+    "health": 1314,
+    "life_factor": 1.0
+  },
+  "skills": [
+    {
+      "skill": "skill/bite",
+      "weight": 1
+    }
+  ],
+  "skills_from": "generic",
+  "movement": {
+    "set": "monster-fast"
+  },
+  "loot": "loot/enemy",
+  "spawn_hash": "E9ER",
+  "source": "client",
+  "comment": "Live capture (docs/SPAWN-RESEARCH.md \"Found 2026-10-29\"): one appeared per Alpha Wolf Call to Arms (338311) cast in 8030; none outlived its fight (killed 2–11 s), so no lifetime."
+}

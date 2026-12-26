@@ -1,0 +1,15 @@
+{
+  "id": "achievement/heroic-plumber",
+  "lore": 2526,
+  "parent": "achievement/plumber",
+  "client_name": "Plumber_Complete Any 5",
+  "title": "Heroic Plumber",
+  "text": "Complete any 5 Plumber achievements.",
+  "points": 25,
+  "kind": "any",
+  "stars": 250,
+  "reward": "loot/achievement-stars-small",
+  "minifigure": "minifig/plumber",
+  "n": 5,
+  "source": "client"
+}

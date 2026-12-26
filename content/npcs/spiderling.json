@@ -1,0 +1,23 @@
+{
+  "id": "npc/spiderling",
+  "name": "Spiderling",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 212584,
+    "npc_template": 861,
+    "look": "spiderling",
+    "cars_group": 3
+  },
+  "level": 4,
+  "stats": {
+    "health": 13,
+    "life_factor": 0.2
+  },
+  "movement": {
+    "set": "character-default"
+  },
+  "loot": "loot/enemy",
+  "spawn_hash": "JVYN",
+  "source": "client",
+  "comment": "Live capture (docs/SPAWN-RESEARCH.md \"Found 2026-10-29\"): what the spider eggs' XX_Spawn (236106, 236107) hatch in 4200."
+}

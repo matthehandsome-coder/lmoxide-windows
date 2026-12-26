@@ -1,0 +1,51 @@
+{
+  "id": "loot/chest",
+  "name": "Chest",
+  "rolls": 1,
+  "entries": [
+    {
+      "drop": {
+        "stars": 5
+      }
+    },
+    {
+      "drop": {
+        "items": ["item/25-minifigure-xp"]
+      }
+    },
+    {
+      "chance": "20%",
+      "drop": {
+        "items": ["item/100-minifigure-xp"]
+      }
+    },
+    {
+      "chance": "100%",
+      "drop": {
+        "potions": 1
+      }
+    },
+    {
+      "chance": "100%",
+      "drop": {
+        "minifig_parts": {
+          "from": "world",
+          "count": 2
+        }
+      },
+      "power_tier": 5000
+    },
+    {
+      "chance": "25%",
+      "drop": {
+        "minifig_bags": {
+          "from": "world",
+          "count": 1
+        }
+      },
+      "power_tier": 3
+    }
+  ],
+  "source": "server",
+  "comment": "loot.rs roll(): stars as recorded (smashables 1-2, enemies 3), the rest proposed (docs/TUNABLES.md)."
+}

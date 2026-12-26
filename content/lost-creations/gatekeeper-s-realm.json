@@ -1,0 +1,82 @@
+{
+  "id": "lc/gatekeeper-s-realm",
+  "name": "Gatekeeper's Realm",
+  "world": "world/gatekeeper-s-realm",
+  "mode": "gatekeeper",
+  "start": {
+    "pos": [204.5, 42.9, 279.3],
+    "rot": 1.571
+  },
+  "start_gate": {
+    "shield": 538412,
+    "visual": 538402
+  },
+  "exit_gate": {
+    "shield": 538400,
+    "visual": 538401
+  },
+  "button": 538413,
+  "exit_door": 595131,
+  "quest": "quest/lost-creations-6-gatekeeper-gatekeeper",
+  "end_area": "area/7600/end",
+  "variants": [
+    {
+      "id": "forest-treeman",
+      "name": "Forest Treeman",
+      "weight": 1
+    },
+    {
+      "id": "green-drake",
+      "name": "Green Drake",
+      "weight": 1
+    },
+    {
+      "id": "red-drake",
+      "name": "Red Drake",
+      "weight": 1
+    },
+    {
+      "id": "ghost-pirate-grenadier",
+      "name": "Ghost Pirate Grenadier",
+      "weight": 1
+    },
+    {
+      "id": "crooked-tooth-hurler",
+      "name": "Crooked Tooth Hurler",
+      "weight": 1
+    },
+    {
+      "id": "alien-mindslicer",
+      "name": "Alien Mindslicer",
+      "weight": 1
+    },
+    {
+      "id": "skeleton-mage",
+      "name": "Skeleton Mage",
+      "weight": 1
+    },
+    {
+      "id": "troll-warlord",
+      "name": "Troll Warlord",
+      "weight": 1
+    },
+    {
+      "id": "alien-reaper-overlord",
+      "name": "Alien Reaper Overlord",
+      "weight": 1
+    },
+    {
+      "id": "merc-artillery-bot",
+      "name": "Merc Artillery Bot",
+      "weight": 1
+    },
+    {
+      "id": "skeleton-trident",
+      "name": "Skeleton Trident",
+      "weight": 1
+    }
+  ],
+  "script": "script/7600/gatekeeper",
+  "script_start": "arrival",
+  "source": "server"
+}

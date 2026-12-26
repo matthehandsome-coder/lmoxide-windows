@@ -1,0 +1,14 @@
+{
+  "id": "achievement/novice-tiger-woman",
+  "lore": 4426,
+  "parent": "achievement/tiger-woman",
+  "client_name": "Tiger Woman_Upgrade 3",
+  "title": "Novice Tiger Woman",
+  "text": "Get the third Tiger Woman upgrade.",
+  "points": 25,
+  "kind": "upgrade",
+  "minifigure": "minifig/tiger-woman",
+  "minifigure_counter": true,
+  "n": 3,
+  "source": "client"
+}

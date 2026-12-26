@@ -1,0 +1,24 @@
+{
+  "id": "buff/upgrade-escape-artist",
+  "name": "Upgrade: Escape Artist",
+  "nano": 465317,
+  "effects": [
+    {
+      "proc": {
+        "on": "health_below",
+        "below": "21%",
+        "lockout": "300s",
+        "then": [
+          {
+            "apply_buff": {
+              "buff": "buff/proc-escape-artist",
+              "target": "self"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "source": "client",
+  "comment": "From the server Lua shipped with the client (research/lmoxide-notes/client-survey/stats-and-minigames.md, stats_upgrade_lua.json): script 1102: hit below 21% health and no lockout 523058 (300 s; the text says 10 minutes): 465318."
+}

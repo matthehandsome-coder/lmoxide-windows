@@ -1,0 +1,33 @@
+{
+  "id": "npc/alien-pod",
+  "name": "Alien Pod",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 387952,
+    "npc_template": 2873,
+    "look": "space_alien_reaper_egg",
+    "cars_group": 3
+  },
+  "level": 15,
+  "stats": {
+    "health": 1314,
+    "life_factor": 1.0
+  },
+  "attack": "skill/alien-reaper-slash-castable",
+  "skills": [
+    {
+      "skill": "skill/alien-reaper-egg-spawn-castable",
+      "weight": 1
+    }
+  ],
+  "ai": {
+    "stationary": true,
+    "fixed_facing": true
+  },
+  "movement": {
+    "set": "monster-fast"
+  },
+  "loot": "loot/enemy",
+  "source": "client",
+  "comment": "Hatches a Mantis Nymph (379451 \"alien reaper egg spawn\", SpawnMonster 68MJ) and breaks (the spell sets its Health to 0): live capture, 8060."
+}

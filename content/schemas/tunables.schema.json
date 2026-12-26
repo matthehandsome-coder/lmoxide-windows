@@ -1,0 +1,1494 @@
+{
+  "$defs": {
+    "AchievementMinifigs": {
+      "description": "Which of a player's minifigures an achievement counts for (a completed Lost Creations level,\na defeated boss, a conquered dungeon).",
+      "oneOf": [
+        {
+          "const": "unsmashed",
+          "description": "The equipped minifigures not smashed (in the Lost Creations: in the run; user's rule).",
+          "type": "string"
+        },
+        {
+          "const": "team",
+          "description": "Every equipped minifigure.",
+          "type": "string"
+        },
+        {
+          "const": "active",
+          "description": "Only the active one.",
+          "type": "string"
+        }
+      ]
+    },
+    "AchievementTunables": {
+      "additionalProperties": false,
+      "description": "Who achievements count for.",
+      "properties": {
+        "target_minifigs": {
+          "$ref": "#/$defs/AchievementMinifigs",
+          "default": "unsmashed",
+          "description": "Which of a player's minifigures a defeated boss or a conquered dungeon or pocket adventure\ncounts for (the \"<minifigure>_<target>\" achievements: \"Defeat X as Y\", \"Conquer X as Y\")."
+        }
+      },
+      "type": "object"
+    },
+    "Champions": {
+      "additionalProperties": false,
+      "description": "Champions' element auras (script 3722 \"champion aura random selector\"): entering combat, a\nchampion casts its zone's element's aura (a random one where the zone has none).",
+      "properties": {
+        "aura_min_power_level": {
+          "description": "Only NPCs with at least this PowerLevel (stat 499) ...",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "auras": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Element (`light` ... `nature`) -> the aura (`skill/...`).",
+          "type": "object",
+          "x-lmoxide-ref": ["skill"]
+        },
+        "boss_ring": {
+          "default": 0,
+          "description": "The buff a boss wears while it fights (from engaging until it leaves combat or is\ndefeated): 161771 \"XX_champion feet aura castable\" (162435, the same ring), sent by live\nwith no caster, its TimeExist and the boss's level as the casting level. 0: none.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer",
+          "x-lmoxide-client": "nano"
+        },
+        "forced": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "NPC template (`render.npc_template`) -> element (`light` ... `nature`): champions the live\nserver gave a forced element aura (Crazy Kotaki 1044 nature, Bull the Armsmaster 1049\ntech). They count as champions whatever their health, wear `forced_rings`' buff and cast\nthat element's aura.",
+          "type": "object"
+        },
+        "forced_rings": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "Element -> the forced aura buff (586164 ... 586168 \"XX_champion forced <element> aura\",\ntheir EffectPackages the element's ground circle).",
+          "type": "object"
+        },
+        "out_of_combat": {
+          "$ref": "#/$defs/Duration",
+          "description": "The NPC is out of combat (the aura's pulses stop) this long after its last attack\n(tweak NPCBreakOOCTime)."
+        },
+        "power_per_level": {
+          "description": "... taken as level x this.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ring": {
+          "default": 0,
+          "description": "The buff a champion wears from its spawn until it is defeated, whose EffectPackage is the\nring at its feet: 581634 \"XX_champion aura random selector\" (162435,\nparticle_generic_champion_aura). Live sent the champions' (forced ones, below) in their\nfull update. 0: none.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer",
+          "x-lmoxide-client": "nano"
+        }
+      },
+      "required": ["aura_min_power_level", "power_per_level", "out_of_combat", "auras"],
+      "type": "object"
+    },
+    "Cinematic": {
+      "additionalProperties": false,
+      "description": "One narrated cinematic, played once per character.",
+      "properties": {
+        "comment": {
+          "description": "Where it plays and how sure that is.",
+          "type": "string"
+        },
+        "effect_package": {
+          "description": "The client effect package (RDB 1000622).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer",
+          "x-lmoxide-client": "effect_package"
+        },
+        "length": {
+          "$ref": "#/$defs/Duration",
+          "description": "How long it runs."
+        },
+        "requires": {
+          "description": "Plays only for a player with all these tags ...",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "tag": {
+          "description": "The lore flag (\"Cinematic Flags\") it sets, which also marks it seen; none: the server\nkeeps that itself.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        },
+        "text": {
+          "description": "Its narration (TDB 50000 instance).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "then_dialogue": {
+          "description": "The dialogue the server starts when it ends (`dialogue/...`).",
+          "type": ["string", "null"],
+          "x-lmoxide-ref": ["dialogue"]
+        },
+        "unless": {
+          "description": "... and none of these.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": ["effect_package", "text", "length"],
+      "type": "object"
+    },
+    "Combat": {
+      "additionalProperties": false,
+      "properties": {
+        "health_per_level": {
+          "format": "float",
+          "type": "number"
+        },
+        "level": {
+          "description": "Players' level (all minifigures fight at this level without --progression).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "power_rating_all": {
+          "format": "float",
+          "type": "number"
+        },
+        "star_factor": {
+          "format": "float",
+          "type": "number"
+        },
+        "stun_linger": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Duration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Players' stuns on enemies (Petrifying Gaze, Touch of Midas, the Wacky Witch's...) last\nthis long after they land. Unset: the stun's own TimeExist (Petrifying Gaze: 3 s after\nthe gaze's last tick, as on live)."
+        },
+        "this_attack": {
+          "$ref": "#/$defs/Duration",
+          "description": "How long \"this attack\" lasts for procs that change an attack's hits (an area attack\nhits several enemies): Berserker's strike, Knockback."
+        },
+        "variance": {
+          "$ref": "#/$defs/Ratio",
+          "description": "Damage varies by this share either way."
+        }
+      },
+      "required": ["level", "health_per_level", "star_factor", "power_rating_all", "variance", "this_attack"],
+      "type": "object"
+    },
+    "Duration": {
+      "anyOf": [
+        {
+          "pattern": "^\\s*-?[0-9.]+\\s*(ms|s|m|h)?\\s*$",
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "description": "A length of time: \"1.5s\", \"200ms\", \"2m\", \"1h\", or a number of seconds",
+      "x-lmoxide-unit": "duration"
+    },
+    "Elements": {
+      "additionalProperties": false,
+      "description": "Zone elements (the playfield controllers 464871 / 517564 / 517102 and DoElementalAffinity).",
+      "properties": {
+        "affinity": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Elemental Affinity (an upgrade with the stat `elemental_affinity`) in a zone of the\nminifigure's element: its role (`striker`, `defender`, `builder`) -> buff.",
+          "type": "object",
+          "x-lmoxide-ref": ["buff"]
+        },
+        "wrong_element": {
+          "description": "A minifigure whose element isn't the zone's gets this buff (the controller's Wrong\nElement; which controller each zone used is unknown).",
+          "type": ["string", "null"],
+          "x-lmoxide-ref": ["buff"]
+        }
+      },
+      "type": "object"
+    },
+    "EnemyAbilities": {
+      "additionalProperties": false,
+      "description": "Enemies' support abilities no client spell describes (server enemy_abilities.rs). The\nclient has their effects (and animations), not who cast them how: the numbers are guesses.",
+      "properties": {
+        "healers": {
+          "items": {
+            "$ref": "#/$defs/EnemyHealer"
+          },
+          "type": "array"
+        },
+        "heals_bosses": {
+          "default": true,
+          "description": "Healers heal bosses too (the user thinks live did).",
+          "type": "boolean"
+        },
+        "shields": {
+          "items": {
+            "$ref": "#/$defs/EnemyShield"
+          },
+          "type": "array"
+        },
+        "totems": {
+          "items": {
+            "$ref": "#/$defs/EnemyTotem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "EnemyHealer": {
+      "additionalProperties": false,
+      "description": "An enemy that heals a hurt ally (the Medic).",
+      "properties": {
+        "below": {
+          "$ref": "#/$defs/Ratio",
+          "description": "Heals an ally (not itself) below this share of its maximum."
+        },
+        "cooldown": {
+          "$ref": "#/$defs/Duration"
+        },
+        "heal": {
+          "$ref": "#/$defs/Ratio",
+          "description": "Health given, a share of the healed ally's maximum."
+        },
+        "heal_effect": {
+          "description": "Played on the ally when healed.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        },
+        "npcs": {
+          "description": "The enemies (their looks: every NPC with the same monster data heals).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-lmoxide-ref": ["npc"]
+        },
+        "projectile_effect": {
+          "description": "Played from the healer at the ally (a thrown bottle).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        },
+        "range": {
+          "description": "How far away the ally may be (m).",
+          "format": "float",
+          "type": "number"
+        },
+        "travel": {
+          "$ref": "#/$defs/Duration",
+          "description": "The heal lands this long after the cast (the thrown bottle's flight)."
+        }
+      },
+      "required": ["npcs", "heal", "below", "range", "cooldown", "travel"],
+      "type": "object"
+    },
+    "EnemyShield": {
+      "additionalProperties": false,
+      "description": "An enemy that shields itself or allies for a while (Skeleton Trident, Space Merc Defender).",
+      "properties": {
+        "cast_effect": {
+          "description": "Played on the caster when it casts.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        },
+        "cooldown": {
+          "$ref": "#/$defs/Duration",
+          "description": "From one shield's start to the next one's."
+        },
+        "duration": {
+          "$ref": "#/$defs/Duration"
+        },
+        "effect": {
+          "description": "Shown on the shielded while it lasts.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        },
+        "npcs": {
+          "description": "The enemies (by monster data, as healers).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-lmoxide-ref": ["npc"]
+        },
+        "on": {
+          "$ref": "#/$defs/ShieldOn",
+          "default": "itself"
+        },
+        "projectile_effect": {
+          "description": "Played from the caster at a shielded ally.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        },
+        "range": {
+          "default": 0.0,
+          "description": "`ally`: how far away the ally may be; `area`: the radius (m).",
+          "format": "float",
+          "type": "number"
+        },
+        "taken": {
+          "$ref": "#/$defs/Ratio",
+          "description": "Damage a shielded enemy still takes: 0% none at all, 50% half."
+        }
+      },
+      "required": ["npcs", "taken", "duration", "cooldown"],
+      "type": "object"
+    },
+    "EnemyTotem": {
+      "additionalProperties": false,
+      "description": "An enemy that marks the ground under a player and drops something on it after a moment (the\nWitch Doctor's tiki totem), on its own cooldown besides its attacks. With `spell` that client\nspell is cast at the player (its animation, ground effect and hit); otherwise the server\nshows `effect` and hits within `radius` after `delay` itself.",
+      "properties": {
+        "ability_mod": {
+          "description": "Without `spell`: the hit, the enemy's damage x this (as a spell's AbilityMod).",
+          "format": "float",
+          "type": "number"
+        },
+        "cooldown": {
+          "$ref": "#/$defs/Duration"
+        },
+        "delay": {
+          "$ref": "#/$defs/Duration",
+          "description": "Without `spell`: from the mark to the hit."
+        },
+        "drop_effect": {
+          "description": "Played on the mark when it hits.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        },
+        "effect": {
+          "description": "Played on the caster (code hook \"charge\") and on the mark (hook \"onhit\").",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        },
+        "min_range": {
+          "description": "...but not closer than this (m): up close it uses its attacks (the Witch Doctor his knife).",
+          "format": "float",
+          "type": "number"
+        },
+        "npcs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-lmoxide-ref": ["npc"]
+        },
+        "radius": {
+          "description": "Without `spell`: players within this of the mark are hit (m).",
+          "format": "float",
+          "type": "number"
+        },
+        "range": {
+          "description": "Cast at players this close (m).",
+          "format": "float",
+          "type": "number"
+        },
+        "spell": {
+          "description": "The skill cast (its client spell).",
+          "type": ["string", "null"],
+          "x-lmoxide-ref": ["skill"]
+        },
+        "stun_buff": {
+          "description": "A buff given to the players hit (a stun), for `stun_time`.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        },
+        "stun_time": {
+          "$ref": "#/$defs/Duration"
+        }
+      },
+      "required": ["npcs", "range", "cooldown"],
+      "type": "object"
+    },
+    "Faction": {
+      "additionalProperties": false,
+      "description": "A side of enemies (`npc.factions`): its name and the looks (monster data) on it.",
+      "properties": {
+        "monster_data": {
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "monster_data"],
+      "type": "object"
+    },
+    "Health": {
+      "additionalProperties": false,
+      "description": "Potions, health orbs and level-ups (the server Lua shipped with the client).",
+      "properties": {
+        "barely_alive_below": {
+          "$ref": "#/$defs/Ratio",
+          "description": "Drinking one at or below this share of health adds `barely_alive_tag` (\"Close Call!\")."
+        },
+        "barely_alive_tag": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer",
+          "x-lmoxide-client": "lore"
+        },
+        "level_up_knockaway": {
+          "$ref": "#/$defs/Knockaway",
+          "description": "A level-up heals fully and knocks the enemies around away (script 990, spell 423601)."
+        },
+        "potion_heal": {
+          "$ref": "#/$defs/Ratio",
+          "description": "A Potion of Health heals this share of the maximum (script 464: `life * 0.8`)."
+        }
+      },
+      "required": ["potion_heal", "barely_alive_below", "barely_alive_tag", "level_up_knockaway"],
+      "type": "object"
+    },
+    "Homestone": {
+      "additionalProperties": false,
+      "description": "The Homestone (server homestone.rs). A dialogue's `spawn <hash>` gives its item\n(`[Give Homestone]{spawn SLXS 1 m}`, text 823; the live capture's AddItem carries the hash),\nwhose actions put the spell on its shortcut; the spell is game action 637122\n(`ga_teleportplayer` with `Teleport_X=330;Teleport_Y=49;Teleport_Z=67;Teleport_Rotation=45;\nTeleportPlayfieldID=1200;DenyFromEndless=1`).",
+      "properties": {
+        "arrival": {
+          "$ref": "#/$defs/Point"
+        },
+        "cast": {
+          "$ref": "#/$defs/Duration",
+          "description": "The cast: nano 637122's ItemDelay, and its effect package (the hearthstone particles,\n5 s) on the caster."
+        },
+        "denied_text": {
+          "description": "Refused in a Lost Creations level (DenyFromEndless), with this line (TDB 50018 8617458).",
+          "type": "string"
+        },
+        "effect_package": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer",
+          "x-lmoxide-client": "effect_package"
+        },
+        "hash": {
+          "description": "The `spawn <hash>` that gives it (empty: nothing gives it).",
+          "type": "string"
+        },
+        "item": {
+          "description": "\"XX_Item that gives Homestone\" (LearnSpell, AddToShortcutbar).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer",
+          "x-lmoxide-client": "item"
+        },
+        "shortcut": {
+          "description": "The shortcut bar position the item puts the spell on.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "spell": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer",
+          "x-lmoxide-client": "spell"
+        },
+        "world": {
+          "description": "Where it goes.",
+          "type": "string",
+          "x-lmoxide-ref": ["world"]
+        }
+      },
+      "required": ["hash", "item", "spell", "shortcut", "cast", "effect_package", "world", "arrival", "denied_text"],
+      "type": "object"
+    },
+    "Knockaway": {
+      "additionalProperties": false,
+      "description": "A push away from a point (the client's AreaKnockaway: Radius, Distance, Speed).",
+      "properties": {
+        "distance": {
+          "format": "float",
+          "type": "number"
+        },
+        "radius": {
+          "format": "float",
+          "type": "number"
+        },
+        "speed": {
+          "format": "float",
+          "type": "number"
+        },
+        "spell": {
+          "description": "The client spell that does it (shown).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        }
+      },
+      "required": ["radius", "distance", "speed"],
+      "type": "object"
+    },
+    "LevelUpTag": {
+      "additionalProperties": false,
+      "description": "A tag the level script of `level` adds (`player:addtag`).",
+      "properties": {
+        "level": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "script": {
+          "description": "The client Lua script it comes from (shown).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        },
+        "tag": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer",
+          "x-lmoxide-client": "lore"
+        }
+      },
+      "required": ["level", "tag"],
+      "type": "object"
+    },
+    "Loot": {
+      "additionalProperties": false,
+      "properties": {
+        "bag_dynel_type": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "bag_interaction_radius": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "bag_lifetime": {
+          "$ref": "#/$defs/Duration"
+        },
+        "bag_public_after": {
+          "$ref": "#/$defs/Duration",
+          "description": "A bag nobody has looted from opens to every player after this long."
+        },
+        "bag_template": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "items": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Items the loot rules name (`star`, `health_orb`, `potion`, `stars_25`, ...).",
+          "type": "object"
+        },
+        "npc_power": {
+          "default": 0,
+          "description": "An enemy's or smashable's loot power level per its level, when its template has no\n`stats.power_level` (the client's NPC PowerLevel stat 499).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "power": {
+          "$ref": "#/$defs/LootPower",
+          "default": {},
+          "description": "How a roll's loot power level changes what drops."
+        },
+        "power_caps": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "Super-region -> the highest loot power level its chests and quest rewards roll at\n(DoSuperChestPowerLevel: Pirate 1000, Medieval 1500, Space 2000, Mythology 2500, Dino 3000).",
+          "type": "object"
+        },
+        "power_per_level": {
+          "default": 0,
+          "description": "Loot power level per player level (the server Lua: `playerLevel * 100`).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "quest_power_caps": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "Quest rewards (the \"Quest Completion Loot Spawner\" scripts): playfield thousands\n(`4000` = 4000-4999) -> the highest power there; other playfields (the hub,\nmicro-dungeons) aren't capped.",
+          "type": "object"
+        },
+        "quest_power_floors": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "Quest rewards: playfield thousands -> the lowest power there (the scripts' Dino branch\nuses math.max where the others use math.min: at least 3000 in 6000-6999).",
+          "type": "object"
+        },
+        "quest_rewards": {
+          "additionalProperties": {
+            "$ref": "#/$defs/QuestReward"
+          },
+          "description": "A quest's reward item (client template, the quest's `rewards`) -> the loot bag it drops at\nthe player when the quest (or story step) is done.",
+          "type": "object"
+        },
+        "share_range": {
+          "description": "Teammates within this distance of a kill get their own bag (m).",
+          "format": "float",
+          "type": "number"
+        },
+        "tables": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Which loot table each source rolls (`smashable`, `enemy`, `champion`, `boss`, `chest`,\n`member_chest`).",
+          "type": "object"
+        }
+      },
+      "required": [
+        "share_range",
+        "bag_lifetime",
+        "bag_public_after",
+        "bag_template",
+        "bag_dynel_type",
+        "bag_interaction_radius",
+        "tables",
+        "items"
+      ],
+      "type": "object"
+    },
+    "LootPower": {
+      "additionalProperties": false,
+      "description": "How the loot power level (player or NPC level x 100, capped by super-region; the client's\n`gethashfromloot(table, power, ...)`) changes a roll. The live tables' scaling was server\ndata: every curve is (power, factor) points, linear between them and flat beyond the ends;\nnone: factor 1.",
+      "properties": {
+        "bags": {
+          "description": "Chances of entries that drop minifigure bags times this.",
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "parts": {
+          "description": "Chances of entries that drop minifigure parts times this.",
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "stars": {
+          "description": "Single stars (`stars` counts) times this, rounded (never below 1 when the entry drops any).",
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "tier_window": {
+          "description": "Entries with a `power_tier` above power + this are skipped; none: tiers don't limit drops.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        }
+      },
+      "type": "object"
+    },
+    "LostCreations": {
+      "additionalProperties": false,
+      "description": "The Lost Creations: how a run goes (docs/LOST-CREATIONS.md).",
+      "properties": {
+        "achievement_minifigs": {
+          "$ref": "#/$defs/AchievementMinifigs",
+          "default": "unsmashed",
+          "description": "Which of a player's minifigures a completed level counts for (the levels 5, 10 and 15\nachievements)."
+        },
+        "button_arrow_buff": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "button_effect": {
+          "description": "The effect package played on the button when the countdown starts.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cant_equip_buff": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cant_resurrect_buff": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "continue_time": {
+          "$ref": "#/$defs/Duration",
+          "description": "How long a player at the exit door has to answer Continue / End Run (no answer: End Run)."
+        },
+        "element_block": {
+          "description": "The run's element changes every this many levels.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "enemy_loot": {
+          "description": "What enemies drop inside a run (hearts only; smashables drop as anywhere).",
+          "type": "string",
+          "x-lmoxide-ref": ["loot"]
+        },
+        "entry_door": {
+          "description": "The door that opens the \"Lost Creations\" window (door guid, in `entry_world`).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "entry_world": {
+          "type": "string",
+          "x-lmoxide-ref": ["world"]
+        },
+        "force_level": {
+          "description": "For testing: every level is this one (`lc/...`), the Gatekeeper's too (unset: any).",
+          "type": ["string", "null"],
+          "x-lmoxide-ref": ["lc"]
+        },
+        "gatekeeper_adds_vanish": {
+          "description": "The Gatekeeper defeated, the enemies its skills summoned go too (unknown on live; the\nuser's guess: they stay and fight on).",
+          "type": "boolean"
+        },
+        "gatekeeper_every": {
+          "description": "Every this many levels the Gatekeeper's level comes (5, 10, ...), and only then.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "health_per_level": {
+          "default": 0.0,
+          "description": "How much more health a level's wave enemies (the Gatekeepers too) have on each level of\nthe run after the first: health × (1 + this × (level − 1)). 0: the same on every level.",
+          "format": "float",
+          "type": "number"
+        },
+        "invitation_time": {
+          "$ref": "#/$defs/Duration",
+          "description": "How long teammates have to answer the invitation (no answer: as Cancel)."
+        },
+        "level_time": {
+          "$ref": "#/$defs/Duration",
+          "description": "How long a level runs (the timer)."
+        },
+        "levels_per_pool": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "parts_per_pool": {
+          "description": "Parts per unlocked pool: from, to (each a part of either minifigure of the pool).",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "requirement_quest": {
+          "description": "The quest (hash) the entry window requires, \"Test your mettle inside the Gauntlet\" (the\nclient checks the journal: story `window_quests`).",
+          "type": "string"
+        },
+        "reward_chest": {
+          "description": "The chest a player's rewards come in: it drops where it stands when they walk into the\nTreasure Chamber's `BA_TriggerDropLoot`; opening it drops the parts.",
+          "type": "string",
+          "x-lmoxide-ref": ["item"]
+        },
+        "reward_chest_pos": {
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "reward_pools": {
+          "description": "The reward pools, lowest first (`minifig/...`): one more is unlocked every\n`levels_per_pool` levels completed.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array",
+          "x-lmoxide-ref": ["minifig"]
+        },
+        "smashed_delay": {
+          "$ref": "#/$defs/Duration",
+          "description": "After the whole team of a player is smashed, before they go to the Treasure Chamber (the\n\"You were smashed!\" splash)."
+        },
+        "spawn_spread": {
+          "description": "How far (m) the second and later enemies of a spawn's `count` land from its point, when\nthe point gives no `spread` (live Monster Laboratory: 1.0-1.6 m).",
+          "format": "float",
+          "type": "number"
+        },
+        "timer_buff": {
+          "description": "The client's buffs: the level timer (the HUD's clock), no equipping, no rebuilds; the\nstart button's arrow.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "treasure_arrival": {
+          "$ref": "#/$defs/Point"
+        },
+        "treasure_chamber": {
+          "description": "Where players go when their run ends.",
+          "type": "string",
+          "x-lmoxide-ref": ["world"]
+        },
+        "warmup": {
+          "$ref": "#/$defs/Duration",
+          "description": "The countdown after Start, before the start gate opens."
+        },
+        "wave_particle": {
+          "description": "The pads' spawn particle (live: 542337, blue).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "wave_telegraph": {
+          "$ref": "#/$defs/Duration",
+          "description": "Before a level's wave spawns, each point it uses shows `wave_particle` this long (live\nMonster Laboratory: 2.0 s, then the enemies; the only pause between waves)."
+        }
+      },
+      "required": [
+        "entry_door",
+        "entry_world",
+        "level_time",
+        "warmup",
+        "invitation_time",
+        "continue_time",
+        "smashed_delay",
+        "gatekeeper_every",
+        "element_block",
+        "treasure_chamber",
+        "treasure_arrival",
+        "reward_chest",
+        "reward_chest_pos",
+        "enemy_loot",
+        "reward_pools",
+        "levels_per_pool",
+        "parts_per_pool",
+        "timer_buff",
+        "cant_equip_buff",
+        "cant_resurrect_buff",
+        "button_arrow_buff",
+        "button_effect",
+        "spawn_spread",
+        "wave_telegraph",
+        "wave_particle",
+        "gatekeeper_adds_vanish"
+      ],
+      "type": "object"
+    },
+    "MovementDefault": {
+      "additionalProperties": false,
+      "description": "The movement set of an NPC without its own `movement`, by kind.",
+      "properties": {
+        "enemy": {
+          "description": "Enemies and friendly fighters.",
+          "type": "string"
+        },
+        "other": {
+          "description": "Friendly NPCs, pets and the rest.",
+          "type": "string"
+        }
+      },
+      "required": ["enemy", "other"],
+      "type": "object"
+    },
+    "MovementSet": {
+      "additionalProperties": false,
+      "description": "The client's movement sets (RDB 1010205 `movementset`; monster data names them). The speed\nstats an NPC gets: 1396 MovementWalkSpeed = `walk` (basewalkspeed), 1397 MovementRunSpeed =\n`run`, 1398 MovementSprintSpeed = `sprint`, 1399 MovementWalkBackwardsSpeed =\n`walk_backwards` (basereversewalkspeed), 1400 MovementChargeSpeed = `charge` (dashes).",
+      "properties": {
+        "charge": {
+          "format": "float",
+          "type": "number"
+        },
+        "id": {
+          "description": "The client's id (RDB 1010205) and name.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "run": {
+          "format": "float",
+          "type": "number"
+        },
+        "sprint": {
+          "format": "float",
+          "type": "number"
+        },
+        "walk": {
+          "format": "float",
+          "type": "number"
+        },
+        "walk_backwards": {
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": ["id", "name", "walk", "run", "sprint", "walk_backwards", "charge"],
+      "type": "object"
+    },
+    "NpcLife": {
+      "additionalProperties": false,
+      "description": "NPC life on the live server: life = base[level] x the template's life factor.",
+      "properties": {
+        "base": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "interpolation": {
+          "type": "string"
+        }
+      },
+      "required": ["interpolation", "base"],
+      "type": "object"
+    },
+    "NpcTunables": {
+      "additionalProperties": false,
+      "properties": {
+        "factions": {
+          "description": "Rival sides of enemies in every world: enemies of different sides that meet attack each\nother (as well as players). A world's `npc_fights.rivals` comes first there.",
+          "items": {
+            "$ref": "#/$defs/Faction"
+          },
+          "type": "array"
+        },
+        "movement_default": {
+          "$ref": "#/$defs/MovementDefault",
+          "default": {
+            "enemy": "",
+            "other": ""
+          }
+        },
+        "movement_sets": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MovementSet"
+          },
+          "description": "The client's movement sets by slug (npc `movement.set`).",
+          "type": "object"
+        },
+        "regen_delay": {
+          "$ref": "#/$defs/Duration",
+          "description": "Out of combat this long after the last hit taken, enemy attack or damage dealt to an\nenemy before health comes back at `regen_share`."
+        },
+        "regen_share": {
+          "$ref": "#/$defs/Ratio",
+          "description": "Share of maximum health per tick out of combat (rounded down)."
+        },
+        "regen_share_in_combat": {
+          "$ref": "#/$defs/Ratio",
+          "description": "Share of maximum health per tick in combat (rounded down)."
+        },
+        "regen_tick": {
+          "$ref": "#/$defs/Duration"
+        }
+      },
+      "required": ["regen_delay", "regen_tick", "regen_share", "regen_share_in_combat"],
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "description": "A point with a facing.",
+      "properties": {
+        "pos": {
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array",
+          "x-lmoxide-position": true
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "x-lmoxide-rotation": true
+        }
+      },
+      "required": ["pos"],
+      "type": "object"
+    },
+    "Progression": {
+      "additionalProperties": false,
+      "properties": {
+        "level_caps": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "Super-region (world `super_region`) -> the level cap there; none: no cap.",
+          "type": "object"
+        },
+        "level_up_effect": {
+          "description": "A level-up plays this effect package on the player: the level toast (the level scripts\n556-585 and 1015, \"Level toast hack\": `addeffect{effectid=162167}`).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"],
+          "x-lmoxide-client": "effect_package"
+        },
+        "level_up_tags": {
+          "description": "Tags the level scripts add when the player reaches a level.",
+          "items": {
+            "$ref": "#/$defs/LevelUpTag"
+          },
+          "type": "array"
+        },
+        "minifigure_xp": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "Minifigure rank -> stars needed.",
+          "type": "object"
+        },
+        "rank_player_level": {
+          "description": "Player level needed per minifigure rank.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": ["minifigure_xp", "rank_player_level"],
+      "type": "object"
+    },
+    "QuestReward": {
+      "additionalProperties": false,
+      "description": "What a quest's reward item drops.",
+      "properties": {
+        "power": {
+          "description": "A fixed power level (its script passes a number, e.g. 0); none: the quest rule (the\nplayer's level x `power_per_level`, `quest_power_caps`, `quest_power_floors`).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": ["integer", "null"]
+        },
+        "table": {
+          "type": "string",
+          "x-lmoxide-ref": ["loot"]
+        }
+      },
+      "required": ["table"],
+      "type": "object"
+    },
+    "Rarity": {
+      "additionalProperties": false,
+      "description": "How rare each minifigure's bag and parts are.",
+      "properties": {
+        "default": {
+          "type": "string"
+        },
+        "part_locations": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "Part location -> weight.",
+          "type": "object"
+        },
+        "tiers": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "Tier -> weight.",
+          "type": "object"
+        }
+      },
+      "required": ["tiers", "default", "part_locations"],
+      "type": "object"
+    },
+    "Ratio": {
+      "anyOf": [
+        {
+          "pattern": "^\\s*-?[0-9.]+\\s*%\\s*$",
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "description": "A share: \"20%\" or a fraction (0.2)",
+      "x-lmoxide-unit": "ratio"
+    },
+    "Rot": {
+      "anyOf": [
+        {
+          "format": "float",
+          "type": "number"
+        },
+        {
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        }
+      ],
+      "description": "Which way something faces: a heading (radians about the up axis) or a quaternion\n`[x, y, z, w]` as the client stores it."
+    },
+    "ShieldOn": {
+      "description": "Who an enemy's shield covers.",
+      "oneOf": [
+        {
+          "const": "itself",
+          "description": "The enemy itself.",
+          "type": "string"
+        },
+        {
+          "const": "ally",
+          "description": "The most hurt unshielded ally in `range` (else itself).",
+          "type": "string"
+        },
+        {
+          "const": "area",
+          "description": "Itself and every ally within `radius`.",
+          "type": "string"
+        }
+      ]
+    },
+    "Smashed": {
+      "additionalProperties": false,
+      "description": "Smashed minifigures (scripts 973 and 3804, \"minifigure swapper smashed\").",
+      "properties": {
+        "everyone_member": {
+          "description": "Whether players count as members (LMOxide: everyone is).",
+          "type": "boolean"
+        },
+        "free_rebuild": {
+          "$ref": "#/$defs/Duration",
+          "description": "The rebuild time of members (a subscribed account or UseMemberSmashedTimer) and in\n`free_super_regions`."
+        },
+        "free_super_regions": {
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "immunity": {
+          "$ref": "#/$defs/Duration",
+          "description": "... and the next minifigure can't be hurt for this long (465943, MitigationOverrideFlat 100)."
+        },
+        "immunity_nano": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer",
+          "x-lmoxide-client": "nano"
+        },
+        "knockaway": {
+          "$ref": "#/$defs/Knockaway",
+          "description": "The swap pushes the enemies around away (465935) ..."
+        },
+        "rebuild_by_level": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Duration"
+          },
+          "description": "Rebuild time by player level: the entry of the highest listed level at or below the\nplayer's.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "rebuild_by_level",
+        "free_rebuild",
+        "free_super_regions",
+        "everyone_member",
+        "knockaway",
+        "immunity",
+        "immunity_nano"
+      ],
+      "type": "object"
+    },
+    "Story": {
+      "additionalProperties": false,
+      "description": "The story (story.rs; research/lmoxide-notes/client-survey/story.md).",
+      "properties": {
+        "cinematics": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Cinematic"
+          },
+          "description": "The narrated cinematics by name (a trigger's `cinematic` action names one): client effect\npackages with a CinematicState timeline, the narrator's subtitles TDB 50000. Live started\nthem with an EffectPackageIIR on the player.",
+          "type": "object"
+        },
+        "pickup_drop_chance": {
+          "$ref": "#/$defs/Ratio",
+          "default": "100%",
+          "description": "A quest pickup quest's `dropped_by` defeat drops one of its pickups this often (not in the\nclient)."
+        },
+        "repeat_conversation_minifigures": {
+          "default": false,
+          "description": "A pocket adventure whose minifigure a conversation gives (the Monkey Cave's Island\nWarrior rescue) gives it again on later clears, as a bag, once that conversation has\nplayed (it plays once). False (the user's choice, 2026-10-29): only the conversation does.",
+          "type": "boolean"
+        },
+        "spawn_minifigures": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "A dialogue's `spawn <hash>` that is no quest: the minifigure it gives, straight into the\ncollection with the client's \"You got a new minifigure\" window\n(`[Give Swashbuckler]{spawn 7LLT 1 m}`; the other hashes are guesses by the texts' words,\ndocs/TUNABLES.md \"Story\").",
+          "type": "object",
+          "x-lmoxide-ref": ["minifig"]
+        },
+        "window_quests": {
+          "additionalProperties": {
+            "items": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "description": "Main quest -> the quests the teleport windows (RDB 1000644 `required_quest_task_hash`) and\nthe Lost Creations entry window require.",
+          "type": "object"
+        },
+        "windows_unlocked": {
+          "default": true,
+          "description": "Every teleport window is open, whatever the story: the login journal lists\n`window_quests` as completed (the windows check CoreJournalHolder::HasEverCompletedQuest\nfor their required quest). False: as live, a window opens once its quest is really done.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`tunables.json`: every global number the server uses.",
+  "properties": {
+    "achievements": {
+      "$ref": "#/$defs/AchievementTunables",
+      "default": {
+        "target_minifigs": "unsmashed"
+      },
+      "description": "Who achievements count for."
+    },
+    "champions": {
+      "$ref": "#/$defs/Champions",
+      "default": {
+        "aura_min_power_level": 0,
+        "auras": {},
+        "boss_ring": 0,
+        "out_of_combat": "0s",
+        "power_per_level": 0,
+        "ring": 0
+      },
+      "description": "Champions' element auras."
+    },
+    "combat": {
+      "$ref": "#/$defs/Combat"
+    },
+    "elements": {
+      "$ref": "#/$defs/Elements",
+      "default": {},
+      "description": "Zone elements: Wrong Element and Elemental Affinity."
+    },
+    "enemy_abilities": {
+      "$ref": "#/$defs/EnemyAbilities",
+      "default": {
+        "heals_bosses": false
+      },
+      "description": "Enemies' support abilities no client spell describes: healers, shields, the Witch\nDoctor's totem (server enemy_abilities.rs)."
+    },
+    "health": {
+      "$ref": "#/$defs/Health",
+      "default": {
+        "barely_alive_below": "0%",
+        "barely_alive_tag": 0,
+        "level_up_knockaway": {
+          "distance": 0.0,
+          "radius": 0.0,
+          "speed": 0.0
+        },
+        "potion_heal": "0%"
+      },
+      "description": "Potions, health orbs and level-ups."
+    },
+    "homestone": {
+      "$ref": "#/$defs/Homestone",
+      "default": {
+        "arrival": {
+          "pos": [0.0, 0.0, 0.0]
+        },
+        "cast": "0s",
+        "denied_text": "",
+        "effect_package": 0,
+        "hash": "",
+        "item": 0,
+        "shortcut": 0,
+        "spell": 0,
+        "world": ""
+      },
+      "description": "The Homestone: the jail escape gives it, its spell returns to the LEGO Center."
+    },
+    "loot": {
+      "$ref": "#/$defs/Loot"
+    },
+    "lost_creations": {
+      "$ref": "#/$defs/LostCreations",
+      "default": {
+        "achievement_minifigs": "unsmashed",
+        "button_arrow_buff": 0,
+        "button_effect": 0,
+        "cant_equip_buff": 0,
+        "cant_resurrect_buff": 0,
+        "continue_time": "0s",
+        "element_block": 0,
+        "enemy_loot": "",
+        "entry_door": 0,
+        "entry_world": "",
+        "gatekeeper_adds_vanish": false,
+        "gatekeeper_every": 0,
+        "health_per_level": 0.0,
+        "invitation_time": "0s",
+        "level_time": "0s",
+        "levels_per_pool": 0,
+        "parts_per_pool": [0, 0],
+        "reward_chest": "",
+        "reward_chest_pos": [0.0, 0.0, 0.0],
+        "reward_pools": [],
+        "smashed_delay": "0s",
+        "spawn_spread": 0.0,
+        "timer_buff": 0,
+        "treasure_arrival": {
+          "pos": [0.0, 0.0, 0.0]
+        },
+        "treasure_chamber": "",
+        "warmup": "0s",
+        "wave_particle": 0,
+        "wave_telegraph": "0s"
+      },
+      "description": "The Lost Creations runs (docs/LOST-CREATIONS.md; the levels are `lc` records)."
+    },
+    "minifigure_model": {
+      "description": "The client's minifigure stat model (SimpleChar_t::CalculateLife, AttackUtils): tweaks,\nplayer defaults, formulas."
+    },
+    "more": {
+      "additionalProperties": true,
+      "description": "Anything else, by name (`section.name`).",
+      "type": "object"
+    },
+    "npc": {
+      "$ref": "#/$defs/NpcTunables"
+    },
+    "npc_life": {
+      "$ref": "#/$defs/NpcLife"
+    },
+    "progression": {
+      "$ref": "#/$defs/Progression"
+    },
+    "rarity": {
+      "$ref": "#/$defs/Rarity"
+    },
+    "smashed": {
+      "$ref": "#/$defs/Smashed",
+      "default": {
+        "everyone_member": false,
+        "free_rebuild": "0s",
+        "free_super_regions": [],
+        "immunity": "0s",
+        "immunity_nano": 0,
+        "knockaway": {
+          "distance": 0.0,
+          "radius": 0.0,
+          "speed": 0.0
+        },
+        "rebuild_by_level": {}
+      },
+      "description": "Smashed minifigures: rebuild time, the swap's knockaway and immunity."
+    },
+    "story": {
+      "$ref": "#/$defs/Story",
+      "default": {
+        "pickup_drop_chance": "100%",
+        "repeat_conversation_minifigures": false,
+        "windows_unlocked": true
+      },
+      "description": "The story: narrated cinematics, quest pickups."
+    }
+  },
+  "required": ["combat", "loot", "npc", "progression", "npc_life", "rarity", "minifigure_model"],
+  "title": "Tunables",
+  "type": "object"
+}

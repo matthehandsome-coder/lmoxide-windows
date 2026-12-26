@@ -1,0 +1,14 @@
+{
+  "id": "achievement/yeti-the-lost-challenger",
+  "lore": 3049,
+  "parent": "achievement/yeti",
+  "client_name": "Yeti_Lost Creations_Get to Level 5",
+  "title": "Yeti, the Lost Challenger",
+  "text": "Complete level 5 in the Lost Creations with Yeti.",
+  "points": 25,
+  "kind": "lost_creations",
+  "minifigure": "minifig/yeti",
+  "minifigure_counter": true,
+  "n": 5,
+  "source": "client"
+}

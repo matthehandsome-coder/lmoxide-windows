@@ -1,0 +1,33 @@
+{
+  "id": "npc/spider-egg-3",
+  "name": "Spider egg",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 237267,
+    "npc_template": 984,
+    "look": "spider_eggsack",
+    "cars_group": 3
+  },
+  "level": 4,
+  "stats": {
+    "health": 105,
+    "life_factor": 0.8
+  },
+  "attack": "skill/spell-2029",
+  "skills": [
+    {
+      "skill": "skill/spider-egg-spawn",
+      "weight": 1
+    }
+  ],
+  "ai": {
+    "stationary": true,
+    "fixed_facing": true
+  },
+  "movement": {
+    "set": "monster-fast"
+  },
+  "loot": "loot/enemy",
+  "source": "client",
+  "comment": "Hatches a Spiderling as template #985 does (XX_Spawn 236107): a guess, live never showed this template (#984) hatch."
+}

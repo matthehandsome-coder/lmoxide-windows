@@ -1,0 +1,14 @@
+{
+  "id": "achievement/expert-plumber",
+  "lore": 2520,
+  "parent": "achievement/plumber",
+  "client_name": "Plumber_Upgrade 7",
+  "title": "Expert Plumber",
+  "text": "Get the seventh Plumber upgrade.",
+  "points": 25,
+  "kind": "upgrade",
+  "minifigure": "minifig/plumber",
+  "minifigure_counter": true,
+  "n": 7,
+  "source": "client"
+}

@@ -1,0 +1,757 @@
+{
+  "_comment": "Manual test setups for the `!test` chat command (devcmd.rs). Each: label, about, where to go (goto: a test target kind with an optional enemy/target name and number, or playfield with an optional pos; neither = stay here), team (minifigure names, first active; optional), spawn (enemies by name around you for 15 minutes, no respawn, casting only `spells` when given; optional), levels (gain just enough XP for that many level-ups, with progression; optional).",
+  "scenarios": [
+    {
+      "label": "smash",
+      "about": "3 Crates and 3 Barrels around you where you stand (smash animation timing, loot bags)",
+      "spawn": [
+        {
+          "name": "Crate",
+          "count": 3
+        },
+        {
+          "name": "Barrel",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "label": "chase",
+      "about": "a Musketeer camp in Pirate World that chases you (enemy movement)",
+      "goto": {
+        "kind": "enemy",
+        "name": "Musketeer"
+      }
+    },
+    {
+      "label": "boss",
+      "about": "Captain Dreadleg in the tutorial",
+      "goto": {
+        "kind": "enemy",
+        "name": "Captain Dreadleg"
+      }
+    },
+    {
+      "label": "crowd",
+      "about": "8 Pirate Corsairs around you where you stand (procs, buffs, area attacks)",
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "label": "abilities",
+      "about": "enemies with different abilities around you (npc_spells.rs): Musketeer and Space Alien Ranger shots, Space Merc Brawler slash, Pirate Corsair spin, Satyr Shaman fire, Pirate Islander Scout trap, Space Merc Blaster volley",
+      "spawn": [
+        {"name": "Musketeer", "count": 1},
+        {"name": "Space Alien Ranger", "count": 1},
+        {"name": "Space Merc Brawler", "count": 1},
+        {"name": "Pirate Corsair", "count": 1},
+        {"name": "Satyr Shaman", "count": 1},
+        {"name": "Pirate Islander Scout", "count": 1},
+        {"name": "Space Merc Blaster", "count": 1}
+      ]
+    },
+    {
+      "label": "blackheart",
+      "about": "the Pirate Grotto's Captain Dreadleg (was named Captain Blackheart) where you stand: his slash, spin (then stunned), shot and bomb",
+      "spawn": [
+        {"name": "Captain Dreadleg", "count": 1}
+      ]
+    },
+    {
+      "label": "bomb",
+      "about": "the Pirate Grotto's Captain Dreadleg where you stand, throwing only his bomb (238202: lands with a thud and a scorch, explodes 0.5 s later: 2 m around and in a cross of four 10 m arms)",
+      "spawn": [
+        {"name": "Captain Dreadleg", "count": 1, "spells": [238202]}
+      ]
+    },
+    {
+      "label": "team",
+      "about": "Astronaut, Alien Trooper and Ballerina in the hub (animations, minifigure switching, health)",
+      "goto": {
+        "playfield": 1200
+      },
+      "team": [
+        "Astronaut",
+        "Alien Trooper",
+        "Ballerina"
+      ]
+    },
+    {
+      "label": "kraken",
+      "about": "Crikey the Kraken's arena: he stays in the water past the floor and attacks from there",
+      "goto": {
+        "playfield": 4500,
+        "pos": [463.0, 100.6, 399.0]
+      }
+    },
+    {
+      "label": "darkside",
+      "about": "Planet's Dark Side, where the client hung while loading",
+      "goto": {
+        "playfield": 3210
+      }
+    },
+    {
+      "label": "monkey-kong",
+      "about": "Monkey Cave, next to Monkey Kong: defeating him starts the Island Warrior rescue, whose end gives the Island Warrior (no reward bag besides; no minifigure bags drop there, only parts)",
+      "goto": {
+        "kind": "boss",
+        "name": "Monkey Kong"
+      }
+    },
+    {
+      "label": "egg",
+      "about": "Dinosaur Rise, in Quest_Tarpit: Return the egg to the nest starts; follow the arrow to the nest (dino_egg_1/2): entering Quest_TarpitComplete completes it (!goto quest lists the Gauntlet's room exits too)",
+      "goto": {
+        "kind": "quest",
+        "name": "Return the egg to the nest"
+      }
+    },
+    {
+      "label": "combo",
+      "about": "Roman Commander with 4 Pirate Corsairs around you (Gladius Slash combo steps, hit sparks)",
+      "team": [
+        "Roman Commander",
+        "Astronaut",
+        "Ballerina"
+      ],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "label": "dialogue",
+      "about": "Video Game Guy in the tutorial: his intro dialogue starts on arrival; talk to him for the next ones (!dialog lists all)",
+      "goto": {
+        "kind": "npc",
+        "name": "Video Game Guy"
+      }
+    },
+    {
+      "label": "modes",
+      "about": "Hun Warrior, Classic King and Mr. Good and Evil with 4 Pirate Corsairs (specials that swap both attacks: Mount Up!, Royal Steed, Evil Potion)",
+      "team": ["Hun Warrior", "Classic King", "Mr. Good and Evil"],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "label": "evil",
+      "about": "Mr. Good and Evil with 4 Pirate Corsairs (Evil Potion swaps both attacks until Good Potion)",
+      "team": ["Mr. Good and Evil", "Hun Warrior", "Classic King"],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "label": "king",
+      "about": "Classic King with 4 Pirate Corsairs (Royal Steed swaps both attacks for 5 s)",
+      "team": ["Classic King", "Hun Warrior", "Mr. Good and Evil"],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "label": "sandstorm",
+      "about": "Egyptian Warrior with 4 Pirate Corsairs (Sand Storm: ground ring, dust and slow on enemies)",
+      "team": [
+        "Egyptian Warrior",
+        "Roman Commander",
+        "Astronaut"
+      ],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "label": "clouds",
+      "about": "Mythology cloud jumpers: the wind fan throws you up three clouds to the top in one go (jumppad.rs chains)",
+      "goto": {
+        "playfield": 2210,
+        "pos": [30.0, 16.2, 249.3]
+      }
+    },
+    {
+      "label": "ravine",
+      "about": "Dinosaur Rise SwampToVolcano1: across the ravine via SwampToVolcano2 to the volcano side",
+      "goto": {
+        "playfield": 6200,
+        "pos": [89.81, 64.0, 155.56]
+      }
+    },
+    {
+      "label": "catapults",
+      "about": "a pair of Medieval Kingdom catapults: each lands you next to the other one",
+      "goto": {
+        "playfield": 5200,
+        "pos": [80.0, 25.0, 256.1]
+      }
+    },
+    {
+      "label": "cannon",
+      "about": "Pirate World's cannon bricks: build it, it shoots the fort wall, the guards take you to jail (cannon.rs)",
+      "goto": {
+        "playfield": 4600,
+        "pos": [102.3, 70.0, 94.3]
+      }
+    },
+    {
+      "label": "lilies",
+      "about": "Mythology wind fan onto two lily pads across the water and up to the far bank (jumppad.rs: lilies throw on)",
+      "goto": {
+        "playfield": 2210,
+        "pos": [167.9, 42.0, 321.2]
+      }
+    },
+    {
+      "label": "portal",
+      "about": "Volcano Island, standing in the portal to Pioneer Bay: it opens only after you walked 8 m away and came back",
+      "goto": {
+        "playfield": 4210,
+        "pos": [68.9, 65.2, 33.0]
+      }
+    },
+    {
+      "label": "newchar",
+      "about": "a new character's team (the Roman Commander starter only) at the tutorial's first trigger (HUD portrait)",
+      "goto": {
+        "kind": "trigger"
+      },
+      "team": [
+        "Roman Commander"
+      ]
+    },
+    {
+      "label": "mirrors",
+      "about": "the Armory's mirror puzzle (mirrors.rs): use the mirrors to bring the light to the pedestal, which opens the Thunderbolt arena's entrance; !mirrors solve|reset",
+      "goto": {
+        "playfield": 2310,
+        "pos": [306.0, 40.0, 407.0]
+      }
+    },
+    {
+      "label": "mirrors2",
+      "about": "the Gauntlet's mirror puzzle (mirrors.rs): light both markers by the gate to open it; !mirrors solve|reset",
+      "goto": {
+        "playfield": 6300,
+        "pos": [150.0, 48.0, 172.0]
+      }
+    },
+    {
+      "label": "medusa",
+      "about": "Medusa's Lair: a gate with a mirror spot; build the mirror, its light opens the gate (gates.rs)",
+      "goto": {
+        "playfield": 2300,
+        "pos": [115.0, 28.0, 317.0]
+      }
+    },
+    {
+      "label": "plates",
+      "about": "the Gauntlet's plate room: step on all 30 plates to light them and open the east gate (plates.rs)",
+      "goto": {
+        "playfield": 6300,
+        "pos": [231.0, 48.0, 172.0]
+      }
+    },
+    {
+      "label": "pistons",
+      "about": "the Gauntlet's piston room: the pistons push out in turn and knock you off their ledge (pistons.rs)",
+      "goto": {
+        "playfield": 6300,
+        "pos": [336.0, 48.0, 168.0]
+      }
+    },
+    {
+      "label": "tiki",
+      "about": "the Gauntlet's Tiki room: build the 4 golden statues to break the skull's forcefield, dodge its fire (tiki.rs)",
+      "goto": {
+        "playfield": 6300,
+        "pos": [262.0, 48.0, 172.0]
+      }
+    },
+    {
+      "label": "ballista",
+      "about": "the Gauntlet's shooting room: use the levers to fire the two ballistas at the targets, which opens the east gate (ballista.rs)",
+      "goto": {
+        "playfield": 6300,
+        "pos": [313.0, 48.0, 173.0]
+      }
+    },
+    {
+      "label": "beachfight",
+      "about": "Isle of Yarr's Landing Beach: Commodore Moksey's navy fights the ghost pirates (Pirate Specters), and both sides attack players; both respawn (npc_fights rivals, inferred)",
+      "goto": {
+        "playfield": 4200,
+        "pos": [107.0, 70.4, 84.0]
+      }
+    },
+    {
+      "label": "knightfight",
+      "about": "Medieval Kingdom outside the town gate: Knights of the Crown fight the troll siege camp; both respawn (npc_fights.json, inferred)",
+      "goto": {
+        "playfield": 5200,
+        "pos": [96.0, 15.5, 157.0]
+      }
+    },
+    {
+      "label": "bridgefight",
+      "about": "Isle of Yarr at the Jacket Bridge: ghost pirates and the Jackets' red coats attack each other (npc_fights.json rivals, inferred)",
+      "goto": {
+        "playfield": 4200,
+        "pos": [122.0, 72.0, 120.0]
+      }
+    },
+    {
+      "label": "volleys",
+      "about": "Galaxy Trooper, Revolutionary Soldier and Lizard Man with 6 Pirate Corsairs (specials that shoot every channel tick while held: Blaster Storm, Squad, RAWR)",
+      "team": [
+        "Galaxy Trooper",
+        "Revolutionary Soldier",
+        "Lizard Man"
+      ],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "label": "lobs",
+      "about": "Galaxy Patrol, Pirate Captain and Skydiver with 6 Pirate Corsairs (thrown bombs land on the target and explode: Extra Magnetic Grenade, Cross Bomb; Skydive leaps onto the enemies)",
+      "team": [
+        "Galaxy Patrol",
+        "Pirate Captain",
+        "Skydiver"
+      ],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "label": "eggs",
+      "about": "Chicken Suit Guy, Galaxy Patrol and Pirate Captain with 3 Broken Wagons and 4 Pirate Corsairs (eggs and bombs at smashables, also at one just smashed; lobs at enemies running at you: !aim lob current|lead)",
+      "team": [
+        "Chicken Suit Guy",
+        "Galaxy Patrol",
+        "Pirate Captain"
+      ],
+      "spawn": [
+        {
+          "name": "Broken Wagon",
+          "count": 3
+        },
+        {
+          "name": "Pirate Corsair",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "label": "pulses",
+      "about": "Wizard, Cowboy and Lifeguard Guy with 6 Pirate Corsairs (Lightning Blast chains to nearby enemies, Wild Ride shoots the nearest enemy every tick, Sparkling Whirlpool hurts around you for 3 s)",
+      "team": [
+        "Wizard",
+        "Cowboy",
+        "Lifeguard Guy"
+      ],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "label": "spin",
+      "about": "Barbarian with 6 Pirate Corsairs (Spin Slash: one continuous spin while held)",
+      "team": [
+        "Barbarian",
+        "Cowboy",
+        "Ballerina"
+      ],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "label": "monsters",
+      "about": "one each of 8 enemies with generic spells (npc_spells.json `generic`): Skeleton Archer arrows, Pirate Grenadier bombs, Harpy feathers, Hound bite, Troll Heavy Hitter area smash, Spider venom, Islander Witch Doctor potions, Treant smash",
+      "spawn": [
+        {
+          "name": "Skeleton Archer",
+          "count": 1
+        },
+        {
+          "name": "Pirate Grenadier",
+          "count": 1
+        },
+        {
+          "name": "Harpy",
+          "count": 1
+        },
+        {
+          "name": "Hound",
+          "count": 1
+        },
+        {
+          "name": "Troll Heavy Hitter War",
+          "count": 1
+        },
+        {
+          "name": "Spider Red",
+          "count": 1
+        },
+        {
+          "name": "Pirate Islander Witch Doctor",
+          "count": 1
+        },
+        {
+          "name": "Treant Brown",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "label": "orbits",
+      "about": "Fortune Teller, Sad Clown, Scarecrow and Trendsetter with 6 Pirate Corsairs (orbiting shots, ProjectileType 3: Wheel of Fortune's cards circle her, From Bad to Worse's clouds circle where it was aimed, Flock of Birds, Circle of Hearts)",
+      "team": [
+        "Fortune Teller",
+        "Sad Clown",
+        "Scarecrow",
+        "Trendsetter"
+      ],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "label": "engineer",
+      "about": "two Space Merc Engineers (their bomb ring: four bombs circling the spot they cast it on, bursting on a player; and their shots)",
+      "spawn": [
+        {
+          "name": "Space Merc Engineer",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "label": "healers",
+      "about": "2 Medics with 3 Musketeers around you (enemy_abilities.rs): hurt a Musketeer below 70% and a Medic throws it a heal bottle (20% of its maximum, every 8 s)",
+      "spawn": [
+        {
+          "name": "Medic",
+          "count": 2
+        },
+        {
+          "name": "Musketeer",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "label": "shields",
+      "about": "shield enemies around you (enemy_abilities.rs): Skeleton Trident (itself, 8 s), Space Merc Defender (now his reflect: hit him for the orb) with 2 Space Merc Brawlers, Ogre Defender (everyone within 6 m, 6 s), Gremlin Warlock (an ally); shielded enemies take tunables enemy_abilities.shields[].taken (0%: nothing)",
+      "spawn": [
+        {
+          "name": "Skeleton Trident",
+          "count": 1
+        },
+        {
+          "name": "Space Merc Defender",
+          "count": 1
+        },
+        {
+          "name": "Space Merc Brawler",
+          "count": 2
+        },
+        {
+          "name": "Medieval Ogre Defender Melee War",
+          "count": 1
+        },
+        {
+          "name": "Gremlin Warlock Lvl1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "label": "totem",
+      "about": "2 Witch Doctors around you: knife stabs, and every 5 s from 3–10 m (up close only the knife) the client's XX_JuJu Totem (his totem animation, the mark under you, the hit within 2 m 1.5 s later)",
+      "spawn": [
+        {
+          "name": "Witch doctor",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "label": "pets",
+      "about": "Zombie Cheerleader, Monster Scientist and Queen with 6 Pirate Corsairs: the specials' pets (Team Zombie, Gigantuan, Queen's Guard) hit by their owner casting the pet damage spell (server Lua 4355/4463/4581: ×0.25 / ×0.5 / ×0.5 of your power; log \"pet attack: the owner casts\")",
+      "team": ["Zombie Cheerleader", "Monster Scientist", "Queen"],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "label": "heals",
+      "about": "Faun, Carpenter and Trendsetter with 4 Pirate Corsairs; !hurt 30 first (or let a friend stand by you): Healing Song heals everyone within 3 m of the Faun 1.25% every 0.25 s for 5 s, Carpenter's Craft 2% x 5 pulses within 3 m of where it was cast, each Circle of Hearts heart that hits heals the Trendsetter 10% (server Lua 4582/3242/802; log \"ability heal\")",
+      "team": ["Faun", "Carpenter", "Trendsetter"],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "label": "luaattacks",
+      "about": "Fairy, Faun, Evil Dwarf and Skater Girl with 6 Pirate Corsairs (Wrestling Champion: !test luaattacks2): the attacks done in server Lua: Shooting Stars (a star at the target), Mythic Song (two shots that alternate), Skyward Smash and Air Time (dash the whole metres to the clicked enemy, up to 10, and hit around where they land; 7.5 s / 6.5 s recast, Air Time 1 s less per enemy hit; logs \"lua: ground cast\", \"lua: alternate\", \"lua: dash by distance\")",
+      "team": ["Fairy", "Faun", "Evil Dwarf", "Skater Girl"],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "label": "luaattacks2",
+      "about": "Wrestling Champion with 6 Pirate Corsairs: Elbow Press Drop dashes the whole metres to the clicked enemy (up to 10) and lands with a 3 m hit that knocks enemies up; 7.5 s recast (log \"lua: dash by distance\")",
+      "team": ["Wrestling Champion"],
+      "spawn": [
+        {
+          "name": "Pirate Corsair",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "label": "levelup",
+      "about": "one level-up where you stand (progression; below the area's cap): full heal, knockaway, the level toast (effect 162167: particles, sound, camera shake) and the level script's tag (level 2: 393 LevelUp talking head \"You made it to Level 2\"; 6: 642 Level6Pusher); the server log says \"level scripts\"",
+      "levels": 1
+    },
+    {
+      "label": "speeds",
+      "about": "enemies with different live movement sets around you (content npcs movement, tunables npc.movement_sets): Musketeer MonsterFast (run 4.2, dash 8.4), Skeleton Axeman MonsterSlow (1.4), Forest Treeman treant (2.2, dash 12), Medieval Ogre Defender Melee War ogre (4.2, from its look), Harpy Raider harpy (4.2, dash 12), Corrupted Chicken Suit Guy satyr (4.2, dash 13.4); pull them and watch who keeps up",
+      "spawn": [
+        { "name": "Musketeer", "count": 1 },
+        { "name": "Skeleton Axeman", "count": 1 },
+        { "name": "Forest Treeman", "count": 1 },
+        { "name": "Medieval Ogre Defender Melee War", "count": 1 },
+        { "name": "Harpy Raider", "count": 1 },
+        { "name": "Corrupted Chicken Suit Guy", "count": 1 }
+      ]
+    },
+    {
+      "label": "jailwall",
+      "about": "next to the jail's cracked wall (4610): with the story at Talk to Swashbuckler (!story quest pirate 5) every hit on it is refused, area hits too (the client's quest-goal rule 446247; log \"hit refused during a story goal\"); after !story goal 9AQ4 (or talking to him) it smashes",
+      "goto": { "kind": "smashable", "name": "XX_Cracked wall" }
+    },
+    {
+      "label": "dinocamp",
+      "about": "Dino Tracker's camp in Dinosaur Rise (6200). Pieces: !story quest dino 5 (Gather elemental puzzle pieces), !story progress GBWD 2, then relog or !goto away and back: the tracker still shows 2 of 4 (it showed 0). Talk: !story progress GBWD 2 resolves it; step out and back into the camp: \"You have all the pieces already?\" plays with one Dino Tracker (the Dinosaur Wrangler on Cine_DinoTrackerSpawn1 hides while his actor is on stage)",
+      "goto": { "playfield": 6200, "pos": [198.33, 70.12, 180.03] }
+    },
+    {
+      "label": "jailwarden",
+      "about": "in the jail (4610) in front of the Jail Warden (live: level 2, 337 life, a boss bag) and his two Musketeers; the gate behind him can't be walked through until he falls, then it plays its open motion and its wall goes (log \"gate opens: its boss fell\"); the To Freedom portal is past it",
+      "goto": { "playfield": 4610, "pos": [240.0, 14.03, 290.0] }
+    },
+    {
+      "label": "grenadiers",
+      "about": "two Pirate Grenadiers: they lob the pirate_grenadier_bomb (XX_Bomb 190796, item 190832), whose fuse burns 2 s on the ground before it blows up in a cross (191106), and slash up close",
+      "spawn": [
+        {
+          "name": "Pirate Grenadier",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "label": "forestbarrier",
+      "about": "south of the Enchanted Forest's first magical barrier (5210 Collision_Barrier1): walk north into it. Before the Faerie Queen's spell it stops you; after !story quest medieval 11 and !story beat 321 (her spell: tag 434, resolves XOAJ) or talking to her after the Quarry, you hop through, both ways, and through the other three barriers too (log \"story: through a barrier\")",
+      "goto": { "playfield": 5210, "pos": [110.0, 54.0, 164.0] }
+    },
+    {
+      "label": "fortdreadleg",
+      "about": "inside the Jacket Fort (4200), west of its courtyard: with !story quest pirate 11 and !story beat 810 (the pizza delivery: tag 4161, resolves H1DR) walk east into the courtyard: Captain Dreadleg appears and fights (log \"story script\"); \"Dreadleg Escapes Again\" plays only after his defeat, then teleports you out (tag 4183: he doesn't come again)",
+      "goto": { "playfield": 4200, "pos": [282.0, 69.5, 314.0] }
+    },
+    {
+      "label": "rings",
+      "about": "a boss and champions around you: Bull the Armsmaster (forced tech champion: the tech ground circle 586166) and Gargantuan (champion by health: the generic champion ring 581634) wear theirs from the spawn; Totemus Maximus (boss) puts on the bosses' ring 161771 when he engages and takes it off 5 s after he has nobody to fight (log \"boss ring on\"); every ring comes off when its wearer is defeated",
+      "spawn": [
+        { "name": "Totemus Maximus", "count": 1 },
+        { "name": "Bull the Armsmaster ", "count": 1 },
+        { "name": "Gargantuan", "count": 1 }
+      ]
+    },
+    {
+      "label": "bees",
+      "about": "Bumblebee Girl with 4 Pirate Corsairs: Plan Bee's swarm (221524) keeps stinging x0.25 every 0.5 s for its 2 s (4 hits of spell 221524 in the log after each shot that lands); Honey Pot renews the swarm on enemies already swarmed",
+      "team": ["Bumblebee Girl"],
+      "spawn": [{ "name": "Pirate Corsair", "count": 4 }]
+    },
+    {
+      "label": "callwolves",
+      "about": "two Alpha Wolves: Call to Arms (338311) brings a Summoned Wolf (SpawnMonster E9ER) every 7.5 s while they fight; the summoned wolves don't call more (log \"spawned monster\")",
+      "spawn": [{ "name": "Alpha Wolf", "count": 2 }]
+    },
+    {
+      "label": "hatch",
+      "about": "spider eggs and Alien Pods: walk up to one and it hatches (Spider egg: a Spiderling, JVYN; Alien Pod: a Mantis Nymph, 68MJ) and breaks without loot",
+      "spawn": [
+        { "name": "Spider egg", "count": 3 },
+        { "name": "Alien Pod", "count": 2 }
+      ]
+    },
+    {
+      "label": "poisonhazard",
+      "about": "a Funhouse Poison Hazard Dummy (invisible, on the ring around you): every second a poison blob falls at a random point within 18 m of it (anchor SS34, 16 s) and leaves a puddle that hurts",
+      "spawn": [{ "name": "XX_Invisible Funhouse Poison Hazard Dummy", "count": 1 }]
+    },
+    {
+      "label": "geysirs",
+      "about": "three fire geysirs (invisible, what YY1Z spawns): each burns 2 m around itself every 0.25 s",
+      "spawn": [{ "name": "XX_Invisible Fire Geysir", "count": 3 }]
+    },
+    {
+      "label": "queensguard",
+      "about": "Queen with 6 Pirate Corsairs: Queen's Guard brings the live capture's Queen's Guard (#3002) for 10 s, not the old Royal Guard for 15 s",
+      "team": ["Queen"],
+      "spawn": [{ "name": "Pirate Corsair", "count": 6 }]
+    },
+    {
+      "label": "abduct",
+      "about": "a Space Alien Mindslicer: every 12.5 s he abducts a random minifigure 4.5 m from him (an Abducted Medic that heals, an Abducted Shaman with the Troll Shaman Swamp's look, an Abducted Doctor with the Witch Doctor's look and totems), at his level, wearing his spawncontrol buff; they go after 45 s",
+      "spawn": [{ "name": "Space Alien Mindslicer", "count": 1 }]
+    },
+    {
+      "label": "mound",
+      "about": "two Small Spider Mounds (Dinosaur Rise, level 26): within 12.5 m each spawns a Summoned Spider beside itself every 2.5 s, up to 5 alive each; the mounds never turn",
+      "spawn": [{ "name": "Small Spider Mound", "count": 2 }]
+    },
+    {
+      "label": "hurler",
+      "about": "the Crooked Tooth Hurler (Gatekeeper) and a Gremlin Warlock: the Hurler throws a Summoned Gremlin where it lands (3.5-10 m away, up to 5 alive); the Warlock shields a gremlin near it (its Defensive Tether's effect)",
+      "spawn": [
+        { "name": "Gatekeeper (Crooked Tooth Hurler)", "count": 1 },
+        { "name": "Gremlin Warlock Lvl1", "count": 1 }
+      ]
+    },
+    {
+      "label": "overlord",
+      "about": "the Alien Reaper Overlord (Gatekeeper): within 15 m he spawns four Alien Pods 2 m north, east, south and west of himself (10 s apart, up to 5 alive), beaming each, which hatch Mantis Nymphs by themselves about 7 s later; with his pods out he shoots his bolt",
+      "spawn": [{ "name": "Gatekeeper (Alien Reaper Overlord)", "count": 1 }]
+    },
+    {
+      "label": "hive",
+      "about": "two Vespid Colonies (space_buzzer_hive): within 12.5 m each spawns a Vespid beside itself every 2.5 s, up to 5 alive each (or !spawn Vespid Colony)",
+      "spawn": [{ "name": "Vespid Colony", "count": 2 }]
+    },
+    {
+      "label": "artillery",
+      "about": "the Merc Artillery Bot (Gatekeeper): from 5-20 m it shells you from its right and left cannons (firing animation, a marker where the shell lands, 2 m blast); up close it stomps (4 m, knocks you 10 m away)",
+      "spawn": [{ "name": "Gatekeeper (Merc Artillery Bot)", "count": 1 }]
+    },
+    {
+      "label": "grenadiers2",
+      "about": "two Pirate Grenadiers: their bomb (recast 5 or 7.5 s at random), their grenade (190612, its own particle and blast) and their slash up close",
+      "spawn": [{ "name": "Pirate Grenadier", "count": 2 }]
+    },
+    {
+      "label": "battlemerc",
+      "about": "two regular Bot Battle Mercs: a missile from 6-25 m with the red X where it lands, the stomp up close (knockaway); no jumping animation",
+      "spawn": [{ "name": "Bot Battle Merc", "count": 2 }]
+    },
+    {
+      "label": "defender",
+      "about": "two Space Merc Defenders: their laser shot; their reflect (the shield look) is up while they fight: hit one and it charges and fires an orb back at you, and its reflect comes back 3 s later",
+      "spawn": [{ "name": "Space Merc Defender", "count": 2 }]
+    },
+    {
+      "label": "animations",
+      "about": "enemies whose skills asked for animations their looks lack (they stood stiff), now with ones they can play: Gorgon (slash), Pirate Swashbuckler (slash), Treant Brown (smash), Troll Hornblower War (bash), Troll Ranged War (boulder throw), Lizard Man (melee hit and rawr, lizard_man_npc look); Medusa is in her lair (!tp 2300) with her boss look",
+      "spawn": [
+        { "name": "Gorgon", "count": 1 },
+        { "name": "Pirate Swashbuckler", "count": 1 },
+        { "name": "Treant Brown", "count": 1 },
+        { "name": "Troll Hornblower War", "count": 1 },
+        { "name": "Troll Ranged War", "count": 1 },
+        { "name": "Lizard Man", "count": 1 }
+      ]
+    },
+    {
+      "label": "trex",
+      "about": "the Gauntlet's T-Rex (lizard_man_npc look): melee hit, rawr (four roars down a line), stomp (feet come down on everyone within 30 m) and the bone smash (a 9 m line, knockaway)",
+      "spawn": [{ "name": "T-Rex", "count": 1 }]
+    },
+    {
+      "label": "minotaur",
+      "about": "the Minotaur: a quick smash up close and Bull Charge from up to 8 m (he runs 8 m at you at his charge speed; ×2 and a knockback)",
+      "spawn": [{ "name": "Minotaur", "count": 1 }]
+    },
+    {
+      "label": "spider",
+      "about": "a Spider Red: Skew (a bite up close), Web from up to 12 m (a lobbed web leaving a 3 m patch that slows you 50% for about 5 s), Silk Thread (hops next to you from up to 8 m) and Taunt (a 2 s roar, at most every 5 s)",
+      "spawn": [{ "name": "Spider Red", "count": 1 }]
+    },
+    {
+      "label": "trolls",
+      "about": "Troll Melee War and Swamp (smash, swing) and a Troll Heavy Hitter War (its own ground smash: no more Rampage it couldn't animate)",
+      "spawn": [
+        { "name": "Troll Melee War", "count": 1 },
+        { "name": "Troll Melee Swamp", "count": 1 },
+        { "name": "Troll Heavy Hitter War", "count": 1 }
+      ]
+    },
+    {
+      "label": "hornblower",
+      "about": "a Troll Hornblower War: he blows his horn (Call to Arms) and Crooked Tooth Ruffians come beside him, up to 5",
+      "spawn": [{ "name": "Troll Hornblower War", "count": 1 }]
+    },
+    {
+      "label": "healnpcs",
+      "about": "Faun, Carpenter and Trendsetter at friendly NPCs fighting enemies: Healing Song, Carpenter's Craft and Circle of Hearts heal them too (their share of the NPC's own maximum; log \"ability heal (NPC)\")",
+      "goto": { "kind": "fighter" },
+      "team": ["Faun", "Carpenter", "Trendsetter"]
+    },
+    {
+      "label": "brute",
+      "about": "a Crooked Tooth Brute: Trample (a 12 m charge from up to 8 m), a ground smash up close, and Rampage (swings around itself for 2 s)",
+      "spawn": [{ "name": "Crooked Tooth Brute", "count": 1 }]
+    }
+  ]
+}

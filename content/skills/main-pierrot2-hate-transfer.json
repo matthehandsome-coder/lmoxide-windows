@@ -1,0 +1,31 @@
+{
+  "id": "skill/main-pierrot2-hate-transfer",
+  "name": "main pierrot2 hate transfer",
+  "client": {
+    "spell": 245949,
+    "stats": {
+      "EffectPackage": 186450
+    },
+    "actions": {
+      "0": [
+        {
+          "type": "HateTransfer",
+          "args": {
+            "ApplyOn": 3,
+            "FloatMultiplier": 1.0
+          }
+        },
+        {
+          "type": "CastNano",
+          "args": {
+            "ApplyOn": 3,
+            "Value": 245964
+          }
+        }
+      ]
+    }
+  },
+  "minifigure": "Sad Clown: From Bad to Worse",
+  "source": "client",
+  "comment": "HateTransfer (enemies turn on the spawned anchor) isn't run by the server: the latest live version of From Bad to Worse didn't have it (user, 2026-10-29), though the client data still lists it."
+}

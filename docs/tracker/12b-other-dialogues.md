@@ -1,0 +1,95 @@
+# 12b. Other dialogues
+
+[← tracker](README.md)
+
+Tests and texts with no spoken line (camera/script only).
+
+**49/87** checked
+
+- [ ] #16 “Test NPC: What do you want?” <!-- dialogue/16 -->
+- [ ] #18 “Test NPC: You can't have me!” <!-- dialogue/18 -->
+- [ ] #19 “Test NPC: Ok, fine!” <!-- dialogue/19 -->
+- [ ] #20 “Test NPC: Yep yep!” <!-- dialogue/20 -->
+- [ ] #21 “Test NPC: Hans makes a lot of conflicts” <!-- dialogue/21 -->
+- [ ] #25 “Test NPC: what do you want to know?” <!-- dialogue/25 -->
+- [ ] #33 “Test NPC: Are you sure? It's long!” <!-- dialogue/33 -->
+- [ ] #74 “Test NPC - ignore!: The Universe expanded from an extremely hot, dense phase called the Planck epoch, in which all the matter and energy of ” <!-- dialogue/74 -->
+- [ ] #75 “(no spoken line)” <!-- dialogue/75 -->
+- [ ] #102, 103, 105 “Test: So how many do you want?” <!-- dialogue/102 -->
+- [ ] #107 “Test: The other one” <!-- dialogue/107 -->
+- [ ] #108 “Test: Setting active 1” <!-- dialogue/108 -->
+- [ ] #109 “Test: Setting active 2” <!-- dialogue/109 -->
+- [ ] #110 “Test: Remember, only works if they exist” <!-- dialogue/110 -->
+- [ ] #111 “Test: Ok Ok” <!-- dialogue/111 -->
+- [ ] #112 “Test: You are an evil person!” <!-- dialogue/112 -->
+- [ ] #113 “Test: Effects away” <!-- dialogue/113 -->
+- [ ] #117 “Test: Effects away” <!-- dialogue/117 -->
+- [ ] #118 “Test: Effects away” <!-- dialogue/118 -->
+- [ ] #119 “Test: Moving dude mr evil to 1” <!-- dialogue/119 -->
+- [ ] #120 “Test: moving the camera” <!-- dialogue/120 -->
+- [x] #126 “(no spoken line)” <!-- dialogue/126 -->
+- [x] #134 “(no spoken line)” <!-- dialogue/134 -->
+- [ ] #135 “Test: teleport mr evil to 1” <!-- dialogue/135 -->
+- [ ] #143 “(no spoken line)” <!-- dialogue/143 -->
+- [ ] #160 “Test: Moving dude mr evil to 1” <!-- dialogue/160 -->
+- [ ] #161 “Test: Moving if exists” <!-- dialogue/161 -->
+- [x] #199 “(no spoken line)” <!-- dialogue/199 -->
+- [x] #204 “(no spoken line)” <!-- dialogue/204 -->
+- [x] #211 “(no spoken line)” <!-- dialogue/211 -->
+- [ ] #216 “Test: Moving camera to player” <!-- dialogue/216 -->
+- [ ] #217 “Test NPC: See you made him cry, you bad person!” <!-- dialogue/217 -->
+- [ ] #218 “Test NPC: Now I have to go and pet him.” <!-- dialogue/218 -->
+- [ ] #219 “Test NPC: Be more careful next time!” <!-- dialogue/219 -->
+- [x] #229 “(no spoken line)” <!-- dialogue/229 -->
+- [ ] #240 “(no spoken line)” <!-- dialogue/240 -->
+- [ ] #258 “(no spoken line)” <!-- dialogue/258 -->
+- [x] #262 “(no spoken line)” <!-- dialogue/262 -->
+- [x] #266 “(no spoken line)” <!-- dialogue/266 -->
+- [x] #271 “(no spoken line)” <!-- dialogue/271 -->
+- [x] #276 “(no spoken line)” <!-- dialogue/276 -->
+- [x] #277 “(no spoken line)” <!-- dialogue/277 -->
+- [x] #282 “(no spoken line)” <!-- dialogue/282 -->
+- [x] #287 “(no spoken line)” <!-- dialogue/287 -->
+- [x] #292 “(no spoken line)” <!-- dialogue/292 -->
+- [ ] #297 “(no spoken line)” <!-- dialogue/297 -->
+- [ ] #307 “(no spoken line)” <!-- dialogue/307 -->
+- [x] #321 “(no spoken line)” <!-- dialogue/321 -->
+- [ ] #324 “(no spoken line)” <!-- dialogue/324 -->
+- [x] #335 “(no spoken line)” <!-- dialogue/335 -->
+- [x] #336 “(no spoken line)” <!-- dialogue/336 -->
+- [ ] #341 “(no spoken line)” <!-- dialogue/341 -->
+- [x] #342 “(no spoken line)” <!-- dialogue/342 -->
+- [ ] #347 “(no spoken line)” <!-- dialogue/347 -->
+- [x] #348 “(no spoken line)” <!-- dialogue/348 -->
+- [x] #352 “(no spoken line)” <!-- dialogue/352 -->
+- [x] #360 “(no spoken line)” <!-- dialogue/360 -->
+- [x] #364 “(no spoken line)” <!-- dialogue/364 -->
+- [x] #385 “(no spoken line)” <!-- dialogue/385 -->
+- [x] #408 “(no spoken line)” <!-- dialogue/408 -->
+- [x] #434 “(no spoken line)” <!-- dialogue/434 -->
+- [ ] #479 “(no spoken line)” <!-- dialogue/479 -->
+- [x] #505 “(no spoken line)” <!-- dialogue/505 -->
+- [x] #545 “(no spoken line)” <!-- dialogue/545 -->
+- [x] #555 “(no spoken line)” <!-- dialogue/555 -->
+- [x] #559 “(no spoken line)” <!-- dialogue/559 -->
+- [x] #567 “(no spoken line)” <!-- dialogue/567 -->
+- [x] #571 “(no spoken line)” <!-- dialogue/571 -->
+- [x] #575 “(no spoken line)” <!-- dialogue/575 -->
+- [x] #576 “(no spoken line)” <!-- dialogue/576 -->
+- [x] #580 “(no spoken line)” <!-- dialogue/580 -->
+- [x] #586 “(no spoken line)” <!-- dialogue/586 -->
+- [x] #591 “(no spoken line)” <!-- dialogue/591 -->
+- [x] #594 “(no spoken line)” <!-- dialogue/594 -->
+- [x] #597 “(no spoken line)” <!-- dialogue/597 -->
+- [x] #608 “(no spoken line)” <!-- dialogue/608 -->
+- [ ] #611 “(no spoken line)” <!-- dialogue/611 -->
+- [x] #634 “(no spoken line)” <!-- dialogue/634 -->
+- [x] #646 “(no spoken line)” <!-- dialogue/646 -->
+- [x] #661 “(no spoken line)” <!-- dialogue/661 -->
+- [x] #668 “(no spoken line)” <!-- dialogue/668 -->
+- [x] #673 “(no spoken line)” <!-- dialogue/673 -->
+- [x] #678 “(no spoken line)” <!-- dialogue/678 -->
+- [x] #684 “(no spoken line)” <!-- dialogue/684 -->
+- [x] #695 “(no spoken line)” <!-- dialogue/695 -->
+- [x] #772 “(no spoken line)” <!-- dialogue/772 -->
+- [x] #810 “(no spoken line)” <!-- dialogue/810 -->

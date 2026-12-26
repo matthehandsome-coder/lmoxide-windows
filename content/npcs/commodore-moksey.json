@@ -1,0 +1,16 @@
+{
+  "id": "npc/commodore-moksey",
+  "name": "Commodore Moksey",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 192827,
+    "npc_template": 901
+  },
+  "level": 4,
+  "stats": {
+    "health": 120,
+    "life_factor": 1.5
+  },
+  "loot": "loot/enemy",
+  "source": "client"
+}

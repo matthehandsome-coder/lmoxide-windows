@@ -1,0 +1,30 @@
+{
+  "id": "npc/xx-invisible-funhouse-poison-hazard-dummy",
+  "name": "XX_Invisible Funhouse Poison Hazard Dummy",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 51057,
+    "npc_template": 2961,
+    "look": "invisible_monsterdata",
+    "cars_group": 5
+  },
+  "level": 15,
+  "stats": {
+    "health": 1971
+  },
+  "skills": [
+    {
+      "skill": "skill/funhouse-poison-hazard",
+      "weight": 1
+    }
+  ],
+  "ai": {
+    "stationary": true
+  },
+  "movement": {
+    "set": "character-default"
+  },
+  "loot": "loot/enemy",
+  "source": "client",
+  "comment": "Casts the Funhouse Poison Hazard (661554: every second a poison anchor, SS34, at a random point within 18 m) while players are within its 30 m: the live capture showed the anchors around the dummy; who started it there was the server's."
+}

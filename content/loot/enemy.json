@@ -1,0 +1,17 @@
+{
+  "id": "loot/enemy",
+  "name": "Enemy",
+  "rolls": 1,
+  "entries": [
+    {
+      "chance": "25%",
+      "drop": {
+        "table": "loot/enemy-bag"
+      },
+      "comment": "live: a bag from 23-27% of 249 regular kills"
+    }
+  ],
+  "source": "live",
+  "tags": ["approximate"],
+  "comment": "Whether a regular enemy drops a bag; what is in it: loot/enemy-bag. Rates from the live capture (LMO_Captures.cap 2016, research/live-capture-findings-2026-10-27.md, docs/TUNABLES.md)."
+}

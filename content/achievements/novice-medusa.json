@@ -1,0 +1,14 @@
+{
+  "id": "achievement/novice-medusa",
+  "lore": 3622,
+  "parent": "achievement/medusa",
+  "client_name": "Medusa_Upgrade 3",
+  "title": "Novice Medusa",
+  "text": "Get the third Medusa upgrade.",
+  "points": 25,
+  "kind": "upgrade",
+  "minifigure": "minifig/medusa",
+  "minifigure_counter": true,
+  "n": 3,
+  "source": "client"
+}

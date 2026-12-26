@@ -1,0 +1,19 @@
+{
+  "id": "npc/dragoon-3",
+  "name": "Dragoon",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 192827,
+    "npc_template": 899
+  },
+  "level": 4,
+  "stats": {
+    "health": 120,
+    "life_factor": 1.5
+  },
+  "movement": {
+    "set": "monster-fast"
+  },
+  "loot": "loot/enemy",
+  "source": "client"
+}

@@ -1,0 +1,78 @@
+# Builds LMOxide (github.com/LMOxide/lmoxide, MIT) as a Windows program and packages it with the
+# one-click launcher in windows/. Every push builds; the zip is attached to the run and to a release.
+name: Windows build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Protobuf compiler (prost-build needs protoc)
+        run: choco install protoc -y --no-progress
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release --locked -p lmoxide
+      - name: Package
+        shell: pwsh
+        run: |
+          $o = 'LMOxide-Windows'
+          New-Item -ItemType Directory -Force $o, "$o/reference" | Out-Null
+          Copy-Item target/release/lmoxide.exe $o/
+          Copy-Item -Recurse content "$o/content"
+          Copy-Item data/monster_data.json, data/effect_catalog.json, data/stats.json "$o/reference/"
+          Copy-Item windows/* $o/
+          Copy-Item README.md "$o/LMOxide-README.md"
+          Compress-Archive -Path $o -DestinationPath LMOxide-Windows.zip -Force
+          Get-Item LMOxide-Windows.zip, "$o/lmoxide.exe" | Format-Table Name, Length
+      - name: Smoke test (the server starts and answers)
+        shell: pwsh
+        run: |
+          $d = Join-Path $env:RUNNER_TEMP 'smoke'
+          New-Item -ItemType Directory -Force $d | Out-Null
+          $content = (Resolve-Path 'LMOxide-Windows/content').Path
+          @"
+          data_dir = '$d\data'
+          public_host = "127.0.0.1"
+          [http]
+          bind = "127.0.0.1:8080"
+          [game]
+          bind = "127.0.0.1"
+          modes = "progression:7100,maxed:7103"
+          content-dir = '$content'
+          auto-register = true
+          [api]
+          registration = "open"
+          [patch]
+          server-name = "smoke"
+          public-http-port = 8080
+          "@ | Set-Content "$d\t.toml"
+          $p = Start-Process -FilePath 'LMOxide-Windows/lmoxide.exe' -ArgumentList '--config', "$d\t.toml" -PassThru -RedirectStandardOutput "$d\out.log" -RedirectStandardError "$d\err.log"
+          $ok = $false
+          foreach ($i in 1..60) {
+            Start-Sleep 2
+            try { $r = Invoke-RestMethod http://127.0.0.1:8080/lmoxide/v1/info -TimeoutSec 3; $ok = $true; break } catch {}
+            if ($p.HasExited) { break }
+          }
+          Get-Content "$d\out.log", "$d\err.log" -ErrorAction SilentlyContinue | Select-Object -Last 40
+          if (-not $ok) { throw 'the server did not come up' }
+          $r | ConvertTo-Json -Compress
+          Stop-Process -Id $p.Id -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LMOxide-Windows
+          path: LMOxide-Windows.zip
+      - name: Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = 'build-' + $env:GITHUB_RUN_NUMBER
+          gh release create $tag LMOxide-Windows.zip --title "LMOxide for Windows ($tag)" --notes "LMOxide v0.1.9 built for Windows, with the Play LMO launcher." --latest

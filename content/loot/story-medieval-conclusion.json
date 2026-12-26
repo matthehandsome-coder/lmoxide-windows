@@ -1,0 +1,25 @@
+{
+  "id": "loot/story-medieval-conclusion",
+  "name": "Story reward: Medieval World conclusion",
+  "client_table": 582,
+  "rolls": 1,
+  "entries": [
+    {
+      "drop": {
+        "chest": ["item/member-super-chest"]
+      },
+      "power_tier": 4000
+    },
+    {
+      "drop": {
+        "minifig_bags": {
+          "from": ["minifig/evil-wizard"],
+          "count": 1
+        }
+      },
+      "power_tier": 3
+    }
+  ],
+  "source": "guess",
+  "comment": "Script 1067 (XX_Story Quest Reward ... Conclusion 462487). A world's last story step: a Member Super Chest and the bag of the minifigure its last story dungeon, 5310 Sorcerer's Keep (Elementius), shows as the reward in its teleport window (RDB 1000644, as pocket adventures' world `minifigure`) (the user's rule 2026-10-29: 'a Member Super Chest + the minifigure associated with that dungeon's reward'; which dungeon concludes the world and that the minifigure comes as a bag are guesses, docs/TUNABLES.md)."
+}

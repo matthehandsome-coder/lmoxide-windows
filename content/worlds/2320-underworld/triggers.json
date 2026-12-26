@@ -1,0 +1,202 @@
+{
+  "triggers": [
+    {
+      "id": "trigger/2320/clearhate-entrance",
+      "name": "ClearHate_Entrance",
+      "area": "area/2320/clearhate-entrance",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/2320/clearhate-witches",
+      "name": "ClearHate_Witches",
+      "area": "area/2320/clearhate-witches",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/2320/clearhate-boatman",
+      "name": "ClearHate_Boatman",
+      "area": "area/2320/clearhate-boatman",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/2320/clearhate-boatman0",
+      "name": "ClearHate_Boatman0",
+      "area": "area/2320/clearhate-boatman0",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/2320/fallthroughworld",
+      "name": "FallThroughWorld",
+      "area": "area/2320/fallthroughworld",
+      "actions": [
+        {
+          "teleport": {
+            "to": {
+              "command": "nearest_respawn"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: falling out of the world (live's script for it is lost; docs/TUNABLES.md): back at the nearest respawn point"
+    },
+    {
+      "id": "trigger/2320/story-cine-g09-cutscene1",
+      "name": "Cine_G09_Cutscene1",
+      "area": "area/2320/cine-g09-cutscene1",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/myth-g09-the-trap-581"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "myth-g09-the-trap-581: likely (reconstructed): was the silent beat 586 on Cine_G09_Cutscene1; 972-974 (why betray us?) use its actors; 673 XX_G09 (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/2320/story-cine-g10-cutscene1",
+      "name": "Cine_G10_Cutscene1",
+      "area": "area/2320/cine-g10-cutscene1",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/myth-g10-charon-587"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "myth-g10-charon-587: likely (reconstructed): was the silent beat 591 on Cine_G10_Cutscene1 (Charon's spawn 9 m away speaks as the owner); 975-986 use its actors; 674 XX_G10 (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/2320/story-cine-g11-cutscene1",
+      "name": "Cine_G11_Cutscene1",
+      "area": "area/2320/cine-g11-cutscene1",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/myth-g11-hades-592"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "myth-g11-hades-592: likely (reconstructed): was the silent beat 594 on Cine_G11_Cutscene1; 675 XX_G11 (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/2320/story-head-entrance1",
+      "name": "Head_Entrance1",
+      "area": "area/2320/head-entrance1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 730
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head BattleGoddessGate, shown when its tag 730 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/2320/story-head-getpastcharon1",
+      "name": "Head_GetPastCharon1",
+      "area": "area/2320/head-getpastcharon1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 701
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head BattleGoddessCharon, shown when its tag 701 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/2320/story-head-herakles1",
+      "name": "Head_Herakles1",
+      "area": "area/2320/head-herakles1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 702
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head BattleGoddessHerakles, shown when its tag 702 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/2320/story-story-enteredunderworlddoor1",
+      "name": "Story_EnteredUnderworldDoor1",
+      "area": "area/2320/story-enteredunderworlddoor1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "story_goal",
+            "args": {
+              "goal": "3S33"
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (name): resolves story goal 3S33 (tools/content/import_story.py)"
+    }
+  ]
+}

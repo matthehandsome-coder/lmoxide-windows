@@ -1,0 +1,75 @@
+{
+  "id": "loot/boss",
+  "name": "Boss",
+  "rolls": 1,
+  "entries": [
+    {
+      "drop": {
+        "stars": 2,
+        "hearts": 1
+      },
+      "power_tier": 1000,
+      "comment": "live: a small bag of 2 stars and a health orb"
+    },
+    {
+      "chance": "85%",
+      "drop": {
+        "chest": ["item/member-super-chest"]
+      },
+      "when": {
+        "members_only": true
+      },
+      "power_tier": 4000,
+      "comment": "live: usually a Member Super Chest (most of 8 boss bags)"
+    },
+    {
+      "chance": "10%",
+      "drop": {
+        "minifig_bags": {
+          "from": "world",
+          "count": 1
+        }
+      },
+      "power_tier": 3,
+      "comment": "live: once in 8 boss bags"
+    },
+    {
+      "chance": "10%",
+      "drop": {
+        "potions": 1,
+        "items": ["item/25-minifigure-xp"]
+      },
+      "comment": "live: the Jail Warden's bag had a potion and a 25-star bundle"
+    },
+    {
+      "chance": "2%",
+      "drop": {
+        "chest": [
+          "item/super-chest",
+          "item/super-chest-482443",
+          "item/super-chest-482473",
+          "item/super-chest-482566",
+          "item/super-chest-482632",
+          "item/super-chest-486341",
+          "item/super-chest-580944"
+        ]
+      },
+      "power_tier": 4000,
+      "comment": "a free Super Chest: none seen on live, so a small chance"
+    },
+    {
+      "chance": "1%",
+      "drop": {
+        "minifig_parts": {
+          "from": "world",
+          "count": 1
+        }
+      },
+      "power_tier": 5000,
+      "comment": "parts came from the chest on live; a small chance, not 0"
+    }
+  ],
+  "source": "live",
+  "tags": ["approximate"],
+  "comment": "A boss's bag. 9 live boss kills, 8 bags. Rates from the live capture (LMO_Captures.cap 2016, research/live-capture-findings-2026-10-27.md, docs/TUNABLES.md)."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "achievement/novice-policeman",
+  "lore": 2774,
+  "parent": "achievement/policeman",
+  "client_name": "Policeman_Upgrade 3",
+  "title": "Novice Policeman",
+  "text": "Get the third Policeman upgrade.",
+  "points": 25,
+  "kind": "upgrade",
+  "minifigure": "minifig/policeman",
+  "minifigure_counter": true,
+  "n": 3,
+  "source": "client"
+}

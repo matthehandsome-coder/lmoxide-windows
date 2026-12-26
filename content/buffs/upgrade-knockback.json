@@ -1,0 +1,24 @@
+{
+  "id": "buff/upgrade-knockback",
+  "name": "Upgrade: Knockback",
+  "nano": 421161,
+  "effects": [
+    {
+      "proc": {
+        "on": "normal_hit",
+        "every": 3,
+        "count_for": "2s",
+        "then": [
+          {
+            "knockback": {
+              "distance": 2.0,
+              "speed": 75.0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "source": "client",
+  "comment": "From the server Lua shipped with the client (research/lmoxide-notes/client-survey/stats-and-minigames.md, stats_upgrade_lua.json): script 1041: each normal hit counts on 522250 (TimeExist 2 s); the 3rd hit casts 439816 on that target: Knockaway Distance 2, Speed 75."
+}

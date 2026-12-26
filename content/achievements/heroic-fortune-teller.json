@@ -1,0 +1,15 @@
+{
+  "id": "achievement/heroic-fortune-teller",
+  "lore": 2628,
+  "parent": "achievement/fortune-teller",
+  "client_name": "Fortune Teller_Complete Any 5",
+  "title": "Heroic Fortune Teller",
+  "text": "Complete any 5 Fortune Teller achievements.",
+  "points": 25,
+  "kind": "any",
+  "stars": 250,
+  "reward": "loot/achievement-stars-small",
+  "minifigure": "minifig/fortune-teller",
+  "n": 5,
+  "source": "client"
+}

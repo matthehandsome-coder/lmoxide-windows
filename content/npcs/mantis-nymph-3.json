@@ -1,0 +1,30 @@
+{
+  "id": "npc/mantis-nymph-3",
+  "name": "Mantis Nymph",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 368330,
+    "npc_template": 1483,
+    "look": "space_alien_reaper",
+    "cars_group": 3
+  },
+  "level": 15,
+  "stats": {
+    "health": 657,
+    "life_factor": 0.5
+  },
+  "skills": [
+    {
+      "skill": "skill/alien-reaper-slash-castable",
+      "weight": 1
+    }
+  ],
+  "skills_from": "named",
+  "movement": {
+    "set": "monster-fast"
+  },
+  "loot": "loot/enemy",
+  "spawn_hash": "68MJ",
+  "source": "client",
+  "comment": "Live capture (docs/SPAWN-RESEARCH.md \"Found 2026-10-29\"): one appeared per Alien Pod cast of 379451 \"alien reaper egg spawn\" in 8060 (the pod dies as it hatches)."
+}

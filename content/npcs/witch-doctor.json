@@ -1,0 +1,29 @@
+{
+  "id": "npc/witch-doctor",
+  "name": "Witch doctor",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 201479,
+    "npc_template": 893,
+    "look": "pirate_islander_witch_doctor",
+    "cars_group": 3
+  },
+  "level": 4,
+  "stats": {
+    "health": 198,
+    "life_factor": 1.5
+  },
+  "attack": "skill/spell-2029",
+  "skills": [
+    {
+      "skill": "skill/stab",
+      "weight": 1
+    }
+  ],
+  "skills_from": "generic",
+  "movement": {
+    "set": "character-default"
+  },
+  "loot": "loot/enemy",
+  "source": "client"
+}

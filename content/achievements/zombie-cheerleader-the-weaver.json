@@ -1,0 +1,14 @@
+{
+  "id": "achievement/zombie-cheerleader-the-weaver",
+  "lore": 4442,
+  "parent": "achievement/zombie-cheerleader",
+  "client_name": "Zombie Cheerleader_The Weaver",
+  "title": "Zombie Cheerleader: The Weaver",
+  "text": "Defeat The Weaver as Zombie Cheerleader.",
+  "points": 25,
+  "kind": "target",
+  "target": "The Weaver",
+  "minifigure": "minifig/zombie-cheerleader",
+  "minifigure_counter": true,
+  "source": "client"
+}

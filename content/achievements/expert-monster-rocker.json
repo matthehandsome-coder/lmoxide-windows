@@ -1,0 +1,14 @@
+{
+  "id": "achievement/expert-monster-rocker",
+  "lore": 4648,
+  "parent": "achievement/monster-rocker",
+  "client_name": "Monster Rocker_Upgrade 7",
+  "title": "Expert Monster Rocker",
+  "text": "Get the seventh Monster Rocker upgrade.",
+  "points": 25,
+  "kind": "upgrade",
+  "minifigure": "minifig/monster-rocker",
+  "minifigure_counter": true,
+  "n": 7,
+  "source": "client"
+}

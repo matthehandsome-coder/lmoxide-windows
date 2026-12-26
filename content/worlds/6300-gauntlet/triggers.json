@@ -1,0 +1,96 @@
+{
+  "triggers": [
+    {
+      "id": "trigger/6300/fallthroughworld",
+      "name": "FallThroughWorld",
+      "area": "area/6300/fallthroughworld",
+      "actions": [
+        {
+          "teleport": {
+            "to": {
+              "command": "nearest_respawn"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: falling out of the world (live's script for it is lost; docs/TUNABLES.md): back at the nearest respawn point"
+    },
+    {
+      "id": "trigger/6300/clearhate-start",
+      "name": "ClearHate_Start",
+      "area": "area/6300/clearhate-start",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/6300/clearhate-boss",
+      "name": "ClearHate_Boss",
+      "area": "area/6300/clearhate-boss",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/6300/story-cine-d04-cutscene1",
+      "name": "Cine_D04_Cutscene1",
+      "area": "area/6300/cine-d04-cutscene1",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/dino-d04-t-rex-653"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "dino-d04-t-rex-653: likely (reconstructed): was the silent beat 661 on Cine_D04_Cutscene1 (4.2 m from its markers); 912 XX_D04 (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/6300/story-cine-d06-cutscene1",
+      "name": "Cine_D06_Cutscene1",
+      "area": "area/6300/cine-d06-cutscene1",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/dino-d06-party-685"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "dino-d06-party-685: likely (reconstructed): was the silent beat 690 on Cine_D06_Cutscene1/Fallback1 (after the T-Rex: achievement 1540 Roooooar!, granted on his defeat); the Video Game Guy's spawn there is the owner; 1018-1024 (why he hired the T-Rex) use its actors; 1985 XX_D06, DanceParty (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/6300/story-cine-d06-cutscenefallback1",
+      "name": "Cine_D06_CutsceneFallback1",
+      "area": "area/6300/cine-d06-cutscenefallback1",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/dino-d06-party-685"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "dino-d06-party-685: likely (reconstructed): was the silent beat 690 on Cine_D06_Cutscene1/Fallback1 (after the T-Rex: achievement 1540 Roooooar!, granted on his defeat); the Video Game Guy's spawn there is the owner; 1018-1024 (why he hired the T-Rex) use its actors; 1985 XX_D06, DanceParty (tools/content/import_story.py)"
+    }
+  ]
+}

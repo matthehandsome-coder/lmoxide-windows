@@ -1,0 +1,15 @@
+{
+  "id": "achievement/heroic-queen",
+  "lore": 5264,
+  "parent": "achievement/queen",
+  "client_name": "Queen_Complete Any 5",
+  "title": "Heroic Queen",
+  "text": "Complete any 5 Queen achievements.",
+  "points": 25,
+  "kind": "any",
+  "stars": 250,
+  "reward": "loot/achievement-stars-small",
+  "minifigure": "minifig/queen",
+  "n": 5,
+  "source": "client"
+}

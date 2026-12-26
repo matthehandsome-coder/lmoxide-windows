@@ -1,0 +1,12 @@
+LMOxide for Windows - the community's LEGO Minifigures Online server (github.com/LMOxide/lmoxide, MIT licence),
+built as a Windows program, with a one-click launcher.
+
+Put this folder next to your "LEGO Minifigures Online" folder (or write the game folder's path in game-folder.txt).
+
+TO PLAY: double-click "Play LMO.bat". It starts the server hidden, patches LMO.exe with the server's login key and
+points LocalConfig.xml at it (originals kept as LMO.funcom.exe / LocalConfig.before-lmoxide.xml), opens Launcher.exe,
+and stops the server when the game closes. The very first start reads every game file once (a few minutes).
+Log in with any name and password - the account is made the first time (GM level 2).
+
+Don't run the old PowerShell server (lmo-server) at the same time - same ports.
+Server logs: server.log and server-errors.log here. Your characters live in data\.

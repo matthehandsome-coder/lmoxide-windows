@@ -1,0 +1,14 @@
+{
+  "id": "achievement/expert-holiday-elf",
+  "lore": 2962,
+  "parent": "achievement/holiday-elf",
+  "client_name": "Holiday Elf_Upgrade 7",
+  "title": "Expert Holiday Elf",
+  "text": "Get the seventh Holiday Elf upgrade.",
+  "points": 25,
+  "kind": "upgrade",
+  "minifigure": "minifig/holiday-elf",
+  "minifigure_counter": true,
+  "n": 7,
+  "source": "client"
+}

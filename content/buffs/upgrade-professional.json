@@ -1,0 +1,22 @@
+{
+  "id": "buff/upgrade-professional",
+  "name": "Upgrade: Professional",
+  "nano": 421221,
+  "effects": [
+    {
+      "proc": {
+        "on": "special_kill",
+        "chance": "5%",
+        "then": [
+          {
+            "drop": {
+              "loot": "loot/professional"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "source": "client",
+  "comment": "From the server Lua shipped with the client (research/lmoxide-notes/client-survey/stats-and-minigames.md, stats_upgrade_lua.json): script 998: a killing blow by the special, 5% -> spawnloot(table 211) at the target."
+}

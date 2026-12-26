@@ -1,0 +1,14 @@
+{
+  "id": "achievement/roller-derby-girl-skyforge",
+  "lore": 2753,
+  "parent": "achievement/roller-derby-girl",
+  "client_name": "Roller Derby Girl_Skyforge",
+  "title": "Roller Derby Girl: Skyforge",
+  "text": "Conquer the Skyforge as Roller Derby Girl.",
+  "points": 50,
+  "kind": "target",
+  "target": "Skyforge",
+  "minifigure": "minifig/roller-derby-girl",
+  "minifigure_counter": true,
+  "source": "client"
+}

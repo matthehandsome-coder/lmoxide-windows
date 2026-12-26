@@ -1,0 +1,629 @@
+{
+  "triggers": [
+    {
+      "id": "trigger/3200/clearhate-asteroidfield1",
+      "name": "ClearHate_AsteroidField1",
+      "area": "area/3200/clearhate-asteroidfield1",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3200/clearhate-biodome",
+      "name": "ClearHate_Biodome",
+      "area": "area/3200/clearhate-biodome",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3200/clearhate-policehq",
+      "name": "ClearHate_PoliceHQ",
+      "area": "area/3200/clearhate-policehq",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3200/clearhate-crystalmine",
+      "name": "ClearHate_CrystalMine",
+      "area": "area/3200/clearhate-crystalmine",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3200/clearhate-spacetown",
+      "name": "ClearHate_SpaceTown",
+      "area": "area/3200/clearhate-spacetown",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3200/clearhate-asteroidfield2",
+      "name": "ClearHate_AsteroidField2",
+      "area": "area/3200/clearhate-asteroidfield2",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3200/clearhate-canyon",
+      "name": "ClearHate_Canyon",
+      "area": "area/3200/clearhate-canyon",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3200/clearhate-stagingpoint",
+      "name": "ClearHate_StagingPoint",
+      "area": "area/3200/clearhate-stagingpoint",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3200/clearhate-solarstation",
+      "name": "ClearHate_SolarStation",
+      "area": "area/3200/clearhate-solarstation",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3200/clearhate-biosquares",
+      "name": "ClearHate_Biosquares",
+      "area": "area/3200/clearhate-biosquares",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/3200/fallthroughworld",
+      "name": "FallThroughWorld",
+      "area": "area/3200/fallthroughworld",
+      "actions": [
+        {
+          "teleport": {
+            "to": {
+              "command": "nearest_respawn"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: falling out of the world (live's script for it is lost; docs/TUNABLES.md): back at the nearest respawn point"
+    },
+    {
+      "id": "trigger/3200/ba-speedbuff-1",
+      "name": "BA_Speedbuff_1",
+      "area": "area/3200/ba-speedbuff-1",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/3200/speed-pad-ba-speedbuff-1"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/3200/ba-speedbuff-2",
+      "name": "BA_Speedbuff_2",
+      "area": "area/3200/ba-speedbuff-2",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/3200/speed-pad-ba-speedbuff-2"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/3200/ba-speedbuff-3",
+      "name": "BA_Speedbuff_3",
+      "area": "area/3200/ba-speedbuff-3",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/3200/speed-pad-ba-speedbuff-3"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/3200/ba-speedbuff-4",
+      "name": "BA_Speedbuff_4",
+      "area": "area/3200/ba-speedbuff-4",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/3200/speed-pad-ba-speedbuff-4"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/3200/ba-speedbuff-5",
+      "name": "BA_Speedbuff_5",
+      "area": "area/3200/ba-speedbuff-5",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/3200/speed-pad-ba-speedbuff-5"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/3200/ba-speedbuff-6",
+      "name": "BA_Speedbuff_6",
+      "area": "area/3200/ba-speedbuff-6",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/3200/speed-pad-ba-speedbuff-6"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/3200/ba-speedbuff-7",
+      "name": "BA_Speedbuff_7",
+      "area": "area/3200/ba-speedbuff-7",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/3200/speed-pad-ba-speedbuff-7"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/3200/ba-speedbuff-8",
+      "name": "BA_Speedbuff_8",
+      "area": "area/3200/ba-speedbuff-8",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/3200/speed-pad-ba-speedbuff-8"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/3200/story-ba-cine-mercsatmines1",
+      "name": "BA_Cine_MercsAtMines1",
+      "area": "area/3200/ba-cine-mercsatmines1",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/space-mercs-at-mines-495"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "space-mercs-at-mines-495: likely (reconstructed): area BA_Cine_MercsAtMines1 15.6 m from its markers; 585 XX_MercsAtTheMines (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-cine-s02",
+      "name": "BA_Cine_S02",
+      "area": "area/3200/ba-cine-s02",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/space-s02-briefing-327"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "space-s02-briefing-327: likely (reconstructed): area BA_Cine_S02 19 m from its 12 markers (the briefing soldiers); epilogue 328 gives 483 XX_S2, resolves PIJN (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-cine-s03-meansoldier1",
+      "name": "BA_Cine_S03_MeanSoldier1",
+      "area": "area/3200/ba-cine-s03-meansoldier1",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/space-s03-mean-soldier-487"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "space-s03-mean-soldier-487: guess (reconstructed): area BA_Cine_S03_MeanSoldier1 1.8 m from its markers; 491/529/901 (the alien scares him off: his runaway marker) placed before the epilogue 489 (484 XX_S3, spawns 5PJB) - their order is a guess (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-cine-s07",
+      "name": "BA_Cine_S07",
+      "area": "area/3200/ba-cine-s07",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/space-meet-the-space-miner-334"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "space-meet-the-space-miner-334: likely (reconstructed): area BA_Cine_S07 7.5 m from its markers; 498-499 and 904-910 (the Pizza Guy 'spy', sharing the crystals) use its actors; epilogue 335 gives 587 XX_S07_MeetTheSpaceMiner, resolves 37G8 (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-cine-s08",
+      "name": "BA_Cine_S08",
+      "area": "area/3200/ba-cine-s08",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/space-help-fear-337"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "space-help-fear-337: likely (reconstructed): area BA_Cine_S08 1.8 m from its markers; the odds of the crystal raid (911-913, 500, 501, 514) use its actors; epilogue 336 gives 588 XX_S08_Help_F.E.A.R, resolves VJMG (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-head-alienshiredmercs1",
+      "name": "BA_Head_AliensHiredMercs1",
+      "area": "area/3200/ba-head-alienshiredmercs1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 572
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head MinerHoloMercsHired, shown when its tag 572 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-head-hqentrance1",
+      "name": "BA_Head_HQEntrance1",
+      "area": "area/3200/ba-head-hqentrance1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 586
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head ThraceSpaceCommandHQENtrance, shown when its tag 586 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-head-insectarea1",
+      "name": "BA_Head_InsectArea1",
+      "area": "area/3200/ba-head-insectarea1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 602
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head MinerHoloInsects, shown when its tag 602 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-head-mean-soldier1",
+      "name": "BA_Head_Mean_Soldier1",
+      "area": "area/3200/ba-head-mean-soldier1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 583
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head MeanSoldierSpaceStation, shown when its tag 583 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-head-minerbiodome1",
+      "name": "BA_Head_MinerBiodome1",
+      "area": "area/3200/ba-head-minerbiodome1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 571
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head MinerHoloBiodome, shown when its tag 571 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-head-mushroomfield1",
+      "name": "BA_Head_MushroomField1",
+      "area": "area/3200/ba-head-mushroomfield1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 574
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head MinerAncientRuins, shown when its tag 574 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-head-reachedspaceport1",
+      "name": "BA_Head_ReachedSpaceport1",
+      "area": "area/3200/ba-head-reachedspaceport1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 591
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head MinerBoardShuttle, shown when its tag 591 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-head-thracegogogo1",
+      "name": "BA_Head_ThraceGoGoGo1",
+      "area": "area/3200/ba-head-thracegogogo1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 570
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head ThraceMoveMoveMove, shown when its tag 570 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-space-intro",
+      "name": "BA_Space_Intro",
+      "area": "area/3200/ba-space-intro",
+      "once": "per_player",
+      "actions": [
+        {
+          "cinematic": {
+            "name": "space-intro"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "space-intro: likely: BA_Space_Intro (actors at its height), flag 4285 Cine_Space_Intro (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/3200/story-ba-story-exited-space-police-hq",
+      "name": "BA_Story_Exited_Space_Police_HQ",
+      "area": "area/3200/ba-story-exited-space-police-hq",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "story_goal",
+            "args": {
+              "goal": "CZGR"
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (name): resolves story goal CZGR (tools/content/import_story.py)"
+    }
+  ]
+}

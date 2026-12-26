@@ -1,0 +1,14 @@
+{
+  "id": "achievement/expert-lady-cyclops",
+  "lore": 3920,
+  "parent": "achievement/lady-cyclops",
+  "client_name": "Lady Cyclops_Upgrade 7",
+  "title": "Expert Lady Cyclops",
+  "text": "Get the seventh Lady Cyclops upgrade.",
+  "points": 25,
+  "kind": "upgrade",
+  "minifigure": "minifig/lady-cyclops",
+  "minifigure_counter": true,
+  "n": 7,
+  "source": "client"
+}

@@ -1,0 +1,728 @@
+{
+  "areas": [
+    {
+      "id": "area/4600/cine-guard1",
+      "name": "Cine_Guard1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [116.51, 71.0, 110.44],
+          "rot": -2.851
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-guard2",
+      "name": "Cine_Guard2",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [114.56, 71.0, 106.91],
+          "rot": -2.851
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-guard3",
+      "name": "Cine_Guard3",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [117.88, 71.0, 105.35],
+          "rot": -2.851
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-officer1",
+      "name": "Cine_Officer1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [116.57, 71.0, 109.11],
+          "rot": -2.851
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-gotoguard1",
+      "name": "Cine_GoToGuard1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [110.24, 71.0, 100.99],
+          "rot": -2.071
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-gotoguard2",
+      "name": "Cine_GoToGuard2",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [108.69, 71.0, 102.16],
+          "rot": -2.324
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-gotoguard3",
+      "name": "Cine_GoToGuard3",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [107.06, 71.0, 102.65],
+          "rot": -2.631
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-gotoofficer1",
+      "name": "Cine_GoToOfficer1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [108.56, 71.0, 100.63],
+          "rot": -2.132
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-camera1",
+      "name": "Cine_Camera1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [109.8, 71.0, 101.94],
+          "rot": -2.851
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-gotocapture1",
+      "name": "Cine_GoToCapture1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [108.23, 70.82, 98.82],
+          "rot": -1.705
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-gotocapture2",
+      "name": "Cine_GoToCapture2",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [107.02, 70.62, 100.56],
+          "rot": -2.631
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-gotocapture3",
+      "name": "Cine_GoToCapture3",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [105.81, 70.82, 100.77],
+          "rot": 3.073
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-oops-player1",
+      "name": "Cine_Oops_Player1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [106.04, 70.0, 98.85],
+          "rot": 0.838
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-playergotoarrival1",
+      "name": "Cine_PlayerGoToArrival1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [109.79, 70.78, 27.76],
+          "rot": 0.565
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-vgggotoarrival1",
+      "name": "Cine_VGGGoToArrival1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [109.3, 70.78, 29.69],
+          "rot": 2.233
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-spawninvispirate1",
+      "name": "Cine_SpawnInvisPirate1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [112.48, 70.8, 32.14],
+          "rot": 1.328
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-vgggototalk1",
+      "name": "Cine_VGGGoToTalk1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [110.2, 70.78, 32.63],
+          "rot": 1.978
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-vgggototalk2",
+      "name": "Cine_VGGGoToTalk2",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [109.78, 70.78, 29.95],
+          "rot": 2.832
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/cine-vgggototalk3",
+      "name": "Cine_VGGGoToTalk3",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [111.39, 70.78, 31.16],
+          "rot": 1.446
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/4600/ba-teleportjail",
+      "name": "BA_TeleportJail",
+      "role": "trigger",
+      "shape": {
+        "polygon": {
+          "points": [
+            [116.08, 108.1],
+            [116.01, 101.12],
+            [120.16, 112.05],
+            [109.16, 109.54]
+          ],
+          "heights": [68.869, 78.869]
+        }
+      },
+      "category": "teleport",
+      "scry": 18602,
+      "source": "client",
+      "comment": "RDB 1000053:4600 guid 221440; Scry 18602 teleportplayerboundedarea_wazu (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/ba-enableallguis1",
+      "name": "BA_EnableAllGUIs1",
+      "role": "trigger",
+      "shape": {
+        "polygon": {
+          "points": [
+            [90.43, 12.76],
+            [97.39, 15.39],
+            [92.39, 20.39]
+          ],
+          "heights": [68.224, 78.224]
+        }
+      },
+      "category": "other",
+      "todo": "other: purpose unknown (name only)",
+      "source": "client",
+      "tags": ["todo"],
+      "comment": "RDB 1000053:4600 guid 249694 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/fallthroughworld",
+      "name": "FallThroughWorld",
+      "role": "kill",
+      "shape": {
+        "polygon": {
+          "points": [
+            [27.76, 313.64],
+            [24.7, -69.73],
+            [499.51, -239.67],
+            [498.38, 317.58]
+          ],
+          "heights": [51.812, 61.812]
+        }
+      },
+      "category": "kill_volume",
+      "scry": 24774,
+      "source": "client",
+      "comment": "RDB 1000053:4600 guid 356234; Scry 24774 amarz_baenter_copy (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/story-reachbeach1",
+      "name": "Story_ReachBeach1",
+      "role": "story",
+      "shape": {
+        "polygon": {
+          "points": [
+            [119.32, 27.66],
+            [119.93, 34.31],
+            [115.28, 38.13],
+            [104.47, 38.42],
+            [104.24, 23.45]
+          ],
+          "heights": [68.457, 78.457]
+        }
+      },
+      "category": "cinematic",
+      "todo": "story: hand-matched to goal OOPN 'Travel to the Pirate World' (guess); not run",
+      "source": "client",
+      "tags": ["todo"],
+      "comment": "RDB 1000053:4600 guid 238305 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/story-reachedcannon1",
+      "name": "Story_ReachedCannon1",
+      "role": "story",
+      "shape": {
+        "polygon": {
+          "points": [
+            [91.99, 111.46],
+            [97.15, 90.45],
+            [120.78, 74.88],
+            [112.55, 105.09]
+          ],
+          "heights": [66.712, 76.712]
+        }
+      },
+      "category": "cinematic",
+      "scry": 18602,
+      "source": "client",
+      "comment": "RDB 1000053:4600 guid 445054; Scry 18602 teleportplayerboundedarea_wazu (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/ba-arrowenter",
+      "name": "BA_ArrowEnter",
+      "role": "trigger",
+      "shape": {
+        "polygon": {
+          "points": [
+            [89.61, 96.02],
+            [95.05, 87.23],
+            [118.97, 76.17],
+            [122.89, 94.58],
+            [102.1, 119.28]
+          ],
+          "heights": [68.526, 78.526]
+        }
+      },
+      "category": "other",
+      "todo": "other: purpose unknown (name only)",
+      "source": "client",
+      "tags": ["todo"],
+      "comment": "RDB 1000053:4600 guid 616889 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/ba-arrowenterend",
+      "name": "BA_ArrowEnterEnd",
+      "role": "trigger",
+      "shape": {
+        "polygon": {
+          "points": [
+            [65.57, 88.48],
+            [62.16, 72.04],
+            [120.99, 52.8],
+            [118.36, 70.97],
+            [90.02, 80.74],
+            [79.51, 96.14]
+          ],
+          "heights": [68.526, 78.526]
+        }
+      },
+      "category": "other",
+      "todo": "other: purpose unknown (name only)",
+      "source": "client",
+      "tags": ["todo"],
+      "comment": "RDB 1000053:4600 guid 616890 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/ba-cine-oops",
+      "name": "BA_Cine_Oops",
+      "role": "story",
+      "shape": {
+        "polygon": {
+          "points": [
+            [89.61, 96.28],
+            [95.01, 87.27],
+            [104.62, 81.82],
+            [131.16, 101.0],
+            [108.0, 124.29]
+          ],
+          "heights": [67.9, 77.9]
+        }
+      },
+      "category": "cinematic",
+      "source": "client",
+      "comment": "RDB 1000053:4600 guid 237659 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/ba-cine-arrival-catcher",
+      "name": "BA_Cine_Arrival_Catcher",
+      "role": "story",
+      "shape": {
+        "polygon": {
+          "points": [
+            [105.76, 26.83],
+            [110.04, 28.65],
+            [115.6, 22.84],
+            [121.17, 31.84],
+            [113.35, 37.71],
+            [102.53, 35.72]
+          ],
+          "heights": [64.912, 74.912]
+        }
+      },
+      "category": "cinematic",
+      "source": "client",
+      "comment": "RDB 1000053:4600 guid 634880 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/ba-cine-arrival",
+      "name": "BA_Cine_Arrival",
+      "role": "story",
+      "shape": {
+        "polygon": {
+          "points": [
+            [105.76, 26.83],
+            [108.78, 24.15],
+            [115.6, 22.84],
+            [121.17, 31.84],
+            [113.35, 37.71],
+            [102.53, 35.72]
+          ],
+          "heights": [64.91, 74.91]
+        }
+      },
+      "category": "cinematic",
+      "source": "client",
+      "comment": "RDB 1000053:4600 guid 636931 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/wall-platform0-637264",
+      "name": "platform0",
+      "role": "wall",
+      "shape": {
+        "polygon": {
+          "points": [
+            [131.19, 67.01],
+            [128.62, 67.03],
+            [126.42, 67.18],
+            [124.0, 65.02],
+            [123.93, 61.81],
+            [126.35, 59.67],
+            [131.09, 59.73]
+          ],
+          "heights": [79.2, 87.3]
+        }
+      },
+      "category": "collision",
+      "blocks": {
+        "by": "client",
+        "movement": true,
+        "pathing": true
+      },
+      "source": "client",
+      "comment": "RDB 1040010:4600 uniqueid 637264 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/wall-platform1-637265",
+      "name": "platform1",
+      "role": "wall",
+      "shape": {
+        "polygon": {
+          "points": [
+            [115.57, 51.3],
+            [102.31, 51.69],
+            [98.43, 44.99],
+            [105.73, 44.7],
+            [108.26, 37.97],
+            [107.03, 33.42],
+            [107.07, 28.16],
+            [108.16, 26.24],
+            [114.51, 26.59],
+            [115.0, 29.22],
+            [113.39, 29.69],
+            [114.51, 33.82],
+            [117.1, 35.49],
+            [112.41, 38.72],
+            [110.19, 44.92],
+            [112.07, 45.71],
+            [124.13, 33.8],
+            [126.24, 35.78],
+            [124.82, 37.12],
+            [125.59, 38.24],
+            [124.59, 39.12],
+            [123.59, 38.42],
+            [113.95, 47.97],
+            [115.6, 51.83]
+          ],
+          "heights": [70.78, 78.88]
+        }
+      },
+      "category": "collision",
+      "blocks": {
+        "by": "client",
+        "movement": true,
+        "pathing": true,
+        "open_line": true
+      },
+      "source": "client",
+      "comment": "RDB 1040010:4600 uniqueid 637265 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/wall-platform2-637266",
+      "name": "platform2",
+      "role": "wall",
+      "shape": {
+        "polygon": {
+          "points": [
+            [116.9, 53.07],
+            [116.83, 58.88],
+            [108.92, 58.69],
+            [108.81, 68.64],
+            [105.64, 68.46],
+            [105.64, 62.0],
+            [100.19, 61.92],
+            [99.97, 61.39],
+            [97.06, 61.43],
+            [96.87, 62.53],
+            [100.97, 62.8],
+            [100.59, 66.34],
+            [97.74, 66.98],
+            [80.79, 66.98],
+            [80.79, 77.63],
+            [79.43, 77.95],
+            [79.51, 82.12],
+            [81.44, 82.48],
+            [89.19, 82.48],
+            [89.21, 81.05],
+            [83.58, 80.08],
+            [83.65, 74.67],
+            [84.02, 68.61],
+            [91.69, 71.79],
+            [92.12, 74.83],
+            [91.13, 77.81],
+            [92.94, 79.53],
+            [94.7, 76.54],
+            [93.8, 74.07],
+            [97.73, 72.0],
+            [100.24, 73.0],
+            [104.36, 72.44],
+            [109.88, 71.94],
+            [115.09, 71.71],
+            [115.09, 90.9],
+            [118.17, 94.34],
+            [112.53, 101.73],
+            [114.69, 104.52],
+            [120.6, 99.17],
+            [126.21, 102.36],
+            [131.45, 98.25],
+            [140.52, 97.74],
+            [149.53, 106.58],
+            [148.8, 112.15],
+            [142.53, 108.71],
+            [136.25, 107.18],
+            [133.01, 109.51],
+            [134.13, 113.49],
+            [128.72, 114.76],
+            [126.76, 111.45],
+            [127.08, 124.28],
+            [133.61, 124.74],
+            [134.05, 129.04],
+            [137.88, 130.08],
+            [137.22, 138.5],
+            [142.41, 138.76],
+            [142.66, 135.83]
+          ],
+          "heights": [73.945, 82.045]
+        }
+      },
+      "category": "collision",
+      "blocks": {
+        "by": "client",
+        "movement": true,
+        "pathing": true,
+        "open_line": true
+      },
+      "source": "client",
+      "comment": "RDB 1040010:4600 uniqueid 637266 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/wall-platform3-637267",
+      "name": "platform3",
+      "role": "wall",
+      "shape": {
+        "polygon": {
+          "points": [
+            [120.59, 145.22],
+            [119.74, 134.29],
+            [119.65, 121.15],
+            [113.02, 121.15],
+            [111.12, 117.96],
+            [110.47, 111.77],
+            [117.33, 111.88],
+            [118.06, 114.52],
+            [119.35, 114.41],
+            [119.5, 111.15],
+            [111.11, 110.7],
+            [112.47, 106.95],
+            [110.05, 104.74],
+            [104.6, 104.5],
+            [103.27, 103.36],
+            [100.86, 102.64],
+            [97.77, 100.43],
+            [93.94, 97.81],
+            [91.48, 96.53],
+            [88.19, 96.81],
+            [85.66, 92.65],
+            [84.07, 89.72],
+            [84.84, 86.48],
+            [89.39, 86.22],
+            [89.39, 85.55],
+            [80.84, 85.55],
+            [79.79, 86.29],
+            [79.49, 87.12],
+            [71.15, 87.12],
+            [71.17, 78.09],
+            [75.92, 78.29],
+            [75.94, 80.37],
+            [76.53, 80.35],
+            [76.53, 77.91],
+            [75.02, 76.97],
+            [75.02, 66.66],
+            [72.11, 66.75],
+            [72.08, 65.86],
+            [70.85, 65.7],
+            [70.85, 58.01],
+            [72.11, 58.14],
+            [72.1, 56.93],
+            [80.84, 56.93],
+            [80.84, 61.16],
+            [87.44, 61.16],
+            [87.44, 57.23],
+            [97.02, 57.23],
+            [96.82, 58.67],
+            [100.14, 58.55],
+            [100.18, 57.23],
+            [103.24, 57.23],
+            [103.2, 53.18],
+            [118.54, 53.18]
+          ],
+          "heights": [71.542, 79.642]
+        }
+      },
+      "category": "collision",
+      "blocks": {
+        "by": "client",
+        "movement": true,
+        "pathing": true,
+        "open_line": true
+      },
+      "source": "client",
+      "comment": "RDB 1040010:4600 uniqueid 637267 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/4600/story-reachbeachbackup1",
+      "name": "Story_ReachBeachBackup1",
+      "role": "story",
+      "shape": {
+        "polygon": {
+          "points": [
+            [61.98, 17.45],
+            [64.97, 17.03],
+            [64.35, 13.74],
+            [61.47, 14.09]
+          ],
+          "heights": [68.054, 78.054]
+        }
+      },
+      "category": "cinematic",
+      "source": "client",
+      "comment": "RDB 1000053:4600+0x40000000 (the flagged copy) guid 464169 (tools/content/import_story.py)"
+    },
+    {
+      "id": "area/4600/ba-head-diamonds1",
+      "name": "BA_Head_Diamonds1",
+      "role": "story",
+      "shape": {
+        "polygon": {
+          "points": [
+            [95.92, 14.23],
+            [95.92, 18.23],
+            [90.92, 18.23],
+            [90.92, 14.99],
+            [91.92, 14.95],
+            [91.92, 17.23],
+            [94.92, 17.23],
+            [94.92, 15.23],
+            [90.92, 15.23],
+            [90.92, 14.23]
+          ],
+          "heights": [70.0, 80.0]
+        }
+      },
+      "category": "talking_head",
+      "source": "client",
+      "comment": "RDB 1000053:4600+0x40000000 (the flagged copy) guid 467894 (tools/content/import_story.py)"
+    },
+    {
+      "id": "area/4600/ba-head-minimap1",
+      "name": "BA_Head_Minimap1",
+      "role": "story",
+      "shape": {
+        "polygon": {
+          "points": [
+            [99.02, 50.5],
+            [96.17, 37.34],
+            [117.43, 33.02],
+            [118.52, 46.24]
+          ],
+          "heights": [65.872, 75.872]
+        }
+      },
+      "category": "talking_head",
+      "source": "client",
+      "comment": "RDB 1000053:4600+0x40000000 (the flagged copy) guid 465861 (tools/content/import_story.py)"
+    }
+  ]
+}

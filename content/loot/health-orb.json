@@ -1,0 +1,14 @@
+{
+  "id": "loot/health-orb",
+  "name": "Health Orb",
+  "rolls": 1,
+  "entries": [
+    {
+      "drop": {
+        "hearts": 1
+      },
+      "power_tier": 1000
+    }
+  ],
+  "source": "server"
+}

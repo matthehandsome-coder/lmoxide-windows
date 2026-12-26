@@ -1,0 +1,26 @@
+{
+  "id": "npc/musketeer-4",
+  "name": "Musketeer",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 192826,
+    "npc_template": 900
+  },
+  "level": 4,
+  "stats": {
+    "health": 120,
+    "life_factor": 1.0
+  },
+  "skills": [
+    {
+      "skill": "skill/shot",
+      "weight": 1
+    }
+  ],
+  "skills_from": "recorded",
+  "movement": {
+    "set": "monster-fast"
+  },
+  "loot": "loot/enemy",
+  "source": "client"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "skill/main-carpenter2-healing",
+  "name": "main carpenter2 healing",
+  "client": {
+    "spell": 563178,
+    "stats": {
+      "EffectPackage": 577373,
+      "LuaScriptID": 3242,
+      "TargetingMode": 1
+    }
+  },
+  "effects": [
+    {
+      "heal": {
+        "amount": "2%"
+      }
+    }
+  ],
+  "source": "client",
+  "comment": "Carpenter's Craft's heal, 5 pulses 0.5 s apart within 3 m (563177). Server Lua 3242: setstat(27, health + life × 0.02)."
+}

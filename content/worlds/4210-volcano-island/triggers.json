@@ -1,0 +1,387 @@
+{
+  "triggers": [
+    {
+      "id": "trigger/4210/clearhate-rivercrossing",
+      "name": "ClearHate_rivercrossing",
+      "area": "area/4210/clearhate-rivercrossing",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/4210/clearhate-volcanoentrance",
+      "name": "ClearHate_volcanoentrance",
+      "area": "area/4210/clearhate-volcanoentrance",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/4210/clearhate-volcanoend",
+      "name": "ClearHate_volcanoend",
+      "area": "area/4210/clearhate-volcanoend",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/4210/clearhate-pirategrotto",
+      "name": "ClearHate_pirategrotto",
+      "area": "area/4210/clearhate-pirategrotto",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/4210/clearhate-footofthevolcano",
+      "name": "ClearHate_footofthevolcano",
+      "area": "area/4210/clearhate-footofthevolcano",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/4210/clearhate-scorchedcity",
+      "name": "ClearHate_scorchedcity",
+      "area": "area/4210/clearhate-scorchedcity",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/4210/clearhate-beach",
+      "name": "ClearHate_Beach",
+      "area": "area/4210/clearhate-beach",
+      "actions": [
+        {
+          "command": {
+            "name": "clear_hate",
+            "args": {
+              "for": "5s"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: Scry 601883 ba_clearhatetowardsme: enemies stop chasing whoever walks in"
+    },
+    {
+      "id": "trigger/4210/fallthroughworld",
+      "name": "FallThroughWorld",
+      "area": "area/4210/fallthroughworld",
+      "actions": [
+        {
+          "teleport": {
+            "to": {
+              "command": "nearest_respawn"
+            }
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: falling out of the world (live's script for it is lost; docs/TUNABLES.md): back at the nearest respawn point"
+    },
+    {
+      "id": "trigger/4210/ba-speedbuff-1",
+      "name": "BA_Speedbuff_1",
+      "area": "area/4210/ba-speedbuff-1",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/4210/speed-pad-ba-speedbuff-1"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/4210/ba-speedbuff-2",
+      "name": "BA_Speedbuff_2",
+      "area": "area/4210/ba-speedbuff-2",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/4210/speed-pad-ba-speedbuff-2"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/4210/ba-speedbuff-3",
+      "name": "BA_Speedbuff_3",
+      "area": "area/4210/ba-speedbuff-3",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/4210/speed-pad-ba-speedbuff-3"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/4210/ba-speedbuff-4",
+      "name": "BA_Speedbuff_4",
+      "area": "area/4210/ba-speedbuff-4",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/4210/speed-pad-ba-speedbuff-4"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/4210/ba-speedbuff-5",
+      "name": "BA_Speedbuff_5",
+      "area": "area/4210/ba-speedbuff-5",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/4210/speed-pad-ba-speedbuff-5"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/4210/ba-speedbuff-6",
+      "name": "BA_Speedbuff_6",
+      "area": "area/4210/ba-speedbuff-6",
+      "requires": [
+        {
+          "state": {
+            "target": {
+              "placement": "spawn/4210/speed-pad-ba-speedbuff-6"
+            },
+            "state": "built"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "apply_buff": {
+            "buff": "buff/speed-pad"
+          }
+        }
+      ],
+      "source": "client",
+      "comment": "extract_server_areas.py: the speed pad (spell 459025) once its speed buildie is built"
+    },
+    {
+      "id": "trigger/4210/story-ba-cine-dreadlegvolcano1",
+      "name": "BA_Cine_DreadlegVolcano1",
+      "area": "area/4210/ba-cine-dreadlegvolcano1",
+      "actions": [
+        {
+          "dialogue": {
+            "dialogue": "dialogue/dreadleg-volcano-404"
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "dreadleg-volcano-404: likely (reconstructed): was the silent beat 408 on BA_Cine_DreadlegVolcano1; 439, 5YHB (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/4210/story-ba-head-ghostvillage1",
+      "name": "BA_Head_GhostVillage1",
+      "area": "area/4210/ba-head-ghostvillage1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 529
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head SkeletonTownEntrance, shown when its tag 529 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/4210/story-ba-head-volcanodanger1",
+      "name": "BA_Head_VolcanoDanger1",
+      "area": "area/4210/ba-head-volcanodanger1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 528
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head VolcanoEntrance, shown when its tag 528 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/4210/story-ba-head-volcanoisland1",
+      "name": "BA_Head_VolcanoIsland1",
+      "area": "area/4210/ba-head-volcanoisland1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "tag",
+            "args": {
+              "tag": 527
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (by name): talking head VolcanoIslandIntro, shown when its tag 527 is added (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/4210/story-story-reachpastvolcano1",
+      "name": "Story_ReachPastVolcano1",
+      "area": "area/4210/story-reachpastvolcano1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "story_goal",
+            "args": {
+              "goal": "VBVF"
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (name): resolves story goal VBVF (tools/content/import_story.py)"
+    },
+    {
+      "id": "trigger/4210/story-story-reachskullisland1",
+      "name": "Story_ReachSkullIsland1",
+      "area": "area/4210/story-reachskullisland1",
+      "once": "per_player",
+      "actions": [
+        {
+          "command": {
+            "name": "story_goal",
+            "args": {
+              "goal": "NER2"
+            }
+          }
+        }
+      ],
+      "source": "guess",
+      "comment": "guess (name): resolves story goal NER2 (tools/content/import_story.py)"
+    }
+  ]
+}

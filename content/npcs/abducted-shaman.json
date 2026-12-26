@@ -1,0 +1,30 @@
+{
+  "id": "npc/abducted-shaman",
+  "name": "Abducted Shaman",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 331183,
+    "npc_template": 1481,
+    "look": "troll_shaman_swamp",
+    "cars_group": 3
+  },
+  "level": 15,
+  "stats": {
+    "health": 985,
+    "life_factor": 0.75
+  },
+  "attack": "skill/spell-2029",
+  "skills": [
+    {
+      "skill": "skill/bolt",
+      "weight": 1
+    }
+  ],
+  "movement": {
+    "set": "monster-fast"
+  },
+  "lifetime": "45s",
+  "spawn_hash": "ROT1",
+  "source": "guess",
+  "comment": "One of the three minifigures the Alien Mindslicer abducts (see npc/abducted-medic): TDB 51000 #1481 \"Abducted Shaman\" with the Troll Shaman Swamp's look and bolt (the user, 2026-10-30). The hash and life factor are guesses."
+}

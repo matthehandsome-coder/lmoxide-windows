@@ -1,0 +1,18 @@
+{
+  "id": "achievement/smash-test-dummy",
+  "lore": 4721,
+  "parent": "achievement/global",
+  "client_name": "Global_Trials",
+  "title": "Smash Test Dummy",
+  "text": "Complete the Monster Trials achievements.",
+  "points": 100,
+  "kind": "all",
+  "reward": "loot/achievement-stars-large",
+  "children": [
+    "achievement/the-golden-ticket",
+    "achievement/the-fearless",
+    "achievement/the-cursed-runner",
+    "achievement/champion-of-the-trials"
+  ],
+  "source": "client"
+}

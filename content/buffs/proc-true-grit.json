@@ -1,0 +1,24 @@
+{
+  "id": "buff/proc-true-grit",
+  "name": "True Grit",
+  "nano": 380600,
+  "duration": "5s",
+  "effects": [
+    {
+      "stat": {
+        "stat": "mitigation",
+        "op": "add",
+        "value": 0.9
+      }
+    },
+    {
+      "stat": {
+        "stat": "cc_immunity",
+        "op": "add",
+        "value": 1
+      }
+    }
+  ],
+  "source": "client",
+  "comment": "Applied by an upgrade's proc (procs.rs). From the server Lua shipped with the client (research/lmoxide-notes/client-survey/stats-and-minigames.md, stats_upgrade_lua.json). 380600: TimeExist 500, MitigationOverrideFlat 0.9, NanoResistance strain 800 (crowd control immunity)."
+}

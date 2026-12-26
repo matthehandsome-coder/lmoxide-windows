@@ -1,0 +1,242 @@
+{
+  "spawns": [
+    {
+      "id": "spawn/7600/empty-monsterdata-1x1x1",
+      "name": "empty_monsterdata_1x1x1",
+      "kind": "door",
+      "template": "object/empty-monsterdata-1x1x1",
+      "pos": [270.23, 44.8, 286.0],
+      "rot": [0.0, 0.0, 0.0, 1.0],
+      "scale": 3.0,
+      "client": {
+        "guid": 595131,
+        "tag": "----",
+        "script_group": 0,
+        "visual": [1010201, 465832]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7600/gatestartshield",
+      "name": "GateStartShield",
+      "kind": "scenery",
+      "template": "object/gatestartshield",
+      "pos": [216.62, 43.14, 279.06],
+      "rot": [0.0, 0.7071, 0.0, -0.7071],
+      "client": {
+        "guid": 538412,
+        "tag": "----",
+        "script_group": 6,
+        "visual": [1010030, 60626],
+        "bounds": [-3.0, 0.0, -0.5, 3.0, 6.0, 0.5]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7600/gatestartvisual",
+      "name": "GateStartVisual",
+      "kind": "scenery",
+      "template": "object/gatestartvisual",
+      "pos": [216.12, 43.14, 279.6],
+      "rot": [0.0, 0.7071, 0.0, 0.7071],
+      "client": {
+        "guid": 538402,
+        "tag": "----",
+        "script_group": -1,
+        "visual": [1010030, 155861],
+        "bounds": [-4.125, 0.045, -0.0, 4.125, 3.238, 0.0]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7600/gateexitshield",
+      "name": "GateExitShield",
+      "kind": "scenery",
+      "template": "object/gateexitshield",
+      "pos": [263.71, 42.96, 278.87],
+      "rot": [0.0, 0.7071, 0.0, -0.7071],
+      "client": {
+        "guid": 538400,
+        "tag": "----",
+        "script_group": 5,
+        "visual": [1010030, 60626],
+        "bounds": [-3.0, 0.0, -0.5, 3.0, 6.0, 0.5]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7600/gateexitvisualclosed",
+      "name": "GateExitVisualClosed",
+      "kind": "scenery",
+      "template": "object/gateexitvisualclosed",
+      "pos": [263.47, 42.65, 278.84],
+      "rot": [0.0, -0.7071, 0.0, -0.7071],
+      "client": {
+        "guid": 538401,
+        "tag": "----",
+        "script_group": -1,
+        "visual": [1010030, 155861],
+        "bounds": [-4.125, 0.045, -0.0, 4.125, 3.238, 0.0]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7600/startbutton",
+      "name": "StartButton",
+      "kind": "interactable",
+      "pos": [214.48, 42.77, 274.23],
+      "rot": [0.0, 0.7071, 0.0, -0.7071],
+      "client": {
+        "guid": 538413,
+        "tag": "PTBB",
+        "script_group": -1,
+        "visual": [1010030, 532088],
+        "bounds": [-0.5, -0.0, -0.567, 0.5, 1.986, 0.565]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7600/gatekeeper-forest-treeman",
+      "name": "Gatekeeper",
+      "kind": "enemy",
+      "template": "npc/gatekeeper-forest-treeman",
+      "at": "area/7600/gatekeeper",
+      "wave": {
+        "script": "script/7600/gatekeeper",
+        "wave": "w1"
+      },
+      "variants": ["forest-treeman"],
+      "source": "surveyed"
+    },
+    {
+      "id": "spawn/7600/gatekeeper-green-drake",
+      "name": "Gatekeeper",
+      "kind": "enemy",
+      "template": "npc/gatekeeper-green-drake",
+      "at": "area/7600/gatekeeper",
+      "wave": {
+        "script": "script/7600/gatekeeper",
+        "wave": "w1"
+      },
+      "variants": ["green-drake"],
+      "source": "surveyed"
+    },
+    {
+      "id": "spawn/7600/gatekeeper-red-drake",
+      "name": "Gatekeeper",
+      "kind": "enemy",
+      "template": "npc/gatekeeper-red-drake",
+      "at": "area/7600/gatekeeper",
+      "wave": {
+        "script": "script/7600/gatekeeper",
+        "wave": "w1"
+      },
+      "variants": ["red-drake"],
+      "source": "surveyed"
+    },
+    {
+      "id": "spawn/7600/gatekeeper-ghost-pirate-grenadier",
+      "name": "Gatekeeper",
+      "kind": "enemy",
+      "template": "npc/gatekeeper-ghost-pirate-grenadier",
+      "at": "area/7600/gatekeeper",
+      "wave": {
+        "script": "script/7600/gatekeeper",
+        "wave": "w1"
+      },
+      "variants": ["ghost-pirate-grenadier"],
+      "source": "surveyed"
+    },
+    {
+      "id": "spawn/7600/gatekeeper-crooked-tooth-hurler",
+      "name": "Gatekeeper",
+      "kind": "enemy",
+      "template": "npc/gatekeeper-crooked-tooth-hurler",
+      "at": "area/7600/gatekeeper",
+      "wave": {
+        "script": "script/7600/gatekeeper",
+        "wave": "w1"
+      },
+      "variants": ["crooked-tooth-hurler"],
+      "source": "surveyed"
+    },
+    {
+      "id": "spawn/7600/gatekeeper-alien-mindslicer",
+      "name": "Gatekeeper",
+      "kind": "enemy",
+      "template": "npc/gatekeeper-alien-mindslicer",
+      "at": "area/7600/gatekeeper",
+      "wave": {
+        "script": "script/7600/gatekeeper",
+        "wave": "w1"
+      },
+      "variants": ["alien-mindslicer"],
+      "source": "surveyed"
+    },
+    {
+      "id": "spawn/7600/gatekeeper-skeleton-mage",
+      "name": "Gatekeeper",
+      "kind": "enemy",
+      "template": "npc/gatekeeper-skeleton-mage",
+      "at": "area/7600/gatekeeper",
+      "wave": {
+        "script": "script/7600/gatekeeper",
+        "wave": "w1"
+      },
+      "variants": ["skeleton-mage"],
+      "source": "surveyed"
+    },
+    {
+      "id": "spawn/7600/gatekeeper-troll-warlord",
+      "name": "Gatekeeper",
+      "kind": "enemy",
+      "template": "npc/gatekeeper-troll-warlord",
+      "at": "area/7600/gatekeeper",
+      "wave": {
+        "script": "script/7600/gatekeeper",
+        "wave": "w1"
+      },
+      "variants": ["troll-warlord"],
+      "source": "surveyed"
+    },
+    {
+      "id": "spawn/7600/gatekeeper-alien-reaper-overlord",
+      "name": "Gatekeeper",
+      "kind": "enemy",
+      "template": "npc/gatekeeper-alien-reaper-overlord",
+      "at": "area/7600/gatekeeper",
+      "wave": {
+        "script": "script/7600/gatekeeper",
+        "wave": "w1"
+      },
+      "variants": ["alien-reaper-overlord"],
+      "source": "surveyed"
+    },
+    {
+      "id": "spawn/7600/gatekeeper-merc-artillery-bot",
+      "name": "Gatekeeper",
+      "kind": "enemy",
+      "template": "npc/gatekeeper-merc-artillery-bot",
+      "at": "area/7600/gatekeeper",
+      "wave": {
+        "script": "script/7600/gatekeeper",
+        "wave": "w1"
+      },
+      "variants": ["merc-artillery-bot"],
+      "source": "surveyed"
+    },
+    {
+      "id": "spawn/7600/gatekeeper-skeleton-trident",
+      "name": "Gatekeeper",
+      "kind": "enemy",
+      "template": "npc/gatekeeper-skeleton-trident",
+      "at": "area/7600/gatekeeper",
+      "wave": {
+        "script": "script/7600/gatekeeper",
+        "wave": "w1"
+      },
+      "variants": ["skeleton-trident"],
+      "source": "surveyed"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "achievement/smashtastic",
+  "lore": 3647,
+  "parent": "achievement/global",
+  "client_name": "Global_Smash 10000 Smashies",
+  "title": "Smashtastic!",
+  "text": "Smash 10000 Smashies.",
+  "points": 50,
+  "kind": "counter",
+  "stars": 500,
+  "reward": "loot/achievement-stars-medium",
+  "counter": [3000126, 10000],
+  "source": "client"
+}

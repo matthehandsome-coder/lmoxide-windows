@@ -1,0 +1,376 @@
+{
+  "areas": [
+    {
+      "id": "area/7400/start",
+      "name": "Start",
+      "role": "place",
+      "shape": {
+        "polygon": {
+          "points": [
+            [217.64, 274.61],
+            [217.64, 283.11],
+            [216.39, 283.11],
+            [216.39, 274.86]
+          ],
+          "heights": [41.953724, 51.953724]
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/7400/end",
+      "name": "End",
+      "role": "place",
+      "shape": {
+        "polygon": {
+          "points": [
+            [265.15, 273.17],
+            [265.65, 285.17],
+            [263.15, 284.92],
+            [263.15, 273.17]
+          ],
+          "heights": [40.69079, 50.69079]
+        }
+      },
+      "source": "client"
+    },
+    {
+      "id": "area/7400/fallthroughworld",
+      "name": "FallThroughWorld",
+      "role": "kill",
+      "shape": {
+        "polygon": {
+          "points": [
+            [-4.04, -2.03],
+            [516.88, -2.7],
+            [513.82, 516.01],
+            [-2.76, 514.34]
+          ],
+          "heights": [0.0, 10.0]
+        }
+      },
+      "category": "kill_volume",
+      "source": "client",
+      "comment": "RDB 1000053:7400 guid 534560 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/7400/wall-collision0-578928",
+      "name": "collision0",
+      "role": "wall",
+      "shape": {
+        "polygon": {
+          "points": [
+            [197.45, 281.82],
+            [197.91, 277.43],
+            [202.74, 277.22],
+            [202.36, 271.73],
+            [204.78, 270.34],
+            [215.4, 271.02],
+            [215.9, 277.1],
+            [224.2, 277.17],
+            [224.57, 276.28],
+            [220.58, 275.41],
+            [217.69, 275.3],
+            [218.12, 271.74],
+            [221.98, 271.21],
+            [223.23, 267.42],
+            [223.19, 264.86],
+            [225.32, 262.82],
+            [228.52, 263.04],
+            [231.9, 261.33],
+            [232.98, 258.58],
+            [234.9, 258.88],
+            [236.68, 257.83],
+            [238.55, 252.97],
+            [240.44, 253.0],
+            [243.66, 257.76],
+            [245.65, 257.99],
+            [246.74, 260.75],
+            [251.4, 262.57],
+            [255.08, 262.7],
+            [256.53, 267.07],
+            [256.1, 268.77],
+            [258.18, 270.72],
+            [260.75, 271.48],
+            [260.95, 274.71],
+            [255.44, 275.42],
+            [255.58, 276.78],
+            [262.53, 276.35],
+            [264.16, 276.9],
+            [269.56, 272.26],
+            [276.49, 272.01],
+            [278.59, 276.07],
+            [277.46, 280.85],
+            [277.61, 285.54],
+            [276.28, 287.33],
+            [266.44, 287.07],
+            [264.37, 285.7],
+            [264.73, 282.13],
+            [263.94, 280.86],
+            [255.87, 280.75],
+            [255.72, 281.92],
+            [262.23, 282.69],
+            [262.25, 287.26],
+            [260.32, 288.53],
+            [258.68, 289.0],
+            [256.64, 290.75],
+            [256.25, 293.18],
+            [255.88, 295.54],
+            [253.37, 297.6],
+            [250.17, 296.43],
+            [246.35, 299.54],
+            [244.5, 301.22],
+            [243.1, 303.51],
+            [243.46, 305.2],
+            [240.22, 307.8],
+            [238.44, 307.4],
+            [234.99, 304.58],
+            [235.54, 302.87],
+            [232.37, 299.24],
+            [229.05, 296.91],
+            [225.61, 296.77],
+            [223.44, 294.52],
+            [223.75, 290.88],
+            [220.29, 288.76],
+            [217.56, 285.63],
+            [219.1, 283.15],
+            [224.55, 282.77],
+            [224.11, 281.32],
+            [214.91, 281.29],
+            [211.73, 284.9],
+            [202.79, 285.73],
+            [202.24, 281.52]
+          ],
+          "heights": [28.718, 49.718]
+        }
+      },
+      "category": "collision",
+      "blocks": {
+        "by": "client",
+        "movement": true,
+        "pathing": true
+      },
+      "source": "client",
+      "comment": "RDB 1040010:7400 uniqueid 578928 (extract_server_areas.py)"
+    },
+    {
+      "id": "area/7400/nw-1",
+      "name": "NW_1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [234.15, 42.0, 297.23],
+          "rot": 2.882
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537396 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/nw-2",
+      "name": "NW_2",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [236.69, 42.0, 297.23],
+          "rot": 3.016
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537435 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/nw-3",
+      "name": "NW_3",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [239.8, 42.0, 297.23],
+          "rot": -3.098
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537436 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/nw-4",
+      "name": "NW_4",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [242.35, 42.0, 297.23],
+          "rot": -2.96
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537437 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/ne-1",
+      "name": "NE_1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [254.1, 42.0, 288.4],
+          "rot": -2.128
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537438 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/ne-2",
+      "name": "NE_2",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [254.1, 42.0, 285.86],
+          "rot": -1.997
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537439 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/ne-3",
+      "name": "NE_3",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [254.1, 42.0, 271.43],
+          "rot": -1.106
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537440 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/ne-4",
+      "name": "NE_4",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [254.1, 42.0, 268.89],
+          "rot": -0.981
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537441 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/se-1",
+      "name": "SE_1",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [242.35, 42.0, 261.27],
+          "rot": -0.187
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537442 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/se-2",
+      "name": "SE_2",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [239.8, 42.0, 261.27],
+          "rot": -0.045
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537443 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/se-3",
+      "name": "SE_3",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [236.69, 42.0, 261.27],
+          "rot": 0.13
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537444 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/se-4",
+      "name": "SE_4",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [234.15, 42.0, 261.27],
+          "rot": 0.267
+        }
+      },
+      "source": "client",
+      "tags": ["approximate"],
+      "comment": "RDB 1000057:7400 guid 537445 (invisible_monsterdata); facing area/7400/center (guess: live's Monster Laboratory pads faced roughly the centre, up to 30° off)"
+    },
+    {
+      "id": "area/7400/invisible-monsterdata-534573",
+      "name": "invisible_monsterdata-534573",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [248.75, 42.99, 295.22],
+          "rot": 0.518
+        }
+      },
+      "source": "client",
+      "comment": "RDB 1000057:7400 guid 534573 (invisible_monsterdata)"
+    },
+    {
+      "id": "area/7400/invisible-monsterdata-541332",
+      "name": "invisible_monsterdata-541332",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [247.68, 42.99, 262.99],
+          "rot": 1.694
+        }
+      },
+      "source": "client",
+      "comment": "RDB 1000057:7400 guid 541332 (invisible_monsterdata)"
+    },
+    {
+      "id": "area/7400/invisible-monsterdata-541391",
+      "name": "invisible_monsterdata-541391",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [271.76, 43.76, 274.55],
+          "rot": 2.576
+        }
+      },
+      "source": "client",
+      "comment": "RDB 1000057:7400 guid 541391 (invisible_monsterdata)"
+    },
+    {
+      "id": "area/7400/center",
+      "name": "Center",
+      "role": "marker",
+      "shape": {
+        "point": {
+          "pos": [239.0, 42.3, 279.0]
+        }
+      },
+      "source": "guess",
+      "comment": "The arena's centre: where Monster Laboratory's (8030, same layout) tesla coil stands. The spawn points face it."
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "spawns": [
+    {
+      "id": "spawn/7400/empty-monsterdata-1x1x1",
+      "name": "empty_monsterdata_1x1x1",
+      "kind": "door",
+      "template": "object/empty-monsterdata-1x1x1",
+      "pos": [271.31, 44.53, 287.0],
+      "rot": [0.0, 0.0, 0.0, 1.0],
+      "scale": 3.0,
+      "client": {
+        "guid": 595129,
+        "tag": "----",
+        "script_group": 0,
+        "visual": [1010201, 465832]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7400/gatestartshield",
+      "name": "GateStartShield",
+      "kind": "scenery",
+      "template": "object/gatestartshield",
+      "pos": [216.79, 42.77, 278.83],
+      "rot": [0.0, 0.7071, 0.0, -0.7071],
+      "client": {
+        "guid": 534572,
+        "tag": "----",
+        "script_group": 6,
+        "visual": [1010030, 60626],
+        "bounds": [-3.0, 0.0, -0.5, 3.0, 6.0, 0.5]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7400/gatestartvisual",
+      "name": "GateStartVisual",
+      "kind": "scenery",
+      "template": "object/gatestartvisual",
+      "pos": [216.28, 42.77, 279.37],
+      "rot": [0.0, 0.7071, 0.0, 0.7071],
+      "client": {
+        "guid": 534571,
+        "tag": "----",
+        "script_group": -1,
+        "visual": [1010030, 155861],
+        "bounds": [-4.125, 0.045, -0.0, 4.125, 3.238, 0.0]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7400/gateexitshield",
+      "name": "GateExitShield",
+      "kind": "scenery",
+      "template": "object/gateexitshield",
+      "pos": [263.4, 42.7, 278.72],
+      "rot": [0.0, 0.7071, 0.0, -0.7071],
+      "client": {
+        "guid": 534568,
+        "tag": "----",
+        "script_group": 5,
+        "visual": [1010030, 60626],
+        "bounds": [-3.0, 0.0, -0.5, 3.0, 6.0, 0.5]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7400/gateexitvisual",
+      "name": "GateExitVisual",
+      "kind": "scenery",
+      "pos": [263.16, 42.39, 278.7],
+      "rot": [0.0, -0.7071, 0.0, -0.7071],
+      "client": {
+        "guid": 534569,
+        "tag": "----",
+        "script_group": -1,
+        "visual": [1010030, 155861],
+        "bounds": [-4.125, 0.045, -0.0, 4.125, 3.238, 0.0]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7400/startbutton",
+      "name": "StartButton",
+      "kind": "interactable",
+      "pos": [214.81, 42.77, 273.84],
+      "rot": [0.0, 0.7071, 0.0, -0.7071],
+      "client": {
+        "guid": 534570,
+        "tag": "PTBB",
+        "script_group": -1,
+        "visual": [1010201, 538399],
+        "bounds": [3.4028235e+38, 3.4028235e+38, 3.4028235e+38, -3.4028235e+38, -3.4028235e+38, -3.4028235e+38]
+      },
+      "source": "client"
+    },
+    {
+      "id": "spawn/7400/monster-lab-w1-nw-1-giant-spider",
+      "kind": "enemy",
+      "template": "npc/giant-spider",
+      "at": "area/7400/nw-1",
+      "count": 2,
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w1"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 1's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w1-ne-1-crimson-leg-crawler",
+      "kind": "enemy",
+      "template": "npc/crimson-leg-crawler",
+      "at": "area/7400/ne-1",
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w1"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 1's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w1-ne-3-harpy-raider",
+      "kind": "enemy",
+      "template": "npc/harpy-raider",
+      "at": "area/7400/ne-3",
+      "count": 2,
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w1"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 1's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w1-se-2-banshee",
+      "kind": "enemy",
+      "template": "npc/banshee",
+      "at": "area/7400/se-2",
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w1"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 1's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w1-se-4-spectre",
+      "kind": "enemy",
+      "template": "npc/spectre",
+      "at": "area/7400/se-4",
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w1"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 1's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w2-nw-2-mantis-nymph",
+      "kind": "enemy",
+      "template": "npc/mantis-nymph",
+      "at": "area/7400/nw-2",
+      "count": 2,
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w2"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 2's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w2-ne-2-forest-treeman",
+      "kind": "enemy",
+      "template": "npc/forest-treeman",
+      "at": "area/7400/ne-2",
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w2"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 2's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w2-se-1-forest-leafling",
+      "kind": "enemy",
+      "template": "npc/forest-leafling",
+      "at": "area/7400/se-1",
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w2"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 2's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w2-se-3-plant-monster",
+      "kind": "enemy",
+      "template": "npc/plant-monster",
+      "at": "area/7400/se-3",
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w2"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 2's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w3-nw-3-skeleton-fighter",
+      "kind": "enemy",
+      "template": "npc/skeleton-fighter",
+      "at": "area/7400/nw-3",
+      "count": 2,
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w3"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 3's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w3-ne-4-shade",
+      "kind": "enemy",
+      "template": "npc/shade",
+      "at": "area/7400/ne-4",
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w3"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 3's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w3-se-1-skeleton-axeman",
+      "kind": "enemy",
+      "template": "npc/skeleton-axeman",
+      "at": "area/7400/se-1",
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w3"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 3's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monster-lab-w3-nw-4-witch",
+      "kind": "enemy",
+      "template": "npc/witch",
+      "at": "area/7400/nw-4",
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w3"
+      },
+      "variants": ["monster-lab"],
+      "source": "live",
+      "comment": "Test variant: live Monster Laboratory (8030) wave 3's enemies, put on Jungle Arena's pads by hand."
+    },
+    {
+      "id": "spawn/7400/monkeys-w1-nw-1",
+      "kind": "enemy",
+      "template": "npc/monkey",
+      "at": "area/7400/nw-1",
+      "count": 2,
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w1"
+      },
+      "variants": ["monkeys"],
+      "source": "guess",
+      "comment": "Temporary test variant (user, 2026-10-29): monkeys until the real Jungle Arena list comes."
+    },
+    {
+      "id": "spawn/7400/monkeys-w1-ne-3",
+      "kind": "enemy",
+      "template": "npc/monkey",
+      "at": "area/7400/ne-3",
+      "count": 2,
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w1"
+      },
+      "variants": ["monkeys"],
+      "source": "guess",
+      "comment": "Temporary test variant (user, 2026-10-29): monkeys until the real Jungle Arena list comes."
+    },
+    {
+      "id": "spawn/7400/monkeys-w2-nw-3",
+      "kind": "enemy",
+      "template": "npc/monkey",
+      "at": "area/7400/nw-3",
+      "count": 2,
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w2"
+      },
+      "variants": ["monkeys"],
+      "source": "guess",
+      "comment": "Temporary test variant (user, 2026-10-29): monkeys until the real Jungle Arena list comes."
+    },
+    {
+      "id": "spawn/7400/monkeys-w2-se-2",
+      "kind": "enemy",
+      "template": "npc/monkey",
+      "at": "area/7400/se-2",
+      "count": 2,
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w2"
+      },
+      "variants": ["monkeys"],
+      "source": "guess",
+      "comment": "Temporary test variant (user, 2026-10-29): monkeys until the real Jungle Arena list comes."
+    },
+    {
+      "id": "spawn/7400/monkeys-w3-ne-1",
+      "kind": "enemy",
+      "template": "npc/monkey",
+      "at": "area/7400/ne-1",
+      "count": 3,
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w3"
+      },
+      "variants": ["monkeys"],
+      "source": "guess",
+      "comment": "Temporary test variant (user, 2026-10-29): monkeys until the real Jungle Arena list comes."
+    },
+    {
+      "id": "spawn/7400/monkeys-w3-se-4",
+      "kind": "enemy",
+      "template": "npc/monkey",
+      "at": "area/7400/se-4",
+      "count": 3,
+      "wave": {
+        "script": "script/7400/survival",
+        "wave": "w3"
+      },
+      "variants": ["monkeys"],
+      "source": "guess",
+      "comment": "Temporary test variant (user, 2026-10-29): monkeys until the real Jungle Arena list comes."
+    }
+  ]
+}

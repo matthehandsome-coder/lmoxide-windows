@@ -1,0 +1,15 @@
+{
+  "id": "achievement/heroic-fairytale-princess",
+  "lore": 3104,
+  "parent": "achievement/fairytale-princess",
+  "client_name": "Fairytale Princess_Complete Any 5",
+  "title": "Heroic Fairytale Princess",
+  "text": "Complete any 5 Fairytale Princess achievements.",
+  "points": 25,
+  "kind": "any",
+  "stars": 250,
+  "reward": "loot/achievement-stars-small",
+  "minifigure": "minifig/fairytale-princess",
+  "n": 5,
+  "source": "client"
+}

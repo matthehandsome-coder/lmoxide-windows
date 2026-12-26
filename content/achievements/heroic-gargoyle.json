@@ -1,0 +1,15 @@
+{
+  "id": "achievement/heroic-gargoyle",
+  "lore": 4520,
+  "parent": "achievement/gargoyle",
+  "client_name": "Gargoyle_Complete Any 5",
+  "title": "Heroic Gargoyle",
+  "text": "Complete any 5 Gargoyle achievements.",
+  "points": 25,
+  "kind": "any",
+  "stars": 250,
+  "reward": "loot/achievement-stars-small",
+  "minifigure": "minifig/gargoyle",
+  "n": 5,
+  "source": "client"
+}

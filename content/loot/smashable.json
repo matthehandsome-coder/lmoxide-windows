@@ -1,0 +1,17 @@
+{
+  "id": "loot/smashable",
+  "name": "Smashable",
+  "rolls": 1,
+  "entries": [
+    {
+      "chance": "71%",
+      "drop": {
+        "table": "loot/smashable-bag"
+      },
+      "comment": "live: a bag from 69-73% of 215 smashes"
+    }
+  ],
+  "source": "live",
+  "tags": ["approximate"],
+  "comment": "Whether a smashable drops a bag; what is in it: loot/smashable-bag (chests and cages: loot/smashable-chest). Rates from the live capture (LMO_Captures.cap 2016, research/live-capture-findings-2026-10-27.md, docs/TUNABLES.md)."
+}

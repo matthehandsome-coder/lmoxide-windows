@@ -1,0 +1,4959 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LMOxide API",
+    "description": "Administration and status of an LMOxide (LEGO Minifigures Online) server.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "version": "0.1.9"
+  },
+  "paths": {
+    "/v1/accounts": {
+      "get": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "List accounts, by username. Scope: read.",
+        "operationId": "list_accounts",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Only usernames containing this (case-insensitive).",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "At most 200 (default 50).",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "X-Total-Count": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 0
+                },
+                "description": "How many accounts match the search in all"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Create an account. Scope: admin.",
+        "operationId": "create_account",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAccount"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/accounts/{id}": {
+      "get": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "One account with its characters. Scope: read.",
+        "operationId": "get_account",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Delete an account with its character and friendships (kicks it first). Scope: admin.",
+        "operationId": "delete_account",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Rename an account or change its GM level (from its next login). Scope: admin.",
+        "operationId": "update_account",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountChanges"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/accounts/{id}/ban": {
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Ban an account and disconnect it. Scope: moderate.",
+        "operationId": "ban",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/accounts/{id}/password": {
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Set or remove an account's password (ends its sessions). Scope: admin.",
+        "operationId": "set_password",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPassword"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/v1/accounts/{id}/unban": {
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Lift an account's ban. Scope: moderate.",
+        "operationId": "unban",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-keys": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "List API keys. Scope: admin.",
+        "operationId": "list_api_keys",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApiKey"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Create an API key (e.g. for a Discord bot); the secret is shown once. Scope: admin.",
+        "operationId": "create_api_key",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewApiKey"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedApiKey"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-keys/{id}": {
+      "delete": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Revoke an API key. Scope: admin.",
+        "operationId": "revoke_api_key",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audit": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Administrative actions, newest first. Scope: admin.",
+        "operationId": "audit_log",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "At most 500 (default 100).",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "Entries older than this id (paging).",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditEntry"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/code": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Sign in with a `login` code the Discord bot sent: a session for the linked account with\n`password_reset`, in which `/v1/me/password` takes a new password without the current one.\n401 `bad_code` for a wrong or expired code, or a banned account (counts as a failed login).",
+        "operationId": "code_login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeLogin"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Log in with a game account; returns a session token.",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "End the current session.",
+        "operationId": "logout",
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/v1/auth/register": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Create a game account (only when `registration` is `open`).",
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/v1/auth/renew": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Trade the current session for a new one (a new token and expiry; the old token stops\nworking), so a remembered sign-in lasts while it is used. Banned accounts can't renew.",
+        "operationId": "renew",
+        "requestBody": {
+          "description": "optional",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Renew"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/broadcast": {
+      "post": {
+        "tags": [
+          "players"
+        ],
+        "summary": "Send a chat line from \"Server\" to everyone online. Scope: moderate.",
+        "operationId": "broadcast",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BroadcastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Done"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/animations": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "The client's animations: animation attributes (what `!anim <attribute>` plays), motion sets\nand anim graphs. Scope: read.",
+        "operationId": "animation_catalog",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnimationCatalog"
+                }
+              }
+            }
+          },
+          "304": {}
+        }
+      }
+    },
+    "/v1/catalog/bcc-states": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "The character states (`!state <value>`) and substates the client knows, by name. Scope: read.",
+        "operationId": "bcc_states",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BccStates"
+                }
+              }
+            }
+          },
+          "304": {}
+        }
+      }
+    },
+    "/v1/catalog/effects": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "The client's effect packages and particle systems: timelines, particles, sounds, animation\nattributes, code hooks, Lua, and the items and spells that use them\n(tools/re/extract_effect_catalog.py). Scope: read.",
+        "operationId": "effect_catalog",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EffectCatalog"
+                }
+              }
+            }
+          },
+          "304": {}
+        }
+      }
+    },
+    "/v1/catalog/monsters": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Every monster data (look) in the client, with its motion set, anim graph, death effect and\nwhat uses it: the choices for `!skin <id>`. Scope: read.",
+        "operationId": "monster_catalog",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonsterCatalog"
+                }
+              }
+            }
+          },
+          "304": {}
+        }
+      }
+    },
+    "/v1/catalog/sounds/{id}": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "A sound an effect package plays (`sounds[].id`), as Ogg Vorbis from the client's RDB (type\n1020002). Needs `--client-dir`; 503 without it. Scope: read.",
+        "operationId": "effect_sound",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "audio/ogg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "404": {},
+          "503": {}
+        }
+      }
+    },
+    "/v1/catalog/test-commands": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "What the test commands accept: commands with usage, target kinds with their numbered targets,\ntest scenarios, dialogues, loot kinds, spawnable enemies and smashables, and monster data\nlooks (the game server's devcmd.rs). For tools that offer them as choices. Any account (and\nread-scope keys).",
+        "operationId": "test_commands",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestCatalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/characters": {
+      "get": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Characters by name (their in-game names), with the account each belongs to: who plays a\ncharacter, for tools such as a Discord bot. Scope: read.",
+        "operationId": "search_characters",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Only characters whose name contains this (case-insensitive).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "At most 100 (default 25).",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CharacterMatch"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/characters/{id}": {
+      "get": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "A saved character. Scope: read.",
+        "operationId": "get_character",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Character"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Rename a character (its name must not be another account's character's). An online one is\nrenamed through its game server and sent again where it stands, so everyone sees the new\nname. Scope: admin.",
+        "operationId": "rename_character",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CharacterChanges"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Character"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/characters/{id}/achievements/remove": {
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Take achievements away from a character (to earn them again, or to fix a mistake): some by\nid, or all of them. A removed exploration or collectible achievement's finds go too. Through\nthe game server: at once in game when the character is online, else in the database.\nScope: admin.",
+        "operationId": "remove_achievements",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemoveAchievementsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemovedAchievements"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/config": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "How this API is set up: registration, GM level thresholds.",
+        "operationId": "config",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerConfig"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/v1/discord/accounts": {
+      "post": {
+        "tags": [
+          "discord"
+        ],
+        "summary": "Create a game account linked to a Discord account, with a key that acts as it. Not while\nregistration is `closed`. Scope: discord.",
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiscordRegistration"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscordRegistered"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/discord/codes": {
+      "post": {
+        "tags": [
+          "discord"
+        ],
+        "summary": "A one-time code (`XXXX-XXXX`, 10 minutes, works once) for the bot to send to that Discord\nuser in a DM; it replaces their last one for the same purpose. `link`: the Discord account\nmust not be linked yet (409); `login`: it must be (404). Scope: discord.",
+        "operationId": "create_code",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewCode"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscordCode"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/discord/friend-requests": {
+      "get": {
+        "tags": [
+          "discord"
+        ],
+        "summary": "Requests waiting for a target linked to Discord that the bot hasn't sent by DM yet, oldest\nfirst. The bot polls this, DMs each target and marks it sent. Scope: discord.",
+        "operationId": "friend_requests",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FriendRequestNotice"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/discord/friend-requests/{requester_id}/{target_id}/notified": {
+      "post": {
+        "tags": [
+          "discord"
+        ],
+        "summary": "The bot sent the target this request (it isn't listed again). Scope: discord.",
+        "operationId": "friend_request_notified",
+        "parameters": [
+          {
+            "name": "requester_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "description": "No such request waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/discord/links": {
+      "get": {
+        "tags": [
+          "discord"
+        ],
+        "summary": "Every game account linked to a Discord account. Scope: discord.",
+        "operationId": "links",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DiscordLink"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/discord/links/{discord_id}": {
+      "get": {
+        "tags": [
+          "discord"
+        ],
+        "summary": "The game account linked to a Discord account. Scope: discord.",
+        "operationId": "get_link",
+        "parameters": [
+          {
+            "name": "discord_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscordLink"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "discord"
+        ],
+        "summary": "Unlink a Discord account; the keys that act as its game account are revoked, the account\nstays. Scope: discord.",
+        "operationId": "unlink",
+        "parameters": [
+          {
+            "name": "discord_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "discord"
+        ],
+        "summary": "Change the GM level of a linked account (from its next login). Scope: discord.",
+        "operationId": "update_link",
+        "parameters": [
+          {
+            "name": "discord_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkChanges"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscordLink"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/discord/links/{discord_id}/api-key": {
+      "post": {
+        "tags": [
+          "discord"
+        ],
+        "summary": "A new key that acts as the linked account (named `discord-bot`; it replaces the account's\nearlier one). Its scope follows the account's GM level. Scope: discord.",
+        "operationId": "link_api_key",
+        "parameters": [
+          {
+            "name": "discord_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedApiKey"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances": {
+      "get": {
+        "tags": [
+          "players"
+        ],
+        "summary": "The running copies of worlds (game modes' main copies, team copies, previews) with their\nplayers and NPCs, and the AI's tick time. Scope: moderate.",
+        "operationId": "instances",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instances"
+                }
+              }
+            }
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/maintenance": {
+      "post": {
+        "tags": [
+          "players"
+        ],
+        "summary": "Switch maintenance mode: while on, only accounts with a GM level can log in. Scope: admin.",
+        "operationId": "maintenance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaintenanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "The logged-in account.",
+        "operationId": "me",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/command": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Run a test command as one's own character online, as if typed in chat: the game server\ndecides by the account's GM level which commands run (`GET /v1/catalog/test-commands`\n`gm_level`; alpha testers have teleporting, scenarios, minifigures, dialogues, achievements,\nanimations and looks). Any account.",
+        "operationId": "my_command",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/discord": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Link the logged-in account to the Discord account that got this `link` code from the bot.\n401 `bad_code` for a wrong or expired code (counts as a failed login); 409 if either is\nlinked already.",
+        "operationId": "link_own_account",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedeemCode"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/friends": {
+      "get": {
+        "tags": [
+          "friends"
+        ],
+        "summary": "The caller's account friends and requests either way, by username. Any account.",
+        "operationId": "my_friends",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AccountFriend"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "friends"
+        ],
+        "summary": "Ask another account to be friends (all your characters with all theirs). If they had asked\nyou already, you are friends at once (`state: friends`). Any account.",
+        "operationId": "request_friend",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FriendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountFriend"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already friends or already asked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Yourself",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/friends/{account_id}": {
+      "delete": {
+        "tags": [
+          "friends"
+        ],
+        "summary": "Stop being friends with another account (the friendships it made between their characters\nand yours go; ones from before or made in game stay), or withdraw a request either way. Any\naccount.",
+        "operationId": "remove_friend",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/friends/{account_id}/accept": {
+      "post": {
+        "tags": [
+          "friends"
+        ],
+        "summary": "Accept another account's request: every character of each becomes friends with every\ncharacter of the other. Any account (the request's target).",
+        "operationId": "accept_friend",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountFriend"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No request from them",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/friends/{account_id}/reject": {
+      "post": {
+        "tags": [
+          "friends"
+        ],
+        "summary": "Turn down another account's request (it is deleted; they may ask again). Any account (the\nrequest's target).",
+        "operationId": "reject_friend",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "description": "No request from them",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/password": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Change the logged-in account's password (ends its sessions). `current_password` may be left\nout in a `password_reset` session (from `/v1/auth/code`).",
+        "operationId": "change_own_password",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePassword"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/players": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "The logged-in account's characters online (the dev UI's debugger for players without the\nread scope). Any account.",
+        "operationId": "my_players",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Player"
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/username": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Change the logged-in account's username (its login name; sessions stay). Once every\n`username_cooldown_days` (`/v1/config`), except for admins. `current_password` may be left\nout for an account without a password or in a `password_reset` session.",
+        "operationId": "change_own_username",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeUsername"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/minifigures": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Every minifigure: name, attacks, upgrade names by bit, parts.",
+        "operationId": "minifigures",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Minifigure"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/v1/online": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Characters in play, by in-game name.",
+        "description": "Public unless the API runs with `--private-status`.",
+        "operationId": "online_players",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PublicPlayer"
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/players": {
+      "get": {
+        "tags": [
+          "players"
+        ],
+        "summary": "Everyone logged in, with account details. Scope: read.",
+        "operationId": "players",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Player"
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/players/{account_id}/command": {
+      "post": {
+        "tags": [
+          "players"
+        ],
+        "summary": "Run a test command (the game server's devcmd.rs: `!fx`, `!skin`, `!state`, `!tp`, ...) as the\nplayer, as if typed in chat; the player's GM level still decides whether it runs. For tools\nsuch as an effect browser that preview things in the game client. Scope: admin.",
+        "operationId": "player_command",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/players/{account_id}/kick": {
+      "post": {
+        "tags": [
+          "players"
+        ],
+        "summary": "Disconnect a player. Scope: moderate.",
+        "operationId": "kick",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KickRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Done"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/playfields": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Playfield ids in the other answers, with their names (worlds, dungeons, the LEGO Center).",
+        "operationId": "playfields",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Playfield"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Server status.",
+        "description": "Public unless the API runs with `--private-status`.",
+        "operationId": "status",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/tokens": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Token ids (minifigure parts, as in `Character.tokens`) with their names.",
+        "operationId": "tokens",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Token"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/v1/version": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "What the API and the game server were built from: version, git commit and when.",
+        "description": "Public unless the API runs with `--private-status`.",
+        "operationId": "version",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Versions"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Account": {
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "has_password",
+          "gm_level",
+          "created_at",
+          "characters"
+        ],
+        "properties": {
+          "ban": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BanInfo",
+                "description": "The ban in force, if any."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CharacterSummary"
+            },
+            "description": "Its characters. `name` is empty for one still on the creation screen."
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix time."
+          },
+          "discord_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The linked Discord user id (a snowflake, as a string); `null`: not linked."
+          },
+          "gm_level": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "last_login_at": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "last_login_ip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Only shown to admins."
+          },
+          "username": {
+            "type": "string"
+          },
+          "username_changed_at": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Unix time the account last changed its own username (`POST /v1/me/username`; the\ncooldown, `username_cooldown_days` in `/v1/config`, counts from it); `null`: never."
+          }
+        }
+      },
+      "AccountChanges": {
+        "type": "object",
+        "properties": {
+          "gm_level": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 32,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        }
+      },
+      "AccountFriend": {
+        "type": "object",
+        "description": "Another account as the caller sees it.",
+        "required": [
+          "account_id",
+          "username",
+          "state",
+          "requested_at"
+        ],
+        "properties": {
+          "accepted_at": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Unix time it was accepted."
+          },
+          "account_id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "requested_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix time it was asked."
+          },
+          "state": {
+            "$ref": "#/components/schemas/AccountFriendState"
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      },
+      "AccountFriendState": {
+        "type": "string",
+        "description": "How the caller stands with another account.",
+        "enum": [
+          "friends",
+          "incoming",
+          "outgoing"
+        ]
+      },
+      "AnimGraph": {
+        "type": "object",
+        "description": "RDB 1050003: an EMotion FX anim graph (blend setup).",
+        "required": [
+          "id",
+          "name",
+          "attributes",
+          "motions"
+        ],
+        "properties": {
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Its parameters: the animation attributes it reacts to."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "motions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The motion ids its nodes play."
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "AnimationAttribute": {
+        "type": "object",
+        "required": [
+          "name",
+          "graphs",
+          "packages"
+        ],
+        "properties": {
+          "graphs": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "description": "Anim graphs with this parameter."
+          },
+          "name": {
+            "type": "string",
+            "description": "e.g. `limbostart`"
+          },
+          "package": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The package `!anim <name>` plays.",
+            "minimum": 0
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "description": "Effect packages that set it."
+          }
+        }
+      },
+      "AnimationCatalog": {
+        "type": "object",
+        "description": "Motion sets, anim graphs and the animation attributes effect packages set\n(data/animations.json, tools/re/extract_animations.py).",
+        "required": [
+          "attributes",
+          "motion_sets",
+          "anim_graphs"
+        ],
+        "properties": {
+          "anim_graphs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnimGraph"
+            }
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnimationAttribute"
+            }
+          },
+          "motion_sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MotionSet"
+            }
+          }
+        }
+      },
+      "ApiKey": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "scope",
+          "created_at",
+          "revoked"
+        ],
+        "properties": {
+          "account_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Set: the key acts as this account, and its scope follows the account's GM level as a\nlogin session's does (`scope` is then `read` and unused).",
+            "minimum": 0
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "last_used_at": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/ApiScope"
+          }
+        }
+      },
+      "ApiScope": {
+        "type": "string",
+        "description": "What a credential may do; each includes the ones before it.",
+        "enum": [
+          "read",
+          "moderate",
+          "discord",
+          "admin"
+        ]
+      },
+      "AuditEntry": {
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "actor",
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "details": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "target": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the action was about; for accounts, the username at the time."
+          },
+          "target_account_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "For actions on an account: its id (the account may since have been deleted).",
+            "minimum": 0
+          }
+        }
+      },
+      "BanInfo": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "until": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Unix time the ban ends; `null`: permanent."
+          }
+        }
+      },
+      "BanRequest": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Length in days; permanent without it.",
+            "minimum": 0
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "BccState": {
+        "type": "object",
+        "required": [
+          "value",
+          "name",
+          "groups"
+        ],
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "What the client does in it, where known."
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The action groups allowed in it."
+          },
+          "name": {
+            "type": "string"
+          },
+          "priority": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "value": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "BccStates": {
+        "type": "object",
+        "description": "The character states the client defines (stat 20, BCCState: `!state <value>`) and substates,\nfrom its behaviour tree (data/bcc_states.json, tools/re/extract_bcc_states.py).",
+        "required": [
+          "states",
+          "substates"
+        ],
+        "properties": {
+          "states": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BccState"
+            }
+          },
+          "substates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BccState"
+            }
+          }
+        }
+      },
+      "BroadcastRequest": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "1-500 characters, shown in every player's chat from \"Server\".",
+            "maxLength": 500,
+            "minLength": 1
+          }
+        }
+      },
+      "BuildInfo": {
+        "type": "object",
+        "description": "What a program was built from.",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "built": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Unix time it was built."
+          },
+          "commit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The full git commit hash; `null` when built without git (and no `LMOXIDE_GIT_COMMIT`)."
+          },
+          "commit_time": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Unix time of that commit."
+          },
+          "version": {
+            "type": "string",
+            "description": "The workspace version (`0.1.0`)."
+          }
+        }
+      },
+      "ChangePassword": {
+        "type": "object",
+        "required": [
+          "new_password"
+        ],
+        "properties": {
+          "current_password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Required, except in a `password_reset` session."
+          },
+          "new_password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8
+          }
+        }
+      },
+      "ChangeUsername": {
+        "type": "object",
+        "required": [
+          "new_username"
+        ],
+        "properties": {
+          "current_password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Required if the account has a password, except in a `password_reset` session."
+          },
+          "new_username": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        }
+      },
+      "Character": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "mode",
+          "playfield",
+          "position",
+          "team",
+          "stars",
+          "upgrades",
+          "tokens",
+          "xp",
+          "level",
+          "minifigure_ranks",
+          "achievements",
+          "counters",
+          "defeats",
+          "visits",
+          "finds",
+          "story"
+        ],
+        "properties": {
+          "achievements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EarnedAchievement"
+            },
+            "description": "Earned achievements."
+          },
+          "collection": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The minifigures owned (template -> unix time obtained); null: every one (`!collection all`).",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "propertyNames": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          "counters": {
+            "type": "object",
+            "description": "Achievement counters: stat -> minifigure template (0 = the player) -> value (stat 3000116\nenemies defeated, 3000126 smashables smashed, 3000112/3000113 per-minifigure counters).",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "propertyNames": {
+                "type": "integer",
+                "format": "int32",
+                "minimum": 0
+              }
+            },
+            "propertyNames": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          "defeats": {
+            "type": "object",
+            "description": "What the character defeated, by name (enemies, champions, bosses, smashables).",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DefeatCount"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "finds": {
+            "type": "object",
+            "description": "Collectibles and places found (\"<playfield>:<world object name>\") -> unix time.",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Player level; 0 = never set (a game server without `--progression` plays every\ncharacter at level 30).",
+            "minimum": 0
+          },
+          "minifigure_ranks": {
+            "type": "object",
+            "description": "Minifigure ranks (0..8) by item template, where set (`--progression`).",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "propertyNames": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          "mode": {
+            "type": "string",
+            "description": "The game mode the character belongs to: `progression`, `maxed` or `world-editor`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "playfield": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            }
+          },
+          "stars": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "story": {
+            "type": "object",
+            "description": "Story progress (unix times): \"main/<main quest>\" line started, \"done/<quest>\" step done,\n\"goal/<hash>\" resolved, \"cinematic/<name>\" seen, \"count/<hash>\" counted.",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "team": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "description": "Minifigure item templates in team order (the first is active)."
+          },
+          "tokens": {
+            "type": "object",
+            "description": "Token counters (minifigure parts): token id -> gained, spent.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TokenCount"
+            },
+            "propertyNames": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          "upgrades": {
+            "type": "object",
+            "description": "Active upgrade bitmask per minifigure template.",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "propertyNames": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          "visits": {
+            "type": "object",
+            "description": "Playfields entered, by playfield id.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/VisitCount"
+            },
+            "propertyNames": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          "xp": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Player XP.",
+            "minimum": 0
+          }
+        }
+      },
+      "CharacterChanges": {
+        "type": "object",
+        "description": "A character's new name: 1 to 3 words of up to 32 characters (created characters have\n\"first nick last\"; others see the middle word above it).",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 98,
+            "minLength": 1
+          }
+        }
+      },
+      "CharacterMatch": {
+        "type": "object",
+        "description": "A character found by name, with its account.",
+        "required": [
+          "id",
+          "name",
+          "mode",
+          "account_id",
+          "username"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "mode": {
+            "type": "string",
+            "description": "The game mode the character belongs to: `progression`, `maxed` or `world-editor`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string",
+            "description": "The account's login name."
+          }
+        }
+      },
+      "CharacterSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "mode",
+          "playfield",
+          "stars",
+          "saved_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "mode": {
+            "type": "string",
+            "description": "The game mode the character belongs to: `progression`, `maxed` or `world-editor`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "playfield": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "saved_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix time of the last save."
+          },
+          "stars": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "CodeLogin": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "As sent by the bot; any case, the dash optional."
+          },
+          "remember": {
+            "type": "boolean",
+            "description": "As in the login: a long session or a short one."
+          }
+        }
+      },
+      "CodePurpose": {
+        "type": "string",
+        "description": "What a one-time code is for.",
+        "enum": [
+          "link",
+          "login"
+        ]
+      },
+      "CommandRequest": {
+        "type": "object",
+        "required": [
+          "command"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "A test command as typed in chat, e.g. `!fx 163540`, `!skin 2212`, `!state 29`."
+          }
+        }
+      },
+      "CommandResult": {
+        "type": "object",
+        "required": [
+          "affected",
+          "replies"
+        ],
+        "properties": {
+          "affected": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many players it reached (0: not online).",
+            "minimum": 0
+          },
+          "replies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the server answered in the player's chat while running it (e.g. `effect package\n1748 (12 of 2518)`, a usage line, `Test commands need a GM level.`). Lines that come\nlater (after a teleport, during a dialogue) aren't here."
+          }
+        }
+      },
+      "CreatedApiKey": {
+        "type": "object",
+        "required": [
+          "key",
+          "secret"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "#/components/schemas/ApiKey"
+          },
+          "secret": {
+            "type": "string",
+            "description": "The secret, shown only now: send as `Authorization: Bearer <secret>`."
+          }
+        }
+      },
+      "Credentials": {
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "properties": {
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8
+          },
+          "username": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        }
+      },
+      "DefeatCount": {
+        "type": "object",
+        "required": [
+          "kind",
+          "count",
+          "first_at",
+          "last_at"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "first_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix times of the first and the last."
+          },
+          "kind": {
+            "type": "string",
+            "description": "enemy, champion, boss or smashable"
+          },
+          "last_at": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "DiscordCode": {
+        "type": "object",
+        "required": [
+          "code",
+          "expires_at"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "`XXXX-XXXX`; works once."
+          },
+          "expires_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix time."
+          }
+        }
+      },
+      "DiscordLink": {
+        "type": "object",
+        "description": "A game account linked to a Discord account.",
+        "required": [
+          "discord_id",
+          "account_id",
+          "username",
+          "gm_level",
+          "banned"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "banned": {
+            "type": "boolean",
+            "description": "Whether a ban is in force."
+          },
+          "discord_id": {
+            "type": "string",
+            "description": "The Discord user id (a snowflake, as a string)."
+          },
+          "gm_level": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      },
+      "DiscordRegistered": {
+        "type": "object",
+        "required": [
+          "link",
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "#/components/schemas/CreatedApiKey",
+            "description": "The new account's key (it acts as the account)."
+          },
+          "link": {
+            "$ref": "#/components/schemas/DiscordLink"
+          }
+        }
+      },
+      "DiscordRegistration": {
+        "type": "object",
+        "required": [
+          "discord_id",
+          "username",
+          "password"
+        ],
+        "properties": {
+          "discord_id": {
+            "type": "string",
+            "description": "The Discord user id (a snowflake, as a string).",
+            "pattern": "^[0-9]{1,20}$"
+          },
+          "gm_level": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Default 0.",
+            "minimum": 0
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8
+          },
+          "username": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        }
+      },
+      "Done": {
+        "type": "object",
+        "required": [
+          "affected"
+        ],
+        "properties": {
+          "affected": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many players were affected.",
+            "minimum": 0
+          }
+        }
+      },
+      "EarnedAchievement": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "points",
+          "achieved_at"
+        ],
+        "properties": {
+          "achieved_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix time it was earned."
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Lore tree tag id.",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "Its name in the client data, e.g. \"Global_Smash 1000 Monsters\" (empty: not an\nachievement, story or tutorial progress)."
+          },
+          "points": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Achievement points.",
+            "minimum": 0
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "As the game shows it: its title (\"Fiery Explorer\"), the title of the achievement it is\npart of (\"Paleontologist\") and its text (\"Find the Volcano Summit in Dinosaur Rise.\")."
+          }
+        }
+      },
+      "Effect": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EffectPackage",
+                "description": "What EffectPackageIIR plays (`!fx <id>`): timelines of particles, sounds, animation\nattributes, Lua, ... Packages have no names of their own: `used_by` names them."
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "effectpackage"
+                    ]
+                  }
+                }
+              }
+            ],
+            "description": "What EffectPackageIIR plays (`!fx <id>`): timelines of particles, sounds, animation\nattributes, Lua, ... Packages have no names of their own: `used_by` names them."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ParticleSystem",
+                "description": "A particle effect packages refer to by resource name."
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "particlesystem"
+                    ]
+                  }
+                }
+              }
+            ],
+            "description": "A particle effect packages refer to by resource name."
+          }
+        ]
+      },
+      "EffectCatalog": {
+        "type": "object",
+        "description": "The client's effect packages and particle systems (data/effect_catalog.json,\ntools/re/extract_effect_catalog.py).",
+        "required": [
+          "effects"
+        ],
+        "properties": {
+          "effects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Effect"
+            }
+          }
+        }
+      },
+      "EffectPackage": {
+        "type": "object",
+        "required": [
+          "id",
+          "timelines",
+          "particles",
+          "sounds",
+          "animation_attributes",
+          "code_hooks",
+          "lua",
+          "looping"
+        ],
+        "properties": {
+          "animation_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Animation attributes it sets (`limbostart`, `chainattack`, ...; GET /v1/catalog/animations)."
+          },
+          "code_hooks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Code hooks its timelines start at (`onhit`, `charge`, `execute`, ...): `!fx <id> <hook>`."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "RDB 1000622 id.",
+            "minimum": 0
+          },
+          "looping": {
+            "type": "boolean"
+          },
+          "lua": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Lua snippets (at most 400 characters each)."
+          },
+          "particles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Particle"
+            }
+          },
+          "sounds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sound"
+            }
+          },
+          "timelines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Timeline"
+            }
+          },
+          "used_by": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsedBy"
+            }
+          }
+        }
+      },
+      "ErrorBody": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        }
+      },
+      "ErrorDetail": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Stable machine-readable code, e.g. `unauthorized`, `forbidden`, `not_found`."
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "FriendRequest": {
+        "type": "object",
+        "required": [
+          "username"
+        ],
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "The other account's username."
+          }
+        }
+      },
+      "FriendRequestNotice": {
+        "type": "object",
+        "description": "A request waiting for a target linked to Discord that the bot hasn't sent yet.",
+        "required": [
+          "requester_id",
+          "requester_username",
+          "target_id",
+          "target_username",
+          "discord_id",
+          "requested_at"
+        ],
+        "properties": {
+          "discord_id": {
+            "type": "string",
+            "description": "The target's Discord user id (a snowflake, as a string)."
+          },
+          "requested_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "requester_id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "requester_username": {
+            "type": "string"
+          },
+          "target_id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "target_username": {
+            "type": "string"
+          }
+        }
+      },
+      "Instance": {
+        "type": "object",
+        "description": "A running copy of a world.",
+        "required": [
+          "playfield",
+          "copy",
+          "key",
+          "mode",
+          "kind",
+          "characters",
+          "players",
+          "npcs"
+        ],
+        "properties": {
+          "characters": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Characters in it (players and the NPCs that joined the world: pets, escorts).",
+            "minimum": 0
+          },
+          "copy": {
+            "type": "integer",
+            "format": "int32",
+            "description": "0, 1, 2: the progression, maxed and world editor modes' main copies; 3 and up: extra\ncopies (a team's pocket world, an open world past its cap, a preview).",
+            "minimum": 0
+          },
+          "key": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The key clients know it by.",
+            "minimum": 0
+          },
+          "kind": {
+            "type": "string",
+            "description": "`main`, `extra` or `preview`."
+          },
+          "mode": {
+            "type": "string",
+            "description": "Its game mode: `progression`, `maxed` or `world-editor`."
+          },
+          "npcs": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Its NPCs and smashables.",
+            "minimum": 0
+          },
+          "players": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "playfield": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "preview_owner": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "A preview's owner (character id).",
+            "minimum": 0
+          }
+        }
+      },
+      "Instances": {
+        "type": "object",
+        "description": "Every running copy of a world, and how long the NPCs' AI takes.",
+        "required": [
+          "instances",
+          "ai_tick_ms",
+          "ai_tick_max_ms",
+          "open_world_cap"
+        ],
+        "properties": {
+          "ai_tick_max_ms": {
+            "type": "number",
+            "format": "float"
+          },
+          "ai_tick_ms": {
+            "type": "number",
+            "format": "float",
+            "description": "The last AI tick (every copy with players), ms, and the longest in the last minute."
+          },
+          "instances": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Instance"
+            }
+          },
+          "open_world_cap": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Players an open world's copy takes before arrivals get another.",
+            "minimum": 0
+          }
+        }
+      },
+      "KickRequest": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Shown to the player in chat."
+          }
+        }
+      },
+      "LinkChanges": {
+        "type": "object",
+        "required": [
+          "gm_level"
+        ],
+        "properties": {
+          "gm_level": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "Login": {
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "properties": {
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8
+          },
+          "remember": {
+            "type": "boolean",
+            "description": "Stay signed in: the session lasts `--remember-days` instead of `--session-ttl-hours`\n(for a token kept across browser restarts; renew it with `/v1/auth/renew`)."
+          },
+          "username": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        }
+      },
+      "Look": {
+        "type": "object",
+        "required": [
+          "monster_data",
+          "names",
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`enemy`, `smashable`, `npc` or `pet`"
+          },
+          "monster_data": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of the characters with this look."
+          }
+        }
+      },
+      "MaintenanceRequest": {
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Minifigure": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "series",
+          "upgrades",
+          "parts"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Item template id (as in `Character.team` and `Character.upgrades`).",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "normal_attack": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the normal (left-click) attack."
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MinifigurePart"
+            },
+            "description": "The minifigure's parts (tokens in `Character.tokens`)."
+          },
+          "series": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Collectible series.",
+            "minimum": 0
+          },
+          "special_attack": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the special (right-click) attack."
+          },
+          "upgrades": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MinifigureUpgrade"
+            },
+            "description": "Upgrades by bit of `Character.upgrades`."
+          }
+        }
+      },
+      "MinifigurePart": {
+        "type": "object",
+        "required": [
+          "token",
+          "location",
+          "name"
+        ],
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Head, Torso or Legs."
+          },
+          "name": {
+            "type": "string"
+          },
+          "token": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Token id.",
+            "minimum": 0
+          }
+        }
+      },
+      "MinifigureUpgrade": {
+        "type": "object",
+        "required": [
+          "bit",
+          "name"
+        ],
+        "properties": {
+          "bit": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "e.g. \"Fast\", \"Lionhearted\"."
+          }
+        }
+      },
+      "MonsterCatalog": {
+        "type": "object",
+        "description": "Every monster data (RDB 1010514): the looks `!skin <id>` takes (data/monster_data.json,\ntools/re/extract_monster_data.py).",
+        "required": [
+          "monster_data"
+        ],
+        "properties": {
+          "monster_data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonsterData"
+            }
+          }
+        }
+      },
+      "MonsterData": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "used_by",
+          "minifigures"
+        ],
+        "properties": {
+          "actor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "anim_graph": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Its anim graph (`anim_graphs`): which animation attributes it reacts to.",
+            "minimum": 0
+          },
+          "death_effect_package": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The effect package played when it is defeated.",
+            "minimum": 0
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "mesh": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "minifigures": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "description": "Minifigure item templates with this body (GET /v1/minifigures)."
+          },
+          "motion_set": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Its motions (GET /v1/catalog/animations `motion_sets`).",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "The designers' name, e.g. `minotaur_monster_boss`."
+          },
+          "used_by": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonsterUser"
+            },
+            "description": "What the world places with this look."
+          }
+        }
+      },
+      "MonsterUser": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "enemy, smashable or npc"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Motion": {
+        "type": "object",
+        "required": [
+          "id",
+          "file"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "The exported .xsm file."
+          },
+          "id": {
+            "type": "string",
+            "description": "e.g. `idle`, `ability_1`"
+          }
+        }
+      },
+      "MotionSet": {
+        "type": "object",
+        "description": "RDB 1050004: a look's motions by id.",
+        "required": [
+          "id",
+          "name",
+          "motions"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "motions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Motion"
+            }
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "NewAccount": {
+        "type": "object",
+        "required": [
+          "username"
+        ],
+        "properties": {
+          "gm_level": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Without one the account can't log in until a password is set.",
+            "maxLength": 128,
+            "minLength": 8
+          },
+          "username": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        }
+      },
+      "NewApiKey": {
+        "type": "object",
+        "required": [
+          "name",
+          "scope"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/ApiScope"
+          }
+        }
+      },
+      "NewCode": {
+        "type": "object",
+        "required": [
+          "discord_id",
+          "purpose"
+        ],
+        "properties": {
+          "discord_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/CodePurpose"
+          }
+        }
+      },
+      "Particle": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "RDB 1010207 id (`null`: not in the client's name index).",
+            "minimum": 0
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Resource name (`null`: a package names it by id and the index has no name for it)."
+          }
+        }
+      },
+      "ParticleSystem": {
+        "type": "object",
+        "required": [
+          "id",
+          "emitters",
+          "scripts"
+        ],
+        "properties": {
+          "emitters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "scripts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "used_by": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsedBy"
+            }
+          }
+        }
+      },
+      "Player": {
+        "type": "object",
+        "required": [
+          "account_id",
+          "username",
+          "character_id",
+          "character_name",
+          "gm_level",
+          "logged_in_at"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "character_id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "character_name": {
+            "type": "string"
+          },
+          "copy": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Which running copy of the playfield (`/v1/instances`); `null` until it is in play.",
+            "minimum": 0
+          },
+          "gm_level": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "heading": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "float",
+            "description": "The way the character faces, in degrees: 0 along +z, 90 along +x; `null` until it is in\nplay."
+          },
+          "logged_in_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix time."
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The character's game mode: `progression`, `maxed` or `world-editor`."
+          },
+          "playfield": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "position": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "description": "Where the character is now (x, y up, z); `null` until it is in play."
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      },
+      "Playfield": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "teleport"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "teleport": {
+            "type": "boolean",
+            "description": "A `!tp` destination (with an arrival point); the others are the tutorial, layers, test maps."
+          }
+        }
+      },
+      "PublicPlayer": {
+        "type": "object",
+        "description": "A player as anyone may see them (in-game names only).",
+        "required": [
+          "character_name"
+        ],
+        "properties": {
+          "character_name": {
+            "type": "string"
+          },
+          "playfield": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Playfield id; `null` while loading.",
+            "minimum": 0
+          }
+        }
+      },
+      "RedeemCode": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "As sent by the bot; any case, the dash optional."
+          }
+        }
+      },
+      "Registration": {
+        "type": "string",
+        "description": "Who may create game accounts (`--registration`).",
+        "enum": [
+          "open",
+          "discord",
+          "closed"
+        ]
+      },
+      "RemoveAchievementsRequest": {
+        "type": "object",
+        "description": "Achievements to take away: `ids`, or with `all` every one.",
+        "properties": {
+          "all": {
+            "type": "boolean",
+            "description": "Remove every achievement, and the journal (finds, defeats, visits) and achievement\ncounters, so they can be earned again. Story and tutorial progress (tags that aren't\nachievements), stars and XP stay."
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "description": "Achievement ids (tags) to remove; the earned \"all of\" achievements above them go too."
+          }
+        }
+      },
+      "RemovedAchievements": {
+        "type": "object",
+        "required": [
+          "removed",
+          "online"
+        ],
+        "properties": {
+          "online": {
+            "type": "boolean",
+            "description": "The character was online: its client was updated at once (counters show again after\nits next login)."
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "description": "The achievement ids removed."
+          }
+        }
+      },
+      "Renew": {
+        "type": "object",
+        "properties": {
+          "remember": {
+            "type": "boolean",
+            "description": "As in the login: a long session (`--remember-days`) or a short one."
+          }
+        }
+      },
+      "ServerConfig": {
+        "type": "object",
+        "description": "How this API is set up, for clients that adapt to it (always public).",
+        "required": [
+          "registration_open",
+          "registration",
+          "private_status",
+          "moderator_gm_level",
+          "admin_gm_level",
+          "editor_gm_level",
+          "username_cooldown_days"
+        ],
+        "properties": {
+          "admin_gm_level": {
+            "type": "integer",
+            "format": "int32",
+            "description": "GM level from which an account's login session has the admin scope.",
+            "minimum": 0
+          },
+          "editor_gm_level": {
+            "type": "integer",
+            "format": "int32",
+            "description": "GM level from which an account may use the world editor (`/v1/survey`, `/v1/editor`).",
+            "minimum": 0
+          },
+          "moderator_gm_level": {
+            "type": "integer",
+            "format": "int32",
+            "description": "GM level from which an account's login session has the moderate scope.",
+            "minimum": 0
+          },
+          "private_status": {
+            "type": "boolean",
+            "description": "Whether `/v1/status` and `/v1/online` need a read-scope credential (`--private-status`)."
+          },
+          "registration": {
+            "$ref": "#/components/schemas/Registration",
+            "description": "Who may create accounts (`--registration`)."
+          },
+          "registration_open": {
+            "type": "boolean",
+            "description": "Whether `POST /v1/auth/register` accepts new accounts (`registration` is `open`)."
+          },
+          "username_cooldown_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Days an account waits between changes of its own username (`POST /v1/me/username`);\nadmins (`admin_gm_level`) don't wait.",
+            "minimum": 0
+          }
+        }
+      },
+      "Session": {
+        "type": "object",
+        "required": [
+          "token",
+          "expires_at",
+          "account",
+          "password_reset"
+        ],
+        "properties": {
+          "account": {
+            "$ref": "#/components/schemas/Account"
+          },
+          "expires_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix time."
+          },
+          "password_reset": {
+            "type": "boolean",
+            "description": "A session from a one-time sign-in code (`/v1/auth/code`): `/v1/me/password` takes a new\npassword without the current one."
+          },
+          "scope": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiScope",
+                "description": "`null`: the account may only see and change itself (`/v1/me`)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "token": {
+            "type": "string",
+            "description": "Send as `Authorization: Bearer <token>`."
+          }
+        }
+      },
+      "SetPassword": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`null` removes the password (the account can't log in).",
+            "maxLength": 128,
+            "minLength": 8
+          }
+        }
+      },
+      "Sound": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "RDB 1020002 id (Ogg Vorbis): GET /v1/catalog/sounds/{id}. `null`: not in the client.",
+            "minimum": 0
+          },
+          "path": {
+            "type": "string",
+            "description": "As the package names it, e.g. `sfx\\swishes\\swish_blade_throw_1.wav`."
+          }
+        }
+      },
+      "SpawnCount": {
+        "type": "object",
+        "required": [
+          "name",
+          "count"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Spawnable": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "level",
+          "playfields",
+          "monster_data"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`enemy` or `smashable`"
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "monster_data": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Its look (monster data; 0 none): the dev UI searches every name of it.",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "playfields": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "Status": {
+        "type": "object",
+        "required": [
+          "game_server_online"
+        ],
+        "properties": {
+          "game_server_online": {
+            "type": "boolean",
+            "description": "Whether the game server answered."
+          },
+          "maintenance": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "maintenance_message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "players_online": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "started_at": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Unix time the game server started."
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Target": {
+        "type": "object",
+        "required": [
+          "n",
+          "label",
+          "playfield",
+          "pos"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "n": {
+            "type": "integer",
+            "format": "int32",
+            "description": "For `!goto <kind> <n>` (from 1).",
+            "minimum": 0
+          },
+          "playfield": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "description": "x, y, z"
+          }
+        }
+      },
+      "TargetKind": {
+        "type": "object",
+        "required": [
+          "kind",
+          "about",
+          "targets"
+        ],
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Target"
+            }
+          }
+        }
+      },
+      "TestCatalog": {
+        "type": "object",
+        "description": "What the test commands accept, for tools that offer them as choices (the game server's\ndevcmd.rs). Targets and spawnable names come from the world as loaded; their numbers are\nwhat `!goto <kind> <n>`, `!test <n>` and `!dialog <n>` take.",
+        "required": [
+          "commands",
+          "kinds",
+          "scenarios",
+          "dialogues",
+          "loot_kinds",
+          "spawnable",
+          "looks"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TestCommand"
+            }
+          },
+          "dialogues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TestDialogue"
+            },
+            "description": "`!dialog <n>`"
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TargetKind"
+            },
+            "description": "`!list <kind>` / `!goto <kind> [n]`"
+          },
+          "looks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Look"
+            },
+            "description": "`!skin <monster data>`: the looks of the world's characters and smashables"
+          },
+          "loot_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`!loot <kind>`"
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TestScenario"
+            },
+            "description": "`!test <n|label>`"
+          },
+          "spawnable": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Spawnable"
+            },
+            "description": "`!spawn [count] <name>`: enemies and smashables"
+          }
+        }
+      },
+      "TestCommand": {
+        "type": "object",
+        "required": [
+          "usage",
+          "about",
+          "gm_level"
+        ],
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "gm_level": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The GM level the command needs (alpha testers have some of them).",
+            "minimum": 0
+          },
+          "usage": {
+            "type": "string",
+            "description": "e.g. `!goto <kind> [n]`"
+          }
+        }
+      },
+      "TestDialogue": {
+        "type": "object",
+        "required": [
+          "n",
+          "npc",
+          "playfield"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer",
+            "format": "int32",
+            "description": "For `!dialog <n>` (from 1).",
+            "minimum": 0
+          },
+          "npc": {
+            "type": "string"
+          },
+          "playfield": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "TestScenario": {
+        "type": "object",
+        "required": [
+          "n",
+          "label",
+          "about",
+          "team",
+          "spawn"
+        ],
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "n": {
+            "type": "integer",
+            "format": "int32",
+            "description": "For `!test <n>` (from 1).",
+            "minimum": 0
+          },
+          "spawn": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpawnCount"
+            }
+          },
+          "team": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Minifigure names of the team it sets, the first active; empty: the team stays."
+          }
+        }
+      },
+      "Timeline": {
+        "type": "object",
+        "description": "One part of a package: a particle, a sound, an animation attribute, Lua, ...",
+        "required": [
+          "type",
+          "name",
+          "start",
+          "until_stopped",
+          "target"
+        ],
+        "properties": {
+          "duration": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "float",
+            "description": "Seconds; `null` when the part sets none (it lasts as long as its content, e.g. a sound)\nor lasts until the package is stopped (`until_stopped`). 0: an instant (Lua, an attribute)."
+          },
+          "hook": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The code hook that starts this part's timeline (`null`: when the package starts)."
+          },
+          "name": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number",
+            "format": "float",
+            "description": "Seconds after the package (or its code hook) starts."
+          },
+          "target": {
+            "type": "string",
+            "description": "self, target, client, ground, other, mount."
+          },
+          "type": {
+            "type": "string",
+            "description": "particle, sound, emotionfxattribute, lua, environmenteffect, movement, camerapath, ..."
+          },
+          "until_stopped": {
+            "type": "boolean",
+            "description": "The designers' \"forever\": it lasts until the package is stopped."
+          }
+        }
+      },
+      "Token": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "minifigure",
+          "location"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "location": {
+            "type": "string",
+            "description": "Head, Torso or Legs."
+          },
+          "minifigure": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The minifigure this is a part of.",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "TokenCount": {
+        "type": "object",
+        "required": [
+          "gained",
+          "spent"
+        ],
+        "properties": {
+          "gained": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "spent": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "UsedBy": {
+        "type": "object",
+        "description": "An item template (RDB 1000620) or spell (1000621) whose data mention the id (a byte search:\na few may be coincidences).",
+        "required": [
+          "rdb",
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rdb": {
+            "type": "string",
+            "description": "`item` or `spell`"
+          }
+        }
+      },
+      "Versions": {
+        "type": "object",
+        "required": [
+          "api"
+        ],
+        "properties": {
+          "api": {
+            "$ref": "#/components/schemas/BuildInfo",
+            "description": "This API."
+          },
+          "game_server": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BuildInfo",
+                "description": "The game server; `null` while it doesn't answer (or is older than this route)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "game_server_started_at": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Unix time the game server started."
+          }
+        }
+      },
+      "VisitCount": {
+        "type": "object",
+        "required": [
+          "count",
+          "first_at",
+          "last_at"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "first_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix times of the first and the last."
+          },
+          "last_at": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "An API key or a session token from /v1/auth/login (both start with lmox_)"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "public",
+      "description": "Server status; public unless --private-status"
+    },
+    {
+      "name": "auth",
+      "description": "Login sessions for game accounts"
+    },
+    {
+      "name": "players",
+      "description": "The running game server"
+    },
+    {
+      "name": "accounts",
+      "description": "Accounts and characters"
+    },
+    {
+      "name": "admin",
+      "description": "API keys and the audit log"
+    },
+    {
+      "name": "friends",
+      "description": "Account friends: every character of each account friends with every character of the other"
+    },
+    {
+      "name": "discord",
+      "description": "For the Discord bot (scope discord): Discord accounts linked to game accounts, their account keys, one-time codes"
+    },
+    {
+      "name": "catalog",
+      "description": "Game data from the client: effects, looks, animations, character states, test commands"
+    }
+  ]
+}

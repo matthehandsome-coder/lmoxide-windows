@@ -1,0 +1,15 @@
+{
+  "id": "npc/revolutionary-soldier",
+  "name": "Revolutionary Soldier",
+  "kind": "npc",
+  "render": {
+    "monster_data": 186285,
+    "icon": 634902,
+    "cars_group": 5
+  },
+  "level": 1,
+  "stats": {
+    "health": 100
+  },
+  "source": "client"
+}

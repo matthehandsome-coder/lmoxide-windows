@@ -1,0 +1,33 @@
+{
+  "id": "npc/spider-egg-2",
+  "name": "Spider egg",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 237267,
+    "npc_template": 905,
+    "look": "spider_eggsack",
+    "cars_group": 3
+  },
+  "level": 4,
+  "stats": {
+    "health": 105,
+    "life_factor": 0.8
+  },
+  "attack": "skill/spell-2029",
+  "skills": [
+    {
+      "skill": "skill/spider-egg-spawn-two",
+      "weight": 1
+    }
+  ],
+  "ai": {
+    "stationary": true,
+    "fixed_facing": true
+  },
+  "movement": {
+    "set": "monster-fast"
+  },
+  "loot": "loot/enemy",
+  "source": "client",
+  "comment": "Hatches two Spiderlings (XX_Spawn 236106, SpawnMonster JVYN twice) when a player comes close, and breaks (the spell sets its Health to 0): live capture, 4200."
+}

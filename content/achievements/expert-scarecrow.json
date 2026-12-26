@@ -1,0 +1,14 @@
+{
+  "id": "achievement/expert-scarecrow",
+  "lore": 2860,
+  "parent": "achievement/scarecrow",
+  "client_name": "Scarecrow_Upgrade 7",
+  "title": "Expert Scarecrow",
+  "text": "Get the seventh Scarecrow upgrade.",
+  "points": 25,
+  "kind": "upgrade",
+  "minifigure": "minifig/scarecrow",
+  "minifigure_counter": true,
+  "n": 7,
+  "source": "client"
+}

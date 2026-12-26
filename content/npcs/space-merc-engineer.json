@@ -1,0 +1,26 @@
+{
+  "id": "npc/space-merc-engineer",
+  "name": "Space Merc Engineer",
+  "kind": "enemy",
+  "render": {
+    "monster_data": 388444
+  },
+  "level": 16,
+  "stats": {
+    "health": 1576
+  },
+  "attack": "skill/merc-engineer-shot-castable",
+  "skills": [
+    {
+      "skill": "skill/merc-engineer-shot-castable",
+      "weight": 1
+    },
+    {
+      "skill": "skill/merc-engineer-drones-castable",
+      "weight": 1
+    }
+  ],
+  "skills_from": "named",
+  "loot": "loot/enemy",
+  "source": "client"
+}

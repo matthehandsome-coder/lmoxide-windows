@@ -1,0 +1,24 @@
+{
+  "id": "buff/upgrade-left-hook",
+  "name": "Upgrade: Left Hook",
+  "nano": 421171,
+  "effects": [
+    {
+      "proc": {
+        "on": "normal_hit",
+        "every": 3,
+        "count_for": "1s",
+        "then": [
+          {
+            "apply_buff": {
+              "buff": "buff/proc-beat-up",
+              "target": "self"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "source": "client",
+  "comment": "From the server Lua shipped with the client (research/lmoxide-notes/client-survey/stats-and-minigames.md, stats_upgrade_lua.json): script 1027: normal hits count on 437986 (TimeExist 1 s); the 3rd casts 526233 (+10% damage, no TimeExist: its 3 s is assumed)."
+}
