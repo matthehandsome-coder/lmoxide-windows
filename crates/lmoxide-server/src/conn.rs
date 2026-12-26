@@ -128,7 +128,11 @@ pub async fn bind(addr: SocketAddr) -> anyhow::Result<TcpListener> {
     let inherited = std::env::var("LMOXIDE_LISTEN_FDS").ok().and_then(|v| {
         v.split(',').filter_map(|e| e.split_once(':')).find(|(port, _)| port.parse() == Ok(addr.port())).and_then(|(_, fd)| fd.parse::<i32>().ok())
     });
+    // Windows build: no inherited sockets there (a Unix fd), so always bind
+    #[cfg(not(unix))]
+    let inherited: Option<i32> = { let _ = inherited; None };
     match inherited {
+        #[cfg(unix)]
         Some(fd) => {
             use std::os::fd::FromRawFd;
             // SAFETY: the supervisor passed this fd as an open listening socket for this port,
@@ -138,7 +142,7 @@ pub async fn bind(addr: SocketAddr) -> anyhow::Result<TcpListener> {
             info!(port = addr.port(), fd, "using the inherited listening socket");
             Ok(TcpListener::from_std(std)?)
         }
-        None => Ok(TcpListener::bind(addr).await?),
+        _ => Ok(TcpListener::bind(addr).await?),
     }
 }
 
