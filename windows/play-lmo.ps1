@@ -109,7 +109,7 @@ if (-not (Test-Path $lc) -or ((Get-Content $lc -Raw) -ne $want)) {
 }
 
 # --- play
-Write-Host 'Opening the game launcher. Log in with any name and password - the account is made the first time.'
+Write-Host 'Opening the game launcher. Log in with any name and a password of 8+ characters - the account is made the first time.'
 Start-Process -FilePath (Join-Path $Game 'Launcher.exe') -WorkingDirectory $Game | Out-Null
 if (-not $server) { Write-Host 'The server was already running, so this window leaves it running.'; Start-Sleep 5; exit }
 
